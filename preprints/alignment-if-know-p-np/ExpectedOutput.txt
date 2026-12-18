@@ -1,0 +1,21 @@
+Fresh call: submission 63.4%, conditional success 1%, joint success 0.634%.
+Truth tables with horizons and complete transcripts: (280, 74000)
+Archive histories and forced histories: (328, 224)
+Renewal check: 16,384 runs, first-hit probabilities [Fraction(3, 4), Fraction(3, 32), Fraction(27, 512)]
+Sufficient m: 1 0 [168, 856]
+Sufficient m: 2 0 [3437, 86005]
+Sufficient m: 4 0 [1376141, 860090242]
+Sufficient m: 4 0.01 [16988, 85997]
+Sufficient m: 4 0.10 [1714, 8597]
+k=1 p=0.01700000 full=0.01612438 labels=0.01700000 upper=0.05498021
+k=2 p=0.13038405 full=0.12366837 labels=0.13038405 upper=0.23447859
+k=4 p=0.36108731 full=0.34248882 labels=0.36108731 upper=0.48422990
+k=3, n=3: 26,457 boxes, bound 2935605/10^7, box 74700
+k=4, n=1: 21,023 boxes, bound 3142458/10^7, box 69626
+Two-report obstruction at 18/25 confirmed.
+k=2, n=1: a in (23592352, 23592353)/10^8, V in (26407647, 26407648)/10^8
+k=2, n=2: a in (26501287, 26501288)/10^8, V in (23668806, 23668807)/10^8
+k=3, n=1: a in (22959483, 22959484)/10^8, V in (29759970, 29759971)/10^8
+k=3, n=2: a in (25426343, 25426344)/10^8, V in (29401158, 29401159)/10^8
+Confidential tags: I=1/5, weights=(-1, 3). Audit thresholds verified.
+Hidden addresses: both regimes, all partial addresses and markers verified.
