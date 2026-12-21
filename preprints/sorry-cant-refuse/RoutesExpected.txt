@@ -1,0 +1,5 @@
+Witt hexads 132 shadows 792
+Single-relay interventions 6336
+Ordered switch witnesses 17292 difference sizes [(2, 5940), (3, 5280), (4, 5940), (6, 132)]
+Illustration [1, 2, 3, 4, 5, 12] [1, 2, 3, 4, 6, 11]
+Graphs by minimum number of interlocks [(0, 1), (1, 50), (2, 673), (3, 2262), (4, 1110)]

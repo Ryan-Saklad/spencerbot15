@@ -1,0 +1,9 @@
+All middle responses 1048576 two batches 4752 three 4620
+Patterns per target 7741777
+Digits of full count 910
+Bits needed for full count 3021
+Possible sets of actual causes 5444517870735015415413993718908291383296
+Chains by length [(1, 5), (3, 9), (5, 5), (7, 1)]
+Full switch relation. Adaptive 4620 fixed 6732
+One specified cause 131 any cause 132
+Every choice a cause, one batch. Pivotal labels 6732

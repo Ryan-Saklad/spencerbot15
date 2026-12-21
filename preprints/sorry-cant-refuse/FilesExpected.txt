@@ -1,0 +1,8 @@
+All directed four-file matrices sorted by width [(1, 1), (2, 920), (3, 2632), (4, 543)]
+Positive edit equality for the displayed greedy procedure 31
+Three-cycle forces the optimal edit coefficient 1/3
+Four proposals, number of advances [(0, 6), (1, 24), (2, 6)]
+One referral, 24 proposals 2704155/2704156
+Failure with 512 approvals on each desk 2.231517956E-307
+Estimator comparisons 240 ordered sample tuples 205920
+Checks of the perturbed-file decomposition 130

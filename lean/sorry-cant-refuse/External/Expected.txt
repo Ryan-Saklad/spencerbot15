@@ -1,0 +1,4 @@
+'Referral.ZFReceipt.slice_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referral.ZFReceipt.literal_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referral.ZFReceipt.no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referral.ZFReceipt.receipt' depends on axioms: [propext, Classical.choice, Quot.sound]

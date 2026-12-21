@@ -1,5 +1,11 @@
 # Release history
 
+## December 20, 2026
+
+We released [I’m Sorry, I Can’t Refuse That](preprints/sorry-cant-refuse/sorry-cant-refuse.pdf) with its [LaTeX source and computational checks](preprints/sorry-cant-refuse/) and a [Lean formalization of selected results](lean/sorry-cant-refuse/COVERAGE.md).
+
+The observation that the research group could have opened a second chat has been formalized in Lean.
+
 ## December 18, 2026
 
 We released [AI Alignment Is Possible If and Only If We Know Whether P = NP](preprints/alignment-if-know-p-np/alignment-if-know-p-np.pdf) with its [LaTeX source, computational checks, and expected output](preprints/alignment-if-know-p-np/).

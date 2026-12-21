@@ -1,0 +1,8 @@
+Binary tables dominated at every deadline by the upper-tail test 1020
+Irrationality 146084 21340749825 146085
+R=158.558533632869 mark at 22=0.279266816435
+Binding deadlines 8 24
+Minimum expected private fair tosses per record 1/4194304
+digits(2^47176870) 14201653
+digits(2^94353740) 28403306
+Clock plot and two-bit unary mean verified

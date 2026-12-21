@@ -1,0 +1,14 @@
+Four-question plot: 241 certified interior points, plus the limiting origin.
+s= 0 factor=1644.43
+s= 1 factor=5929.08
+s= 2 factor=15686.88
+s= 3 factor=35076.93
+s= 4 factor=70153.86
+s= 5 factor=129357.32
+s= 6 factor=224053.46
+s= 7 factor=369130.08
+s= 8 factor=583645.90
+s= 9 factor=891533.83
+s=10 factor=1322358.37
+s=11 factor=1912127.04
+s=12 factor=2704156.00

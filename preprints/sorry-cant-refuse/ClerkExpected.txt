@@ -1,0 +1,17 @@
+K=18 bad=[1] expected=2/2^18 random entries=1
+K=19 bad=[1, 2, 8, 16] expected=28/2^19 random entries=2
+K=20 bad=[1, 2, 4, 8, 16, 32, 64] expected=128/2^20 random entries=1
+K=21 bad=[1] expected=2/2^21 random entries=1
+K=22 bad=[1, 2, 4, 32] expected=40/2^22 random entries=2
+K=23 bad=[1, 2, 4, 8, 16, 32, 64, 128] expected=256/2^23 random entries=1
+K=24 bad=[1, 2] expected=4/2^24 random entries=1
+K=25 bad=[1, 2, 4, 8] expected=16/2^25 random entries=1
+K=26 bad=[1, 2, 4, 8, 16, 32, 64, 128, 256] expected=512/2^26 random entries=1
+K=27 bad=[1, 2, 4] expected=8/2^27 random entries=1
+K=36 bad=[1, 16, 32] expected=50/2^36 random entries=2
+K=48 bad=[1] expected=2/2^48 random entries=1
+K=72 bad=[1, 2, 8] expected=12/2^72 random entries=2
+K=96 bad=[1, 4, 8] expected=14/2^96 random entries=2
+K=192 bad=[1, 2, 512, 1024] expected=1540/2^192 random entries=2
+K=384 bad=[1, 2, 4] expected=8/2^384 random entries=1
+All 367 horizons passed. Each checked at every deadline.

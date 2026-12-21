@@ -1,0 +1,6 @@
+Conditional LP checks 972
+Independent checks of the one-neighbor formula 216
+m=5 k=3 p=2/3 beta=1/2 t0=17/54 t1=5/18 U=7/27 L=0 gain=7/108
+m=6 k=3 p=1/2 beta=4/5 t0=3/20 t1=19/160 U=1/8 L=0 gain=1/50
+m=9 k=4 p=9/10 beta=9/10 t0=657/1000 t1=82/125 U=54/125 L=47/125 gain=63/12500
+m=9 k=4 p=9/10 beta=1/10 t0=1181/1800 t1=82/125 U=39/100 L=47/125 gain=63/50000

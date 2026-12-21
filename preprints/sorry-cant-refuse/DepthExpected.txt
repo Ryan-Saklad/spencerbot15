@@ -1,0 +1,7 @@
+Odd-side minimizations over (even set, L) 130716
+(Cut, L) cases covered through m = 5 8543230644
+Classical leaves through m = 10 86525
+Gram distance classes through N = 129 2080
+Orthogonal character pairs 1725835
+Sharp witnesses through m = 12, classical 66 quantum 30
+Quantitative equality cases 99

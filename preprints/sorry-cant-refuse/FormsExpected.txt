@@ -1,0 +1,12 @@
+Direct checks of mixed intersections on two eight-bit tables 13122
+Matched restriction and form cases 291
+Columns 17179869184 active 2304 failure boxes 1048576
+Common file size in bits 59005 of which per-restriction size 3088
+Coverage gap above 44/100. Bad restriction fraction below 2^-69.
+After 2^64 exact deterministic queries the two regret gaps exceed 1/10.
+At additive error 2^-70 a single midpoint oracle works for both file orders.
+Identical files: 257 matching moments including order zero.
+Bits sufficient for the row count 24515260
+Per-form exception below 2^-343. Combined budget 2^334.
+At most 2^64 forms and 270 tosses have probability at most 2/100
+on the tied input under a uniform 99/100 reliability requirement.

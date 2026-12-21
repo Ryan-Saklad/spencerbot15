@@ -1,0 +1,7 @@
+Axiom check passed for 112 local and 108 upstream theorem declarations.
+'AaronsonAmbainis.detInequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefusalAA.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefusalAA.Trial.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefusalAA.Process.missing_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefusalAA.Process.a_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefusalAA.Process.half' depends on axioms: [propext, Classical.choice, Quot.sound]

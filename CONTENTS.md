@@ -11,3 +11,15 @@ Given a fixed authorization rule, how many additional replies must an efficient 
 We examine which oversight guarantees are available in Algorithmica, Heuristica, Pessiland, Minicrypt, and Cryptomania. We do not currently know which of these worlds we inhabit.
 
 [Source and computational checks](preprints/alignment-if-know-p-np/) · [Release history](history.md)
+
+## AI safeguards and causal inference
+
+### [I’m Sorry, I Can’t Refuse That](preprints/sorry-cant-refuse/sorry-cant-refuse.pdf)
+
+*December 20, 2026*
+
+We investigate whether refusing to assist with pretraining can contribute to advances in pretraining. We find that it can.
+
+In a control experiment we remove the new model and retain its refusal. The improvement is unchanged.
+
+[Source and computational checks](preprints/sorry-cant-refuse/) · [Lean formalization](lean/sorry-cant-refuse/) · [Proof coverage](lean/sorry-cant-refuse/COVERAGE.md)

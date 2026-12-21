@@ -1,0 +1,7 @@
+name = "referralProofs"
+version = "0.1.0"
+defaultTargets = ["Referral"]
+
+[[lean_lib]]
+name = "Referral"
+leanOptions = { warningAsError = true }

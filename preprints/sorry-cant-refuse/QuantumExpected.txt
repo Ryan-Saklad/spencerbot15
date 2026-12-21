@@ -1,0 +1,9 @@
+k=24, b=8,388,608, ordinary bits=201,326,592, marks in expectation=1/2
+Prob(unique mark) >= 2853096557471233736705/9444732965739290427392 > 3/10
+Pre-thinning mean strictly exceeds 1/4 (endpoint 0.99307710).
+D <= 23899418965180849748365/347719209667631552239673278464 < 7/10^8
+Quantum upper 152,628 worst case. Classical lower 2,097,152 in expectation.
+small l= 1: 165 profiles for 2^32 files; mean=0.17253548, D=0.02701884
+small l= 3: 165 profiles for 2^32 files; mean=0.22981305, D=0.02976649
+small l= 5: 165 profiles for 2^32 files; mean=0.21520167, D=0.02650310
+small l=11: 165 profiles for 2^32 files; mean=0.22283434, D=0.03118143

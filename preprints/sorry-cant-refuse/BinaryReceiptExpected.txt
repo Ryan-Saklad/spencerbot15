@@ -1,0 +1,2 @@
+Independent square root tests passed
+Independent binary scan tests passed

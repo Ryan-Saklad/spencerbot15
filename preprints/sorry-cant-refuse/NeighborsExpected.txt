@@ -1,0 +1,2 @@
+Admissible root sets 17672 integer grid points 307476
+Sharp parity witnesses for n = 2 through 18

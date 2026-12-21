@@ -1,0 +1,8 @@
+Enumerated 32 ordinary files. Fixed 1/4 adaptive 1/2 mean selection cost 3/2
+Enumerated 131072 ordinary files. Fixed 1/8 adaptive 1/2 mean selection cost 2343/512
+Ordinary bits 2 balanced laws 6 best uncharged ratio 1
+Ordinary bits 3 balanced laws 70 best uncharged ratio 2
+Ordinary bits 4 balanced laws 12870 best uncharged ratio 2
+Grades kept 41943041 positions eligible 2097151 fixed 1/2097152 adaptive 1/2 ratio 1048576
+Selection charge below 2796203
+Rational certificates checked through 64 screening levels

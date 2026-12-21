@@ -1,0 +1,6 @@
+K=47176870 t=15725623 binding=15725624,47176870
+R in [X/2^96,(X+1)/2^96], low 160 bits of X (hex): d89947b7170351d43f776e0172a323c04c5fa2a
+Failing exponents: 0 1 2
+Leading-bit exclusions=15725620 interval checks=3
+Last failing mass=2^2 minimum expected private tosses=2^-47176867
+Deterministic form: 0.26 < R - floor(R) < 0.27, low overlaps 1,2,2, larger suffixes pass

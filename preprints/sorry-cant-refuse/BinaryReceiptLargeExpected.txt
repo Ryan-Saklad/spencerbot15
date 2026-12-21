@@ -1,0 +1,8 @@
+Independent square root tests passed
+Independent binary scan tests passed
+Five-state deadline 47176870
+Low 64 bits of floor(R) 0d89947b7170351d
+SHA-256 of floor(R), big endian 80d35d26db8fe5041656e8ecbc9a99546f3cdcb5f06565aaf03e7db7d02054a7
+Remainders requiring a second test 3
+Deterministic form: 0.26 < R - floor(R) < 0.27, low overlaps 1,2,2, larger suffixes pass
+Exact minimum number of tosses in expectation: 2^-47176867

@@ -1,0 +1,4 @@
+Unrestricted exact LP comparisons 241
+Adaptive omission menus 3247 adaptive depth limits 821
+Three audit strengths 1, 1/2, 1/4. Gain 11/64
+Forty columns. Concentrated 1/2097152 equal 10995116277779/85761906966528

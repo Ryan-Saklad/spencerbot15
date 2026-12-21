@@ -1,0 +1,9 @@
+Success counts on eight tapes, indexed by (refuse, fallback): [0, 0, 0, 1]
+Every pair of delivered grades is uniform under direct or enabled transfer.
+Two plotted curves checked at all 122 coordinates.
+First 99% program length 35 common and individual 0.9906613982 0.0466930088
+Boolean policies by number of inputs [4, 16, 256, 65536] total 65812
+All optimal adaptive costs by Hamming weight for four bits [0, 30, 28, 30, 24, 30, 28, 30, 16, 30, 28, 30, 24, 30, 28, 30, 0]
+Nonempty symmetric indicators on at most half the cube 43945
+Only the two central cuts attain the bound in every odd dimension tested through 15.
+Budget triples checked by explicit randomized gates 10648
