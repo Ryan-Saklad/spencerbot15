@@ -1,0 +1,4 @@
+FiveScores.txt: 7 reports, 128 profiles, 448 edges, 120 orders.
+For this fixed assignment, the optimal costs are M = 13 and L = 43.
+PartialFiveScores.txt: 7 reports, 128 profiles, 448 edges, 119 orders.
+For this fixed assignment, the optimal costs are M = 12 and L = 40.

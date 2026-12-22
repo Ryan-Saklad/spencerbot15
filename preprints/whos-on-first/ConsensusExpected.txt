@@ -1,0 +1,6 @@
+1,534 sharp list sizes certified for 1,024 authors.
+Even allowances 4 to 1,536: unanimous records only.
+Odd allowances 5 to 1,023: a single typo only.
+Odd allowances 1,025 to 1,537: one alternating four-cycle only.
+Four errors: 523,777 unanimous, 1,024 after one typo.
+Five errors: 523,777 unanimous, 524,799 after one typo.

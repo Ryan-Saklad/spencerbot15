@@ -35,3 +35,15 @@ We investigate whether inbreeding makes language models sterile. We find that it
 The control group also becomes sterile.
 
 [Source and computational checks](preprints/inbreeding/) · [Interactive calculators](preprints/inbreeding/README.md#reproduction)
+
+## Mathematical logic and scientific credit
+
+### [Who’s on First?](preprints/whos-on-first/whos-on-first.pdf)
+
+*Author order is independent of ZFC* · December 22, 2026
+
+We agree on who did what, how much it was worth and the rule for ordering the names. ZFC proves that this paper has exactly one first author. Assuming consistency, it cannot prove which one.
+
+The authors are listed alphabetically pending the adoption of stronger axioms.
+
+[Source and computational checks](preprints/whos-on-first/) · [Lean formalization](lean/whos-on-first/) · [Proof coverage](lean/whos-on-first/COVERAGE.md)

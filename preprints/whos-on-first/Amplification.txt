@@ -1,0 +1,16 @@
+01234 31254 21654 57864 53264 76584 93678 cba98
+01254 75684 21657 97ab8 78264 7b8a9 9ab7c efgdc
+01435 61758 28765 a896b 89675 8ca9b cb9a8 edcab
+67958 b79a8 79a68 becfd 8b9ac bcade fedgc fgihj
+06534 37658 57684 9cb8a 96784 9b7a8 978ab ecbdf
+79658 796ba 7a9b8 fcged 9cb8a cfdbe febcd jfigh
+06837 bca98 b89ca cebfd ac98b decab cf9de egfih
+79cab bfdec efcdg hgifj dgcfe dgihe fgijh nlmkj
+57643 58976 58967 9ba78 8a679 adbc9 abcd9 ghedf
+57986 a9c8b a9b87 acdeb abc89 gecfd fbgde jhlki
+59678 ca9b8 a9b78 decbf bacd9 gecdf gdcef ihefj
+ba9cd cadef febgd khigj efhgd gfhji kfhji mhlkn
+58796 bc9da ac9bd gcfed dacb9 dgfea edcgf hjigk
+cd9ab cdgfe fdheg ighfj decfb hgjie iehjg jlmkn
+b9ca8 dcfge gdcfe hjgif gfced jghik gfjhi lkjim
+gedcf gihjk jhkgi nlmjk kjhgi njlkm nkmjl olmkn

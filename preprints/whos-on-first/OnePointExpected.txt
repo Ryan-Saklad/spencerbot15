@@ -1,0 +1,17 @@
+Seven reports. All 120 orders with one retraction, 119 after correction.
+Preserving all 120 posted orders requires changing 50 scores in 13 profiles.
+70 longest paths. Three possible one-point retractions.
+Masks 0 to 4, author 5, 4 to 3. Forced entries 494/640. Repair costs 48 to 60 across 15 profiles.
+Masks 4 to 6, author 4, 5 to 4. Forced entries 494/640. Repair costs 46 to 58 across 14 profiles.
+Masks 6 to 70, author 5, 6 to 5. Forced entries 494/640. Repair costs 44 to 56 across 13 profiles.
+Ceiling, minimum total retraction across covers, paths in lower bound
+13, 0, 0
+12, 1, 1
+11, 37, 36
+10, 105, 68
+9, 191, 86
+8, 296, 105
+7, 419, 123
+6, 635, 216
+5, 875, 240
+4, 1185, 310

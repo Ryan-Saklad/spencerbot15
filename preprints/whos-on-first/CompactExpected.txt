@@ -1,0 +1,8 @@
+10240 signed identities, 235 exceptional triples, 10710 distinct terms.
+All target scores distinct. Four assignment checks, including every bit reversed.
+Reserve supply and shadow bounds checked at k=1024.
+Total residual bound kE < 63/256 and strict middle-layer capacity checked.
+Binomial lower-bound growth ratio checked at a=256 through 1024.
+256 suffix LCM steps, 16720 residue classes.
+Local transfer identities checked at every size for core and noncore recipients.
+Two reference grids repaired arithmetically, including both parities.

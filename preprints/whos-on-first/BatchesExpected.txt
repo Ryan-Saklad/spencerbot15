@@ -1,0 +1,37 @@
+Balanced schedules match the adaptive optimum for 2 <= t <= 36, all r.
+511 checks, two arrows. Strictly increasing success probability.
+Mailings  Probability
+       1  1/131328
+       2  4243711/67108608
+       3  939367/8388576
+       4  89709971/633803520
+      10  853399/4194288
+     100  15590573/63380352
+     509  950676323/3802821120
+     510  65663/262656
+     511  1/4
+Gain from last mailing: 1/262656
+First reported as 25% at 3 decimal places: 510 mailings.
+First reported as 25% at 4 decimal places: 511 mailings.
+Non-dyadic probabilities: 510
+9 checks, 3 arrows, three mailings. Unique best opening: 3.
+After 0 hits, optimal second sizes: [4].
+After 1 hits, optimal second sizes: [3].
+After 2 hits, optimal second sizes: [3].
+After 3 hits, any second size from 0 through 6.
+Unique best fixed sizes: (3, 3, 3)
+Adaptive: 7261/110880
+Fixed: 23/352
+Difference: 1/6930
+510 checks, 4 arrows, three mailings. Unique best opening: 171.
+After 0 hits, optimal second sizes: [171].
+After 1 hits, optimal second sizes: [170].
+After 2 hits, optimal second sizes: [170].
+After 3 hits, optimal second sizes: [169, 170].
+After 4 hits, any second size from 0 through 339.
+Unique best fixed sizes: (171, 170, 169)
+Adaptive: 113185410221501/9025317396380160
+Fixed: 113185224782069/9025317396380160
+Difference: 7726643/376054891515840
+1,024 authors. Unique largest gain at t = 388 and h = 248.
+3.6591 x 10^108 < gain < 3.6592 x 10^108.

@@ -1,0 +1,11 @@
+Report streams through 8 ticks, both signal settings: 19,682 tests.
+  release: 14,757
+  permanent hold: 4,916
+  pending: 9
+No report requested after settlement in three guarded runs.
+Four Boolean contexts, 27 original interventions each: 108 matches.
+A=0, R=1: flat R, relay R.
+A=1, R=0: flat A, relay A.
+A=1, R=1: flat A+R, relay A.
+Local CLI: both release paths copied identical fixture bytes. Hold and pending created no file.
+Exclusive creation, input/output link rejection and filename restrictions passed.

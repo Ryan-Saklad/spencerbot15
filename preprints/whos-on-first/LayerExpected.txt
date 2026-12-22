@@ -1,0 +1,4 @@
+k=5, bits=8, orders=120, edges=1,024, max score=11, increase=35.
+k=6, bits=11, orders=720, edges=11,264, max score=14, increase=54.
+k=7, bits=14, orders=5,040, edges=114,688, max score=17, increase=77.
+k=8, bits=17, orders=40,320, edges=1,114,112, max score=20, increase=104.

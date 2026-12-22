@@ -1,0 +1,11 @@
+113 surplus 87809067829717627612779186
+114 surplus 73701643957101404983772056
+115 surplus 133743302103614649112966584
+116 surplus 83408848763554866304347624
+Restricted denominator verified for 113 through 1024.
+441 places 1 distinct shares
+442 places 3 distinct shares
+Group sizes 133 758 133
+443 places 15 distinct shares
+444 places 135 distinct shares
+445 places 1024 distinct shares

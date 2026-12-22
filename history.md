@@ -1,5 +1,11 @@
 # Release history
 
+## December 22, 2026
+
+We released [Who’s on First?](preprints/whos-on-first/whos-on-first.pdf) with its [LaTeX source and computational checks](preprints/whos-on-first/) and a [Lean formalization of selected results](lean/whos-on-first/COVERAGE.md).
+
+Correspondence should be addressed to the first author.
+
 ## December 21, 2026
 
 We released [Does Inbreeding Make Language Models Sterile?](preprints/inbreeding/inbreeding.pdf) with its [LaTeX source and computational checks](preprints/inbreeding/) and [interactive calculators](preprints/inbreeding/README.md#reproduction).

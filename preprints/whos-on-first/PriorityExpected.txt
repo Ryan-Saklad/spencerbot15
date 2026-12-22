@@ -1,0 +1,4 @@
+Mailing allowances with dyadic optimum: 511
+510 mailings: 65663/262656
+511 mailings: 1/4
+512 distinct priority orders and 130,305 independent bit pairs.

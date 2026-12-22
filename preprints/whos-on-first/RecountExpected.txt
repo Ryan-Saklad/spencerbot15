@@ -1,0 +1,7 @@
+All 63 nonempty three-name menus, e = 0 to 3: 79,776 transcripts.
+All 3! orders, e = 4: 37,230 transcripts. Exact cost 8 + t.
+All 3! orders, e = 5: 292,938 transcripts. Exact cost 9 + t.
+All 4! orders, e = 2: 6,576 transcripts. Exact cost 7 + t.
+Partial matches requiring inverse completion: 1,351.
+Sharp examples with 4, 8 or 16 names: 175 menu and budget pairs.
+All adaptive bounds verified for every permitted number of actual errors.

@@ -1,0 +1,11 @@
+All 10240 signed bundles and 5120 permanent wins checked.
+1024 distinct standard shares sum to one. Bounds: 8771 to 12900.
+Eight names,     8 possible orders, optimal queries 1.
+Eight names,    10 possible orders, optimal queries 2.
+Eight names,    14 possible orders, optimal queries 3.
+Eight names,    18 possible orders, optimal queries 4.
+Eight names,    23 possible orders, optimal queries 5.
+Eight names,    29 possible orders, optimal queries 6.
+Eight names, 40320 possible orders, optimal queries 7.
+Six names. Corrected 21600 first-round errors.
+Uniquely decoded 40320 fixed-list reports with at most one error.

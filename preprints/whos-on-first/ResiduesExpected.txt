@@ -1,0 +1,2 @@
+Nonmiddle coset capacity at most 992.
+Middle cases bounded by 768, 716 and 1008.

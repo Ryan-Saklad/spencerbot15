@@ -1,0 +1,13 @@
+Fano schedule, reversal and all single swaps for r=1,2,7 passed
+Order 2, 7 names, equal mean/r=4
+Order 3, 13 names, equal mean/r=7
+Order 5, 31 names, equal mean/r=16
+Order 7, 57 names, equal mean/r=29
+Order 11, 133 names, equal mean/r=67
+Order 13, 183 names, equal mean/r=92
+Four names, r=1, schedules=24, min sum=10
+Four names, r=2, schedules=2520, min sum=20
+157 names, 181 messages, mean 995508/12246 < 81.3
+30 planes, 4060 triples of planes, multiplicity 2 and 3 certificates
+Five rounds, 3591 decodable records, receipt 3 corrected to 256
+Order 12 if no plane, single-delivery lower bound 79 + 6/2041

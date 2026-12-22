@@ -1,0 +1,7 @@
+38 incomparable groups, 1 pair and 9 quartets.
+Both 1,024-setting menus verified. 1,048,576 author-position pairs in the public menu.
+0000000000 1 2 713 1024
+0000000001 2 1 714 1023
+1010101010 683 684 99 342
+1011000110 711 712 15 314
+1111111111 1024 1023 312 1

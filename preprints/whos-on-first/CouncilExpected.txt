@@ -1,0 +1,4 @@
+Offsets, capacities and powers of two checked from 10 to 31.
+Independent sets: 512 + 256 + 128 + 64 + 64 = 1024
+All 8192 subset sums distinct. All 26 prescribed groups incomparable.
+1024 permitted tables, 1024 different leaders, 1048576 exact score checks.

@@ -1,0 +1,7 @@
+name = "refereeProofs"
+version = "0.1.0"
+defaultTargets = ["Referee"]
+
+[[lean_lib]]
+name = "Referee"
+leanOptions = { warningAsError = true }

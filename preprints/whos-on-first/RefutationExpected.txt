@@ -1,0 +1,8 @@
+All 18,816 signed partial records. 360 refutations.
+Successful position sets | orders | all original replies false
+0 23310 2924
+2 12960 5400
+4 3780 990
+8 270 45
+Every priority order on 585 eligible arrow patterns. Minimum 30/120.
+Uniform 511-position success strictly below 1.79 x 10^-306.

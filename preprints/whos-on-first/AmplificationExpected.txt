@@ -1,0 +1,14 @@
+k=3 b=3 q=1 missing 2, starting with h 1
+k=4 b=5 q=1 missing 8, starting with h 2
+k=5 b=7 q=1 missing 56, starting with h 11
+k=5 b=7 q=2 missing 24, starting with h 5
+k=5 b=7 q=3 missing 8, starting with h 2
+One point lost, exactly 320 scores corrected. Ceiling 24 before repair, 25 after.
+Five authors, 1 point lost, 320 scores corrected.
+Five authors, 2 points lost, 480 scores corrected.
+Five authors, 3 points lost, 560 scores corrected.
+Five authors, 4 points lost, 600 scores corrected.
+Five authors, 5 points lost, 620 scores corrected.
+Five authors, 6 points lost, 630 scores corrected.
+Five authors, 7 points lost, 635 scores corrected.
+Every loss budget from one through the minimum report count checked at two through seven authors.

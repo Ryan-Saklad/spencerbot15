@@ -1,0 +1,8 @@
+Unrestricted limiting fraction rounds to 0.335040.
+Every pair of forms with the first fixed checked at six names.
+All 1023 feasible disagreement counts checked for 1024 names.
+Every split at 511 disagreements strictly increases rejections.
+The unique optimal cycle type has 513 fixed points and one 511-cycle.
+Surviving fraction, rounded down to 15 decimals:
+0.330636919160135
+Closest competing lower bound on rejections at 510 disagreements.

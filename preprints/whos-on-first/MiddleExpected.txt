@@ -1,0 +1,3 @@
+4096 supports modulo reversal. Exactly three survive, one per undirected cycle.
+At least 6710861 deficient triples. At least 131329 orders with triple fairness.
+Average middle-match probability at least 914693/2088968

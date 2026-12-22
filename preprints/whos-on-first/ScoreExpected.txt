@@ -1,0 +1,10 @@
+Shapley, F=0: AI 2, editor 1.
+Shapley, F=1: AI 1, editor 2.
+Minimal bits, k=2: bits=1, masks=2, strict inclusions=1, orders=2, max score=2, max total=3, increase=2.
+Minimal bits, k=3: bits=3, masks=8, strict inclusions=19, orders=6, max score=5, max total=12, increase=9.
+Minimal bits, k=4: bits=5, masks=32, strict inclusions=211, orders=24, max score=8, max total=26, increase=20.
+Middle layer, k=3: bits=4, masks=16, strict inclusions=65, orders=6, max score=5, max total=12, increase=9.
+Middle layer, k=4: bits=7, masks=128, strict inclusions=2,059, orders=24, max score=8, max total=26, increase=20.
+Middle layer, k=5: bits=9, masks=512, strict inclusions=19,171, orders=120, max score=11, max total=45, increase=35.
+Middle layer, k=6: bits=12, masks=4,096, strict inclusions=527,345, orders=720, max score=14, max total=69, increase=54.
+All finite score checks passed.
