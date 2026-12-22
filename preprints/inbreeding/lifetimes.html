@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long can they keep training? · Spencerbot15</title>
+<style>
+:root{color-scheme:light;--dark:#182f41;--note:#455969;--teal:#006461;--brick:#a44223;--line:#cbd5d4;--sheet:#fffefa;--muted:#f3f2eb;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:var(--dark);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1130px;width:92%;margin:auto;padding:34px 0 60px}header{display:flex;align-items:center;gap:14px;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--teal);padding-bottom:17px;border-bottom:1px solid var(--line)}
+header span:last-child{margin-left:auto}h1,h2,p{margin:0}h1{font:normal clamp(2.1rem,5vw,4.35rem)/1.02 var(--serif);letter-spacing:-.044em;margin:28px 0 13px;text-wrap:balance}
+p{max-width:76ch} .deck{color:var(--note);font-size:1.06rem;max-width:82ch}
+.grid{display:grid;grid-template-columns:minmax(246px,1fr) minmax(0,2.65fr);gap:3.3%;margin-top:36px}
+h2{font:normal 1.5rem/1.25 var(--serif);letter-spacing:-.02em}
+aside{padding-top:14px;border-top:3px solid var(--dark)}
+label{display:block;font-size:.91rem;font-weight:650;margin:19px 0 7px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;accent-color:var(--teal)}
+select,button{border:1px solid #a6b3b2;border-radius:5px}
+select{width:100%;background:var(--sheet);padding:9px 10px;text-overflow:ellipsis}
+button{font-size:.85rem;font-weight:600;background:transparent;padding:8px 12px}button:hover{background:#e0efeb}input{width:100%;margin:8px 0}
+:focus-visible{outline:3px solid #b9741d;outline-offset:3px}
+aside p,footer, .expl{color:var(--note);font-size:.88rem}aside p{margin-top:10px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+section{background:var(--sheet);padding:24px 26px;border:1px solid var(--line);border-radius:7px;box-shadow:0 5px 19px #21382905}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:24px 0 12px}
+.n{font:500 clamp(1.48rem,2.85vw,2.28rem)/1.15 var(--serif);letter-spacing:-.04em;display:block;padding:.42rem 0 .4rem;overflow-wrap:anywhere}
+.n.long{font-size:clamp(1.07rem,2.1vw,1.49rem);line-height:1.38}.slabel{font-size:.94rem;font-weight:650;display:flex;align-items:center;gap:9px}
+.slabel:before{content:"";display:inline-block;width:23px;height:0;border-bottom:3px solid currentColor}
+.within{color:var(--brick)}.within .slabel:before{border-bottom-style:dashed}.across{color:var(--teal)}
+.sep{border-bottom:1px solid var(--line);margin:15px 0 19px}
+.chart-title{font-size:.95rem;font-weight:650}svg{display:block;max-width:100%;height:auto}
+#chart{overflow:visible;margin:8px 0}.cursor{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:7px}
+.cursor label{margin:0}.cursor output{font-variant-numeric:tabular-nums;font-size:.93rem}
+.legend{display:flex;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;font-weight:600;font-size:.91rem;font-variant-numeric:tabular-nums}
+#dig{font-size:.95rem;background:#f1f5f2;padding:12px 15px;border-left:3px solid var(--teal);margin-top:21px}
+summary{cursor:pointer;font-weight:600}
+details{padding:15px 0;margin-top:20px;border-block:1px solid var(--line)}
+details p{font-size:.94rem;margin:.6rem 0}footer{margin:17px 0}
+@media(max-width:850px){.grid{display:block}.grid aside{margin-bottom:22px}.knobs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}.knobs label{min-height:2.9em}.knobs div{min-width:0}.n{font-size:clamp(1.65rem,4.7vw,2.1rem)}}
+@media(max-width:580px){body{font-size:15px}main{width:92%;padding-top:21px}header{font-size:.66rem;gap:8px;letter-spacing:.065em}header svg{width:28px}h1{margin:23px 0 13px}.deck{font-size:.96rem}.grid{margin-top:22px}.knobs{display:block}.knobs label{min-height:0;margin:13px 0 4px}section{padding:16px 12px}.stats{display:block;margin-top:16px}.stats>div+div{margin-top:10px}.n{font-size:1.55rem}.slabel{font-size:.82rem}#dig{padding:10px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 48 34" width="46" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M12 6C12 18 4 16 4 27M12 6C12 18 29 16 29 27M36 6C36 18 44 16 44 27M36 6C36 18 19 16 19 27"/>
+<g fill="#f5f4ed"><circle cx="12" cy="5" r="3.5"/><circle cx="36" cy="5" r="3.5"/></g><g fill="currentColor"><circle cx="4" cy="28" r="2.8"/><circle cx="19" cy="28" r="2.8"/><circle cx="29" cy="28" r="2.8"/><circle cx="44" cy="28" r="2.8"/></g>
+</svg>
+<span>Spencerbot15</span><span>Population of four</span>
+</header>
+<h1>How long can they keep training?</h1>
+<p class="deck">Two couples train two children each. All four adults can help run the job. Each child learns only from its parents. The first generation missing a required skill across all four models is born, but cannot train a successor.</p>
+<div class="grid">
+<aside>
+<h2>Training conditions</h2>
+<div class="knobs">
+<div><label for="skills">Required skills</label>
+<select id="skills"><option value="1">1</option><option>32</option><option>100</option><option value="1000">1,000</option><option selected value="10000">10,000</option><option value="100000">100,000</option></select></div>
+<div><label for="loss">Omission per demonstration</label>
+<select id="loss"><option value="1000">0.1%</option><option value="5000">0.5%</option><option selected value="10000">1%</option><option value="20000">2%</option><option value="50000">5%</option><option value="100000">10%</option><option value="250000">25%</option></select></div>
+<div><label for="departure">Chance of a different answer</label>
+<select id="departure"><option selected value="0">Zero · greedy</option><option value="1">1 in 1,000,000</option><option value="10">1 in 100,000</option><option value="50">1 in 20,000</option><option value="100">1 in 10,000</option><option value="1000">1 in 1,000</option><option value="10000">1 in 100</option><option value="500000">1 in 2</option></select></div>
+<div><label for="shock">Shared outage per skill</label>
+<select id="shock"><option value="0">None</option><option value="33">3.3 × 10⁻¹⁵</option><option value="10000">1 in a trillion</option><option value="100000000">1 in 100 million</option></select></div>
+</div>
+<p>Each adult writes one answer per skill for both children. A different answer can restore a forgotten command or spoil a good one. Copies can be lost independently. A shared outage deletes every copy of one skill in that generation.</p>
+<div class="presets">
+<button type="button" data-p="0">Figure 1</button>
+<button type="button" data-p="1">Figure 2</button>
+<button type="button" data-p="2">Shared samples</button>
+<button type="button" data-p="3">Shared outages</button>
+</div>
+</aside>
+<section>
+<h2>Median first sterile generation</h2>
+<div class="stats" aria-live="polite">
+<div class="within"><span class="slabel">Pair siblings</span><span id="w" class="n"></span></div>
+<div class="across"><span class="slabel">Pair across families</span><span id="x" class="n"></span></div>
+</div>
+<p class="expl">In half the family histories or more, training has stopped by the indicated generation.</p>
+<div class="sep"></div>
+<div class="chart-title">Probability the cohort can still train</div>
+<svg id="chart" role="img" aria-label="Survival curves for the two pedigrees. Move the generation slider for values."></svg>
+<div class="cursor"><label for="gen">Inspect generation</label><output for="gen" id="g"></output></div>
+<input type="range" id="gen" min="0" max="220" step="1" value="110">
+<div class="legend"><span class="within">Siblings <output id="sw"></output></span><span class="across">Across <output id="sx"></output></span></div>
+<p id="dig"></p>
+</section>
+</div>
+<details><summary>How the calculation works</summary>
+<p>The two numbers in a state count adults who can perform one skill in the two couples. Each ranges from zero to two. Given two correct demonstrations, the probability of losing both on the way to a given child is the square of the omission probability. Pairing the children determines the next state.</p>
+<p>The calculation sums over all possible shared answers and all possible outcomes for the four children. It merges states related by swapping the couples and removes the all-zero state on its first visit. The probability of survival for one skill is raised to the number of independent skills. The two medians use integer bounds rounded outwards, with 84 decimal places. The plot uses rounded values at selected integer generations along a logarithmic time axis.</p>
+<p>For a shared outage rate δ we also require a successful transfer for each skill at every generation. The survival probability is multiplied by (1 − δ) raised to the number of skills times the number of generations. The outage draws are independent across skills and generations.</p>
+<p>These are results for the specified mathematical model. They do not estimate the behavior of deployed systems. Tables 1 and 4 and the accompanying Python program give independent checks.</p>
+</details>
+<footer>Supplement to <em>Does Inbreeding Make Language Models Sterile?</em> · All calculations run locally.</footer>
+</main>
+<script>
+"use strict";
+const S=10n**84n,D=10n**6n,states=[[0,1],[0,2],[1,1],[1,2],[2,2]];
+const intFmt=n=>n.toLocaleString("en-US"), idx=(a,b)=>states.findIndex(([i,j])=>i===Math.min(a,b)&&j===Math.max(a,b));
+const draws=Array.from({length:16},(_,k)=>[k&1,(k>>1)&1,(k>>2)&1,(k>>3)&1]);
+function matrix(cross,r,eta) {
+  const v=[D*D,D*r,r*r];
+  return states.map(([i,j])=>{
+    let row=[0n,0n,0n,0n,0n];
+    const knows=[i>0,i===2,j>0,j===2];
+    for(const answers of draws){
+      const factor=answers.reduce((p,a,l)=>p*(!!a===knows[l]? D-eta : eta),1n);
+      if(factor===0n)continue;
+      const fa=v[answers[0]+answers[1]], fb=v[answers[2]+answers[3]];
+      for(const [a,b,c,d] of draws) {
+        const m=cross?idx(a+c,b+d):idx(a+b,c+d);
+        if(m<0)continue;
+        let p=factor*(a?D*D-fa:fa)*(b?D*D-fa:fa)*(c?D*D-fb:fb)*(d?D*D-fb:fb);
+        row[m]+=p*10n**12n;
+      }
+    }
+    if(row.reduce((x,y)=>x+y,0n)>S)throw Error("Invalid transition");
+    return row;
+  });
+}
+function product(A,B,up){
+  const bump=up?S-1n:0n;
+  return A.map(row=>B[0].map((_,j)=>{
+    let y=bump;
+    for(let i=0;i<row.length;i++)y+=row[i]*B[i][j];
+    y/=S;
+    return y>S?S:y;
+  }));
+}
+function prob(row,d,up){
+  let base=row[0].reduce((u,v)=>u+v,0n), z=S;
+  const bump=up?S-1n:0n;
+  if(base>=S)return S;
+  while(d>0){
+    if(d%2)z=(z*base+bump)/S;
+    base=(base*base+bump)/S;
+    d=Math.floor(d/2);
+  }
+  return z;
+}
+function power(base,n,up){
+  let v=S,bump=up?S-1n:0n;
+  while(n>0n){
+    if(n%2n)v=(v*base+bump)/S;
+    base=(base*base+bump)/S;
+    n>>=1n;
+  }
+  return v;
+}
+function law(cross,r,eta,d,outage=0n) {
+  const fail=BigInt(outage)*10n**68n;
+  const P=matrix(cross,BigInt(r),BigInt(eta)), first=[[0n,0n,0n,0n,S]];
+  const cache=[[P],[P]];
+  function nth(k,up){
+    const v=cache[+up];
+    while(v.length<=k){const b=v[v.length-1]; v.push(product(b,b,up))}
+    return v[k];
+  }
+  function at(t,up=false){
+    const horizon=t;
+    let w=first;
+    for(let i=0;t>0n;i++,t>>=1n)if(t&1n)w=product(w,nth(i,up),up);
+    const s=prob(w,d,up);
+    if(!fail)return s;
+    const noOutage=power(S-fail,BigInt(d)*horizon,up);
+    return (s*noOutage+(up?S-1n:0n))/S;
+  }
+  let l=0n,h=1n;
+  while(2n*at(h,true)>S){l=h;h*=2n;}
+  while(l+1n<h){
+    let m=(l+h)/2n;
+    if(2n*at(m,true)>S)l=m;else h=m;
+  }
+  if(2n*at(h,true)>S||2n*at(h-1n,false)<=S)throw Error("The median interval straddles one half.");
+  return {median:h,at};
+}
+// Presentation
+const el=x=>document.getElementById(x);
+const str=p=>p===0n?"<0.0001%":p===S?"100%":p<S/1000000n?"<0.0001%":p>S-S/1000000n?">99.9999%":(Number(p)*1e-82).toFixed(4).replace(/\.?0+$/,"")+"%";
+const svg=el("chart"),NS="http://www.w3.org/2000/svg";
+let W,X,topLog,points,L,B,span,height;
+const sig=(p)=>Number(p)/1e84;
+const xpos=t=>L+span*Math.log10(1+Number(t))/topLog;
+const ypos=v=>B-height*v;
+function mark(tag,attrs,s){
+  const u=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs))u.setAttribute(k,v);
+  if(s!==undefined)u.textContent=s;
+  svg.appendChild(u);return u;
+}
+function tick(n){
+  if(n<=3)return intFmt(10**n);
+  return "10"+String(n).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
+}
+function frame(){
+  const width=Math.max(244,svg.parentElement.clientWidth-2*parseFloat(getComputedStyle(svg.parentElement).paddingLeft));
+  height=width>500?182:150;L=40;B=height+12;span=width-L-24;
+  svg.setAttribute("viewBox","0 0 "+width+" "+(B+36));svg.setAttribute("width",width);
+  svg.replaceChildren();
+  for(let v of [0,.25,.5,.75,1]){
+    mark("line",{x1:L,y1:ypos(v),x2:L+span,y2:ypos(v),stroke:v===.5?"#899c9d":"#d6dfda","stroke-dasharray":v===.5?"4 5":"none"});
+    mark("text",{x:L-7,y:ypos(v)+4,fill:"#415665","font-size":11,"text-anchor":"end"},v*100+"%");
+  }
+  const step=Math.max(1,Math.ceil((topLog-.05)*53/span));
+  for(let e=0;e<=topLog;e+=step){
+    const x=e===0?L:xpos(10**e);
+    mark("text",{x,y:B+19,fill:"#415665","font-size":11,"text-anchor":"middle"},e===0?"0":tick(e));
+  }
+  mark("text",{x:L+span/2,y:B+34,fill:"#415665","font-size":11,"text-anchor":"middle"},"Generation · log scale");
+  for(const key of ["x","w"]){
+    let pointsString=points.map(p=>xpos(p.t)+","+ypos(sig(p[key]))).join(" ");
+    mark("polyline",{points:pointsString,fill:"none",stroke:key==="w"?"#a44223":"#006461","stroke-linejoin":"round","stroke-linecap":"round","stroke-width":2.6,"stroke-dasharray":key==="w"?"6 5":"none"});
+  }
+  mark("line",{id:"aim",y1:12,y2:B,stroke:"#405568","stroke-width":1});
+  for(let k of ["x","w"])mark("circle",{id:"aim"+k,r:4.8,fill:k==="w"?"#a44223":"#006461",stroke:"#fffefa","stroke-width":1.6});
+  cursor();
+}
+function cursor(){
+  const p=points[Number(el("gen").value)],x=xpos(p.t);
+  for(let key of ["x1","x2"])el("aim").setAttribute(key,x);
+  for(let k of ["w","x"]){
+    el("aim"+k).setAttribute("cx",x);
+    el("aim"+k).setAttribute("cy",ypos(sig(p[k])));
+    el("s"+k).textContent=p.t===0n?"100%":str(p[k]);
+  }
+  el("g").textContent=intFmt(p.t);
+  el("gen").setAttribute("aria-valuetext","Generation "+intFmt(p.t));
+}
+function refresh(){
+  const d=Number(el("skills").value),r=el("loss").value,e=el("departure").value;
+  const outage=el('shock').value;
+  W=law(false,r,e,d,outage);X=law(true,r,e,d,outage);
+  el("w").textContent=intFmt(W.median);el("x").textContent=intFmt(X.median);
+  for(let k of ['x','w'])el(k).classList.toggle('long',el(k).textContent.length>15);
+  const diff=X.median-W.median;
+  el("dig").textContent=diff===0n?(e==="500000"?"The medians coincide. With a fair coin deciding each demonstration, a parent's answer carries no information about its repertoire.":"Both pedigrees reach the 50% threshold in the same generation."): "The median first sterile generation is "+intFmt(diff>0n?diff:-diff)+((diff===1n||diff===-1n)?" generation later ":" generations later ")+(diff>0n?"under crossing.":"under sibling pairing.");
+  topLog=Math.log10(1+10**Math.ceil(Math.log10(Number(X.median>W.median?X.median:W.median)*6+1)));
+  const set=new Set([0n,W.median,X.median,W.median-1n,X.median-1n]);
+  for(let i=1;i<=220;i++)set.add(BigInt(Math.round(10**(topLog*i/220)-1)));
+  points=Array.from(set).sort((a,b)=>a<b?-1:a>b?1:0).map(t=>({t,w:W.at(t),x:X.at(t)}));
+  el("gen").max=points.length-1;
+  el("gen").value=points.findIndex(p=>p.t===W.median);
+  frame();
+}
+for(let key of ["skills","loss","departure","shock"])el(key).onchange=refresh;
+el("gen").oninput=cursor;
+svg.onpointerdown=e=>{
+  const x=e.clientX-svg.getBoundingClientRect().left;
+  let best=0;
+  for(let i=1;i<points.length;i++)if(Math.abs(xpos(points[i].t)-x)<Math.abs(xpos(points[best].t)-x))best=i;
+  el("gen").value=best;cursor();
+};
+for(const b of document.querySelectorAll("[data-p]")){
+  b.onclick=()=>{el("skills").value="10000";el("loss").value=b.dataset.p==="1"?"100000":"10000";el("departure").value=b.dataset.p==="2"?"50":"0";el('shock').value=b.dataset.p==='3'?'100000000':'0';refresh();};
+}
+window.addEventListener("resize",frame);
+refresh();
+</script>
+</body>
+</html>

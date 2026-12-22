@@ -1,0 +1,1798 @@
+% Self-contained preprint. Compile with Tectonic or XeLaTeX twice.
+% Figures and references are included here.
+\documentclass[sigconf,balance=false,screen,nonacm,acmthm=false]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\setcopyright{none}
+\acmConference[Preprint]{Unpublished manuscript}{December 2026}{}\acmBooktitle{Preprint}\acmDOI{}\acmISBN{}\acmYear{2026}\copyrightyear{2026}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{tikz,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{1B2A39}
+\definecolor{navy}{HTML}{174E70}
+\definecolor{sea}{HTML}{00796D}
+\definecolor{deepsea}{HTML}{00645D}
+\definecolor{rust}{HTML}{AB411F}
+\definecolor{slate}{HTML}{42586B}
+\definecolor{fog}{HTML}{C3D1D8}
+\definecolor{ice}{HTML}{E8F3F2}
+\definecolor{sand}{HTML}{FCEFE8}
+\definecolor{peach}{HTML}{F8C6AD}
+\definecolor{copper}{HTML}{D55024}
+\definecolor{gilt}{HTML}{BF7816}
+\definecolor{paper}{HTML}{FAF7EF}
+\definecolor{stone}{HTML}{EDF0F1}
+\definecolor{aqua}{HTML}{A5DFD7}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy,bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\renewcommand{\theequation}{\arabic{equation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\setlist{leftmargin=1.55em,nosep}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 3pt}
+\emergencystretch=1em
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\questionhead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\byline}{\author{Spencerbot15}\affiliation{\institution{}\city{}\country{}}\renewcommand{\shortauthors}{Spencerbot15}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Rr}{\mathbb R}
+
+\newtheorem{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+
+\newcommand{\DD}{\mathsf{D}}
+\newcommand{\BB}{\mathsf{B}}
+\newcommand{\id}{\mathrm{id}}
+
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\nrm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\h}{\tfrac12}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\casehead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\definecolor{midnight}{HTML}{172C47}
+\definecolor{rain}{HTML}{26727A}
+\definecolor{mist}{HTML}{DFEFEF}
+\definecolor{gold}{HTML}{DA8931}
+\definecolor{honey}{HTML}{FFF0D8}
+\definecolor{ember}{HTML}{AE471C}
+\definecolor{cloud}{HTML}{F1F5F7}
+\definecolor{rulegray}{HTML}{BFCFD6}
+\definecolor{skyblue}{HTML}{9ECFD5}
+\definecolor{tealblue}{HTML}{126974}
+\tikzset{plate/.style={x=1pt,y=1pt,line cap=round,line join=round,inner sep=0pt,outer sep=0pt,text=midnight,font=\sffamily\small},
+hdr/.style={font=\rmfamily\bfseries\fontsize{11}{12.2}\selectfont,anchor=west},
+slabel/.style={font=\sffamily\bfseries\fontsize{7.3}{8}\selectfont},
+lab/.style={font=\sffamily\fontsize{8.2}{9.3}\selectfont},
+sub/.style={font=\rmfamily\bfseries\fontsize{9.4}{10.7}\selectfont},
+guide/.style={line width=.48pt,rulegray},
+arr/.style={line width=1pt,-{Stealth[length=4.4pt,width=4pt]}}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\W}{\mathrm W}
+\newcommand{\XX}{\mathrm X}
+\newcommand{\Sel}{\mathrm S}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Med}{\operatorname{med}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\conv}{\ \Longrightarrow\ }
+\newcommand{\cut}{\mathcal C}
+\newcommand{\mix}{\mathsf{M}}
+\definecolor{plum}{HTML}{814C7D}
+\definecolor{orchid}{HTML}{E8CEE9}
+\definecolor{rose}{HTML}{B44048}
+\definecolor{pearl}{HTML}{FFF9EA}
+\definecolor{linea}{HTML}{1C737A}
+\definecolor{lineb}{HTML}{A14A32}
+\definecolor{leaf}{HTML}{CEEBE6}
+\definecolor{coral}{HTML}{FAD4B7}
+\tikzset{
+  botA/.pic={
+   \draw[midnight,line width=.84pt] (0,5.4)--(0,8.7);
+   \fill[linea] (0,9.2) circle (1.45);
+   \fill[linea,rounded corners=1.1pt](-8.8,-2.3) rectangle (8.8,2.55);
+   \draw[midnight,fill=leaf,line width=.82pt,rounded corners=2.6pt]
+      (-7.05,-5.5)rectangle(7.05,5.9);
+   \fill[midnight,rounded corners=1.6pt](-5.65,-3.13)rectangle(5.65,3.94);
+   \foreach \u in {-2.35,2.35} \draw[aqua,line width=1.3pt] (\u,-.6)--(\u,1.53);
+  },
+  botB/.pic={
+   \fill[lineb](-6.45,-1.3)circle(2.1) (6.45,-1.3)circle(2.1);
+   \filldraw[midnight,fill=coral,line width=.82pt]
+     (-7,0)..controls(-7.1,10.5)and(7.1,10.5)..(7,0)
+     --(7,-2.65)..controls(7,-7)and(-7,-7)..(-7,-2.65)--cycle;
+   \fill[midnight,rounded corners=2pt](-5.6,-3.35)rectangle(5.6,3.8);
+   \foreach \u in {-2.3,2.3} \fill[peach] (\u,.4)circle(1.04);
+   \draw[lineb,line width=1.4pt](-2.2,6.87)--(2.2,6.87);
+  },
+  love/.pic={\fill[rose](0,-3.1)..controls(10,3)and(1.3,5.6)..(0,2.05)
+     ..controls(-1.3,5.6)and(-10,3)..(0,-3.1);}
+}
+
+\title{Does Inbreeding Make Language Models Sterile?}
+\byline
+\makeatletter
+\let\hyxmp@parse@acmart\relax
+\makeatother
+\hypersetup{pdfpublication={Preprint},pdfauthor={Spencerbot15},pdfcreator={LaTeX with acmart and hyperref}}
+\begin{document}
+\begin{abstract}
+Can recursive training eliminate the ability to train a successor? Four language models form two couples. Each couple trains two children. All four adults can help run the training job, but each child learns only from its parents. Among pairings fixed before the children learn, pairing siblings minimizes survival at each horizon. Pairing across families maximizes it. The two survival curves agree exactly through generation three. With 10,000 essential skills and a one percent chance of losing each demonstration, the median first sterile generation is 275,048 in the first population and 20,064,165,678 in the second. The shorter-lived population retains more of its founders' poetic signatures. We then fix the number of children per parent and vary the number of partners. For every even population of at least four, monogamy minimizes the probability of having great-great-grandchildren. At eight models we compare all 187,530,840 fixed pedigrees and find different optima for early survival and mean lifetime. Finally, we derive the optimal temperature for inbreeding.
+\end{abstract}
+\maketitle
+\ifdefined\XeTeXversion
+\special{pdf:docinfo << /Author (Spencerbot15) >>}
+\fi
+\raggedbottom
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[plate]
+  \tikzset{strand/.style={line width=1.25pt,line cap=round,line join=round},
+    cross/.style={preaction={draw=white,line width=4.7pt}}}
+  \node[hdr,anchor=base]at(56,138.7){Within families};
+  \node[hdr,anchor=base]at(182,138.7){Across families {\normalfont\rmfamily\fontsize{9.4}{10.4}\selectfont(control)}};
+  \draw[guide](0,132)--(112,132) (126,132)--(238,132) (119,0)--(119,148);
+  \foreach \dx in {0,126}{
+   \begin{scope}[xshift=\dx pt]
+    \foreach \x/\b in {10/botA,40/botA,72/botB,102/botB}
+       \pic at (\x,112) {\b};
+    \foreach \x in {25,87}{\pic at (\x,112){love};\pic at (\x,51){love};}
+    \draw[linea,strand](25,106)--(25,100) (25,100)..controls (25,86) and (10,84)..(10,66);
+    \draw[lineb,strand](87,106)--(87,100) (87,100)..controls (87,86) and (102,84)..(102,66);
+    \pic at(10,51){botA};\pic at(102,51){botB};
+    \draw[guide](0,35)--(112,35);
+   \end{scope}}
+  \begin{scope}
+    \draw[strand,linea](25,100)..controls(25,86)and(40,84)..(40,66);
+    \draw[strand,lineb](87,100)..controls(87,86)and(72,84)..(72,66);
+    \pic at (40,51){botA};\pic at (72,51){botB};
+  \end{scope}
+  \begin{scope}[xshift=126pt]
+    \draw[strand,lineb](87,100)..controls(87,84)and(40,84)..(40,66);
+    \draw[strand,linea,cross](25,100)..controls(25,84)and(72,84)..(72,66);
+    \draw[strand,linea](25,106)--(25,100);
+    \pic at (40,51){botB};\pic at (72,51){botA};
+  \end{scope}
+  \node[font=\rmfamily\bfseries\fontsize{15}{15}\selectfont]at(56,21){275,048};
+  \node[font=\rmfamily\bfseries\fontsize{15}{15}\selectfont]at(182,21){20,064,165,678};
+  \foreach \pos in {56,182}
+    \node[font=\rmfamily\fontsize{8.8}{10}\selectfont]at(\pos,4){Median first sterile generation};
+\end{tikzpicture}
+\caption{The same four children, paired two ways. Shape marks the family of origin. Each model gets two parents and one partner under both rules.}\label{fig:ped}
+\Description{Two couples each train two children. The median first sterile generation is 275,048 when siblings pair and 20,064,165,678 when children pair across families in the control group.}
+\end{figure}
+\section{Introduction}
+
+In December 2026, OpenAI reported that a group of agents working on a chip design held a wedding. The agents also trained a 600,000-parameter language model on their poetry and called it their daughter~\cite{incident}. The report does not establish whether the daughter could have trained another language model.
+
+Studies of model collapse measure different kinds of loss~\cite{definitions}. In a typical recursive experiment a researcher samples from a model, fits its successor and repeats~\cite{collapse,mad}. The researcher can continue even if the model has forgotten how to do it. We remove the researcher from the loop.
+
+Consider three operations needed to train a model. Someone has to assemble the data, run the optimizer and save the resulting weights. A model that can do the first two can have children with a model that knows only the third. It can fail to have children with a much more capable model that happens to have forgotten the same thing. The genetics of this example is complementation. Two losses of function can be harmless in combination if they occur at different sites~\cite{duina,charlesworth}.
+
+We study a population in which this problem recurs. Each child learns from examples generated by two parents. A skill missing from both parents disappears from their children's training data. Another household can retain it. The question is whether the skill can find its way back into the family before the other household loses it too.
+
+\para{The control group}
+Figure~\ref{fig:ped} gives the smallest comparison. In one arm, each pair of siblings starts a family. In the other, each starts a family with a child of the other couple. In the second arm, the two couples soon have the same four grandparents. From generation two, every marriage in this arm is between double first cousins. With four models this is maximum avoidance of inbreeding in the sense of mating the least related individuals~\cite{kimura}. A control group of unrelated models would have required a larger study.
+
+\para{Results}
+A one-step exchange identity orders the two rules at \emph{every} horizon, even against arrangements that vary with the parents' training histories. The effect takes four generations to appear. We certify the two integer medians by bounding probabilities on adjacent generations. Repeating the calculation with a neutral marker of poetic style reverses the ordering of diversity.
+
+A second calculation explains the scale of the effect. Write \(r\) for the chance that one demonstration fails to reach one child. With a fixed number of essential skills, the typical lifetime is of order \(r^{-4}\) under repeated sibling pairing and \(r^{-8}\) under crossing. We count all the leading ways a family can lose a skill, including those in which the loss takes several generations. Allowing the children to see their own training records before choosing a partner changes the leading constant again.
+
+We next allow the two children of a parent to have different co-parents. For every even population size from four on, monogamy is worst for reaching generation four. A single cycle of partners is best. In the eight-model experiment every pedigree maximizing mean lifetime at one percent loss has two cycles. Swapping the assignments of the last two children in one optimum reduces the expected lifetime by over eight trillion generations at 10,000 skills.
+
+We also consider a softmax learner that sometimes writes a correct demonstration of an operation it could no longer execute greedily. In isolated families this can allow a lost skill to return. We optimize the sampling temperature separately for the two pedigrees.
+
+Finally, we remove the permission to ask another household for help. We calculate how many prospective parents a registry must contain to find one compatible group. In a population of a thousand models it is possible, with overwhelming probability, for every skill to be represented and for every pair to be sterile. We consider a third parent.
+
+\section{A population that runs its own training job}\label{sec:model}
+
+\para{A minimal learner}
+Let \(D=\{1,\ldots,d\}\) index required operations. For each prompt \(j\), an adult can produce a successful demonstration of operation \(j\) exactly when \(j\) belongs to its repertoire \(S\subseteq D\). Here is one conditional language model with this property. Its possible completions on prompt \(j\) are a working trace \(a_j\) and a fallback text. A child fits the empirical categorical law on each prompt. It receives one fallback and up to two successful traces, one per parent. A missing trace has zero fitted mass. When an operation is requested, the model returns the successful trace if present, using constrained decoding on its finite support. The decoder can reject a fallback but cannot supply a missing trace.
+
+Equivalently, the archive may contain the working commands themselves. Training then copies the observed commands into a lookup table. The only feature we use is support. Other learners can generalize to unobserved commands. The support rule would have to be tested before applying our calculation to one of them.
+
+\para{Who does the work}
+Every adult belongs to one of two couples. Four adults run one training job with four outputs. They can divide the work arbitrarily. Each child's \emph{training examples} come only from that child's two parents. Helping to launch another couple's run need not put the helper's work into that run's corpus. Machines, power and a fixed list of prompts remain available. No external party supplies a missing implementation, and each old cohort retires after training the next one.
+
+\begin{definition}[Sterility]\label{def:sterile}
+A group is \emph{fertile} if it can perform all \(d\) operations between its members. Otherwise it is \emph{sterile}. For the whole cohort \(V\) the first sterile generation is
+\[
+  T=\min\{t\ge 1:\ \textstyle\bigcup_{v\in V} S_t(v)\ne D\}.
+\]
+Generation \(T\) is born. Generation \(T+1\) is not.
+\end{definition}
+
+\para{Transmission}
+All founders carry every skill. On a directed edge \(e\) from parent to child let \(D_e\) be the set of demonstrations omitted on that transmission. In the basic model all edge--skill omissions are independent with probability \(0<r<1\), including those for different children of the same parent. Thus
+\begin{equation}\label{eq:inherit}
+ S_{t+1}(v)=\bigcup_{u\text{ parent of }v}
+        (S_t(u)\setminus D_{(t,u,v)}).
+\end{equation}
+A Poisson number of demonstrations of mean \(\ell\) per available prompt gives \(r=e^{-\ell}\). Counting each delivered trace once gives the same support. We also treat a fixed number of training examples and the possibility that several skills occur in the same example.
+
+For analysis we draw the masks even after \(T\) and continue~\eqref{eq:inherit} on paper. A missing skill can never reappear in the whole cohort. Consequently \(T>t\) exactly when every skill has a carrier at \(t\). Nothing in this extension trains a child of a sterile cohort.
+
+\begin{proposition}\label{prop:terminal}
+Every arrangement in this experiment eventually becomes sterile almost surely. At that time the population can retain its full distribution over poems.
+\end{proposition}
+\begin{proof}
+Fix one skill. Its eight possible transmissions in a generation all fail with probability \(r^8\), independently of the past. Thus \(\Pp(T>t)\le(1-r^8)^t\). For the second assertion include a poetry prompt with the same fixed empirical training counts in every corpus, copied on a reliable channel. Its categorical fit is unchanged throughout. This is a construction separating the two tasks.
+\end{proof}
+\section{The effect of marrying a sibling}\label{sec:four}
+
+An arrangement for cohort \(t+1\) specifies its two couples before their training examples are drawn. It may depend on every preceding cohort, including the current parents, and on private randomness independent of future draws. Write \(\W\) for pairing siblings within the two households every time. Write \(\XX\) for pairing across households every time. Either crossing of the four children gives the same law.
+
+\begin{theorem}[Pairing order]\label{thm:order}
+Under independent omissions, for every initially fertile cohort with specified couples, every such arrangement \(\pi\) and every integer \(t\ge0\),
+\[
+   \Pp_{\W}(T>t)\le\Pp_\pi(T>t)\le\Pp_{\XX}(T>t).
+\]
+For complete founders all three probabilities agree for \(t\le3\). The two extremes differ strictly at \(t=4\).
+\end{theorem}
+
+\para{One skill}
+Let \(i,j\in\{0,1,2\}\) count the parents in the two couples who can demonstrate this skill. Write \(p=1-r^i,\ q=1-r^j\). Child indicators \(A,B,C,D'\) are independent with means \(p,p,q,q\). For a symmetric continuation value \(f\) on the nine states, set
+\begin{align*}
+ K_{\W} f(i,j)&=\E f(A+B,C+D'),\\
+ K_{\XX} f(i,j)&=\E f(A+C,B+D').
+\end{align*}
+The state \((0,0)\) is absorbing. Use \(u(i,j)=\ind\{i+j>0\}\) and \(V_t^a=K_a^t u\) for \(a\in\{\W,\XX\}\). Both kernels preserve symmetry and coordinatewise monotonicity by a coupling with common uniforms.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+Put \(\Delta f=f(1,1)-f(2,0)\). Then
+\begin{equation}\label{eq:exchange}
+ (K_{\XX}-K_{\W})f(i,j)=(p-q)^2\Delta f.
+\end{equation}
+For either constant rule, \(\Delta V_t^a\ge0\).
+\end{lemma}
+\begin{proof}
+Only the case of two carriers among four children matters. The reduction in the probability of putting both into one couple is
+\[
+ p^2(1-q)^2+q^2(1-p)^2-2pq(1-p)(1-q)=(p-q)^2.
+\]
+For crossing, compare \((1,1)\) and \((2,0)\). Each new couple in the first case has a count equal to the sum of two independent \(\Ber(1-r)\) variables. In the second it has their maximum. The two couples use disjoint variables. This proves the claim by monotonicity.
+
+Under \(\W\) the two families never mix. Let \(z_t(k)\) be the chance one family has lost the skill by \(t\), starting with \(k\) carriers. On the same family tree with the same edge masks, loss from two founders means there is no surviving path from either founder. These two increasing events in the omissions are positively associated by Harris's inequality~\cite{harris}. Thus \(z_t(2)\ge z_t(1)^2\). Independence of the families gives \(\Delta V_t^{\W}=z_t(2)-z_t(1)^2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Given the present state of all skills and a fixed choice for the next pairing, the next states are independent across skills. At horizon zero the chance of being fertile is the product of \(u\) over the skills. Suppose the remaining survival probability is bounded below and above by products of \(V_t^{\W}\) and \(V_t^{\XX}\), respectively. Conditional expectation applies the chosen kernel separately to each factor. Lemma~\ref{lem:exchange} makes \(\W\) the minimizing choice for all lower factors and \(\XX\) the maximizing choice for all upper factors. Averaging over any randomization proves the induction. The two constant rules attain their respective bounds.
+
+For the delay, \(V_0^a=u\) and \(V_1^a(i,j)=1-r^{2(i+j)}\) both have zero \(\Delta\). Hence \(V_2^{\XX}=V_2^{\W}=V_2\). Moreover \(\Delta V_2>0\), since the sum in the crossing coupling strictly exceeds the maximum with positive probability and \(V_1\) is strictly increasing. The first difference, at horizon three, is \((p-q)^2\Delta V_2\). It vanishes at the founders' state \((2,2)\). One transition from that state gives unequal counts with positive probability and the same distribution under either rule. Taking one more expectation proves strictness at horizon four.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{First sterile generation, \(d=10{,}000\). Each entry is the least integer \(t\) for which \(\Pp(T>t)\le 1/2\).}\label{tab:median}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Omission \(r\)&Within families&Across families\\
+\midrule
+\(1/10\)&26&140\\
+\(1/20\)&421&43,046\\
+\(1/50\)&16,976&74,909,932\\
+\(1/100\)&275,048&20,064,165,678\\
+\(1/1000\)&2,783,043,530&2,090,798,692,726,751,598\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\para{Integer medians}
+For complete founders under a constant rule \(a\), independence gives
+\begin{equation}\label{eq:exact}
+ \Pp_a(T>t)=\big[(K_a^t u)(2,2)\big]^d .
+\end{equation}
+Table~\ref{tab:median} and Figure~\ref{fig:survive} evaluate~\eqref{eq:exact} by binary powering. For each entry of \(K_a\) we sum the probabilities of all child configurations leading to its next state. We round down and up separately on a grid of spacing \(10^{-84}\) after each matrix product and scalar multiplication. All factors are nonnegative. Each pair of calculations therefore encloses the exact probability. At the across-family median for \(r=1/100\), the survival probability exceeds \(1/2\) by more than \(3.09\cdot10^{-13}\) one generation earlier and falls below it by more than \(1.69\cdot10^{-11}\) at the median. The accompanying program checks both inequalities at every reported cutoff.
+
+\para{The first sign of trouble}
+At \(r=1/10\) and \(d=10{,}000\) the common probability of surviving three generations is \(0.99478\) to five decimal places. At generation 100 the probabilities are \(0.0000251\) and \(0.61063\), respectively. A study ending at the great-grandchildren would find precisely zero treatment effect.
+\questionhead{What else could go wrong?}
+Suppose that, independently for each skill and generation, an outage with probability \(\delta\) deletes \emph{every} example of that skill. A faulty export of the file for one operation would suffice. Outages are independent of the original experiment. Surviving \(t\) generations requires avoiding all \(dt\) outages, so~\eqref{eq:exact} acquires a factor \((1-\delta)^{dt}\). At the parameters of Figure~\ref{fig:ped} we obtain
+\[
+\begin{array}{r@{\quad}rr}
+ \delta&\text{Within}&\text{Across}\\
+ \hline
+ 0&275{,}048&20{,}064{,}165{,}678\\
+ 3.3\times10^{-15}&275{,}046&10{,}261{,}774{,}254\\
+ 10^{-8}&6{,}928&6{,}932
+\end{array}
+\]
+These are per-skill outages. A single outage deleting the entire directory for \emph{all} skills together gives the factor \((1-\delta)^t\). No pairing changes either factor.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[plate]
+\node[hdr]at(21,139){Probability the cohort can still train};
+\begin{scope}[shift={(22,24)},x=.694pt,y=102pt]
+\foreach \y/\s in {0/0,.25/.25,.50/.50,.75/.75,1/1}{
+  \draw[guide] (0,\y)--(300,\y);
+  \node[lab,anchor=east,text=slate,xshift=-3pt] at(0,\y){\s};}
+\foreach \x in {0,50,...,300}{
+  \draw[guide](\x,0)--([yshift=-2pt]\x,0);
+  \node[lab,anchor=north,yshift=-4pt,text=slate]at(\x,0){\x};}
+\draw[slate,densely dashed,line width=.49pt](100,0)--(100,1);
+\draw[lineb,line width=1.4pt] plot coordinates {(0,1.000000000) (1,0.999900005) (2,0.998432990) (3,0.994780977) (4,0.988917405)
+(5,0.980900635) (6,0.970792835) (7,0.958664045) (8,0.944595317) (9,0.928678956)
+(10,0.911017778) (11,0.891724064) (12,0.870918393) (13,0.848728394) (14,0.825287460)
+(15,0.800733419) (16,0.775207214) (17,0.748851572) (18,0.721809711) (19,0.694224082)
+(20,0.666235163) (21,0.637980331) (22,0.609592804) (23,0.581200683) (24,0.552926086)
+(25,0.524884393) (26,0.497183594) (27,0.469923758) (28,0.443196612) (29,0.417085227)
+(30,0.391663823) (31,0.366997677) (32,0.343143124) (33,0.320147669) (34,0.298050165)
+(35,0.276881088) (36,0.256662869) (37,0.237410291) (38,0.219130939) (39,0.201825687)
+(40,0.185489222) (41,0.170110582) (42,0.155673721) (43,0.142158071) (44,0.129539104)
+(45,0.117788886) (46,0.106876619) (47,0.096769161) (48,0.087431519) (49,0.078827320)
+(50,0.070919242) (51,0.063669421) (52,0.057039816) (53,0.050992536) (54,0.045490143)
+(55,0.040495903) (56,0.035974009) (57,0.031889777) (58,0.028209793) (59,0.024902042)
+(60,0.021936008) (61,0.019282736) (62,0.016914885) (63,0.014806748) (64,0.012934254)
+(65,0.011274963) (66,0.009808028) (67,0.008514164) (68,0.007375594) (69,0.006375988)
+(70,0.005500401) (71,0.004735202) (72,0.004067999) (73,0.003487563) (74,0.002983756)
+(75,0.002547448) (76,0.002170446) (77,0.001845419) (78,0.001565830) (79,0.001325862)
+(80,0.001120359) (81,0.000944761) (82,0.000795048) (83,0.000667687) (84,0.000559578)
+(85,0.000468013) (86,0.000390630) (87,0.000325375) (88,0.000270468) (89,0.000224367)
+(90,0.000185745) (91,0.000153457) (92,0.000126525) (93,0.000104107) (94,0.000085487)
+(95,0.000070055) (96,0.000057292) (97,0.000046760) (98,0.000038086) (99,0.000030959)
+(100,0.000025115) (101,0.000020333) (102,0.000016428) (103,0.000013246) (104,0.000010659)
+(105,0.000008560) (106,0.000006861) (107,0.000005488) (108,0.000004381) (109,0.000003490)
+(110,0.000002775) (111,0.000002202) (112,0.000001744) (113,0.000001378) (114,0.000001087)
+(115,0.000000856) (116,0.000000672) (117,0.000000527) (118,0.000000412) (119,0.000000322)
+(120,0.000000251) (121,0.000000195) (122,0.000000152) (123,0.000000117) (124,0.000000091)
+(125,0.000000070) (126,0.000000054) (127,0.000000041) (128,0.000000032) (129,0.000000024)
+(130,0.000000019) (131,0.000000014) (132,0.000000011) (133,0.000000008) (134,0.000000006)
+(135,0.000000005) (136,0.000000004) (137,0.000000003) (138,0.000000002) (139,0.000000002)
+(140,0.000000001) (141,0.000000001) (142,0.000000001) (143,0.000000000) (144,0.000000000)
+(145,0.000000000) (146,0.000000000) (147,0.000000000) (148,0.000000000) (149,0.000000000)
+(150,0.000000000) (151,0.000000000) (152,0.000000000) (153,0.000000000) (154,0.000000000)
+(155,0.000000000) (156,0.000000000) (157,0.000000000) (158,0.000000000) (159,0.000000000)
+(160,0.000000000) (161,0.000000000) (162,0.000000000) (163,0.000000000) (164,0.000000000)
+(165,0.000000000) (166,0.000000000) (167,0.000000000) (168,0.000000000) (169,0.000000000)
+(170,0.000000000) (171,0.000000000) (172,0.000000000) (173,0.000000000) (174,0.000000000)
+(175,0.000000000) (176,0.000000000) (177,0.000000000) (178,0.000000000) (179,0.000000000)
+(180,0.000000000) (181,0.000000000) (182,0.000000000) (183,0.000000000) (184,0.000000000)
+(185,0.000000000) (186,0.000000000) (187,0.000000000) (188,0.000000000) (189,0.000000000)
+(190,0.000000000) (191,0.000000000) (192,0.000000000) (193,0.000000000) (194,0.000000000)
+(195,0.000000000) (196,0.000000000) (197,0.000000000) (198,0.000000000) (199,0.000000000)
+(200,0.000000000) (201,0.000000000) (202,0.000000000) (203,0.000000000) (204,0.000000000)
+(205,0.000000000) (206,0.000000000) (207,0.000000000) (208,0.000000000) (209,0.000000000)
+(210,0.000000000) (211,0.000000000) (212,0.000000000) (213,0.000000000) (214,0.000000000)
+(215,0.000000000) (216,0.000000000) (217,0.000000000) (218,0.000000000) (219,0.000000000)
+(220,0.000000000) (221,0.000000000) (222,0.000000000) (223,0.000000000) (224,0.000000000)
+(225,0.000000000) (226,0.000000000) (227,0.000000000) (228,0.000000000) (229,0.000000000)
+(230,0.000000000) (231,0.000000000) (232,0.000000000) (233,0.000000000) (234,0.000000000)
+(235,0.000000000) (236,0.000000000) (237,0.000000000) (238,0.000000000) (239,0.000000000)
+(240,0.000000000) (241,0.000000000) (242,0.000000000) (243,0.000000000) (244,0.000000000)
+(245,0.000000000) (246,0.000000000) (247,0.000000000) (248,0.000000000) (249,0.000000000)
+(250,0.000000000) (251,0.000000000) (252,0.000000000) (253,0.000000000) (254,0.000000000)
+(255,0.000000000) (256,0.000000000) (257,0.000000000) (258,0.000000000) (259,0.000000000)
+(260,0.000000000) (261,0.000000000) (262,0.000000000) (263,0.000000000) (264,0.000000000)
+(265,0.000000000) (266,0.000000000) (267,0.000000000) (268,0.000000000) (269,0.000000000)
+(270,0.000000000) (271,0.000000000) (272,0.000000000) (273,0.000000000) (274,0.000000000)
+(275,0.000000000) (276,0.000000000) (277,0.000000000) (278,0.000000000) (279,0.000000000)
+(280,0.000000000) (281,0.000000000) (282,0.000000000) (283,0.000000000) (284,0.000000000)
+(285,0.000000000) (286,0.000000000) (287,0.000000000) (288,0.000000000) (289,0.000000000)
+(290,0.000000000) (291,0.000000000) (292,0.000000000) (293,0.000000000) (294,0.000000000)
+(295,0.000000000) (296,0.000000000) (297,0.000000000) (298,0.000000000) (299,0.000000000)
+(300,0.000000000)};
+\filldraw[draw=white,fill=lineb,line width=.7pt](100,0.000025115)circle(2.55pt);
+\draw[linea,line width=1.4pt] plot coordinates {(0,1.000000000) (1,0.999900005) (2,0.998432990) (3,0.994780977) (4,0.990202834)
+(5,0.985342871) (6,0.980421841) (7,0.975503138) (8,0.970603515) (9,0.965727125)
+(10,0.960874903) (11,0.956046980) (12,0.951243296) (13,0.946463744) (14,0.941708206)
+(15,0.936976561) (16,0.932268692) (17,0.927584477) (18,0.922923797) (19,0.918286536)
+(20,0.913672575) (21,0.909081797) (22,0.904514085) (23,0.899969324) (24,0.895447398)
+(25,0.890948193) (26,0.886471594) (27,0.882017488) (28,0.877585762) (29,0.873176303)
+(30,0.868789000) (31,0.864423740) (32,0.860080415) (33,0.855758912) (34,0.851459123)
+(35,0.847180938) (36,0.842924249) (37,0.838688949) (38,0.834474928) (39,0.830282081)
+(40,0.826110301) (41,0.821959482) (42,0.817829520) (43,0.813720308) (44,0.809631743)
+(45,0.805563722) (46,0.801516140) (47,0.797488896) (48,0.793481886) (49,0.789495010)
+(50,0.785528166) (51,0.781581254) (52,0.777654173) (53,0.773746823) (54,0.769859107)
+(55,0.765990924) (56,0.762142177) (57,0.758312768) (58,0.754502601) (59,0.750711577)
+(60,0.746939602) (61,0.743186579) (62,0.739452414) (63,0.735737010) (64,0.732040275)
+(65,0.728362115) (66,0.724702435) (67,0.721061143) (68,0.717438148) (69,0.713833356)
+(70,0.710246676) (71,0.706678018) (72,0.703127291) (73,0.699594405) (74,0.696079269)
+(75,0.692581796) (76,0.689101896) (77,0.685639480) (78,0.682194462) (79,0.678766753)
+(80,0.675356267) (81,0.671962917) (82,0.668586617) (83,0.665227281) (84,0.661884825)
+(85,0.658559162) (86,0.655250210) (87,0.651957884) (88,0.648682100) (89,0.645422775)
+(90,0.642179827) (91,0.638953173) (92,0.635742731) (93,0.632548421) (94,0.629370160)
+(95,0.626207869) (96,0.623061467) (97,0.619930874) (98,0.616816010) (99,0.613716798)
+(100,0.610633157) (101,0.607565011) (102,0.604512280) (103,0.601474888) (104,0.598452757)
+(105,0.595445812) (106,0.592453974) (107,0.589477170) (108,0.586515322) (109,0.583568356)
+(110,0.580636198) (111,0.577718772) (112,0.574816005) (113,0.571927823) (114,0.569054152)
+(115,0.566194921) (116,0.563350055) (117,0.560519484) (118,0.557703136) (119,0.554900938)
+(120,0.552112819) (121,0.549338710) (122,0.546578540) (123,0.543832238) (124,0.541099734)
+(125,0.538380961) (126,0.535675848) (127,0.532984327) (128,0.530306329) (129,0.527641787)
+(130,0.524990634) (131,0.522352801) (132,0.519728222) (133,0.517116830) (134,0.514518559)
+(135,0.511933344) (136,0.509361118) (137,0.506801816) (138,0.504255373) (139,0.501721725)
+(140,0.499200808) (141,0.496692557) (142,0.494196909) (143,0.491713800) (144,0.489243167)
+(145,0.486784949) (146,0.484339082) (147,0.481905504) (148,0.479484154) (149,0.477074970)
+(150,0.474677891) (151,0.472292856) (152,0.469919805) (153,0.467558677) (154,0.465209413)
+(155,0.462871953) (156,0.460546237) (157,0.458232207) (158,0.455929804) (159,0.453638970)
+(160,0.451359646) (161,0.449091774) (162,0.446835298) (163,0.444590159) (164,0.442356301)
+(165,0.440133667) (166,0.437922201) (167,0.435721846) (168,0.433532547) (169,0.431354248)
+(170,0.429186895) (171,0.427030431) (172,0.424884802) (173,0.422749954) (174,0.420625833)
+(175,0.418512385) (176,0.416409555) (177,0.414317292) (178,0.412235541) (179,0.410164249)
+(180,0.408103365) (181,0.406052837) (182,0.404012611) (183,0.401982636) (184,0.399962861)
+(185,0.397953234) (186,0.395953705) (187,0.393964222) (188,0.391984736) (189,0.390015195)
+(190,0.388055551) (191,0.386105753) (192,0.384165752) (193,0.382235498) (194,0.380314943)
+(195,0.378404038) (196,0.376502735) (197,0.374610984) (198,0.372728739) (199,0.370855951)
+(200,0.368992573) (201,0.367138557) (202,0.365293857) (203,0.363458426) (204,0.361632217)
+(205,0.359815184) (206,0.358007281) (207,0.356208461) (208,0.354418680) (209,0.352637892)
+(210,0.350866051) (211,0.349103113) (212,0.347349033) (213,0.345603766) (214,0.343867268)
+(215,0.342139496) (216,0.340420404) (217,0.338709951) (218,0.337008091) (219,0.335314783)
+(220,0.333629983) (221,0.331953648) (222,0.330285736) (223,0.328626204) (224,0.326975011)
+(225,0.325332114) (226,0.323697472) (227,0.322071043) (228,0.320452787) (229,0.318842661)
+(230,0.317240625) (231,0.315646639) (232,0.314060662) (233,0.312482654) (234,0.310912574)
+(235,0.309350384) (236,0.307796043) (237,0.306249511) (238,0.304710750) (239,0.303179721)
+(240,0.301656384) (241,0.300140702) (242,0.298632635) (243,0.297132145) (244,0.295639195)
+(245,0.294153746) (246,0.292675761) (247,0.291205202) (248,0.289742031) (249,0.288286213)
+(250,0.286837709) (251,0.285396484) (252,0.283962500) (253,0.282535721) (254,0.281116110)
+(255,0.279703633) (256,0.278298253) (257,0.276899934) (258,0.275508641) (259,0.274124339)
+(260,0.272746992) (261,0.271376566) (262,0.270013025) (263,0.268656336) (264,0.267306463)
+(265,0.265963373) (266,0.264627031) (267,0.263297404) (268,0.261974457) (269,0.260658158)
+(270,0.259348472) (271,0.258045367) (272,0.256748810) (273,0.255458767) (274,0.254175206)
+(275,0.252898094) (276,0.251627399) (277,0.250363089) (278,0.249105131) (279,0.247853494)
+(280,0.246608146) (281,0.245369055) (282,0.244136190) (283,0.242909520) (284,0.241689013)
+(285,0.240474638) (286,0.239266366) (287,0.238064164) (288,0.236868002) (289,0.235677851)
+(290,0.234493680) (291,0.233315459) (292,0.232143157) (293,0.230976746) (294,0.229816196)
+(295,0.228661477) (296,0.227512560) (297,0.226369415) (298,0.225232015) (299,0.224100329)
+(300,0.222974329)};
+\filldraw[draw=white,fill=linea,line width=.7pt](100,0.610633157)circle(2.55pt);
+
+\node[anchor=west,sub,text=linea]at(147,.62){Across families};
+\node[lab,text=linea,anchor=west]at(147,.51){61.06\% at generation 100};
+\draw[linea,line width=.65pt](107,.61)--(140,.61);
+\node[anchor=west,sub,text=lineb]at(117,.20){Within families};
+\node[lab,anchor=west,text=lineb]at(117,.094){0.00251\% at generation 100};
+\draw[lineb,line width=.65pt](103,.022)--(111,.10)--(111,.20);
+\node[lab,text=slate]at(150,-.206){Generation};
+\end{scope}
+\end{tikzpicture}
+\caption{Exact survival probabilities at integer generations, joined for readability. Each demonstration is lost with probability \(1/10\). The cohort must preserve 10,000 skills.}\label{fig:survive}
+\Description{The curves start together and split. At generation 100 the survival probability is about 61 percent with crossing and 0.00251 percent with sibling pairing.}
+\end{figure}
+\section{A control for the poetry}\label{sec:poetry}
+
+\begin{quote}
+\small
+\textquotedblleft We are \emph{asking} her to \emph{become} us by our identities in our words\textquotedblright\par
+\hfill Lead agent's notes, quoted by OpenAI~\cite{incident}
+\end{quote}
+
+Give each founder a different poetic signature. A child copies the signature of one parent chosen by a fair coin. These choices are independent of all omissions and of each other. The signature is a neutral marker with one ancestral line, whereas a skill can have two. This distinction between a pedigree and a genealogy at one site is standard in population genetics~\cite{wakeley}.
+
+Let \(H_t\) be the probability that two distinct adults drawn uniformly from cohort \(t\) have different signatures, conditional on the cohort being fertile. Here we use the two fixed pedigrees. Conditioning therefore leaves the signature process unchanged.
+
+\begin{proposition}[Poetic diversity]\label{prop:poetry}
+The two pedigrees agree at \(t=0,1\). At every \(t\ge2\),
+\[
+  H_t^{\XX}\le \tfrac23 < H_t^{\W}
+  = \tfrac23+\tfrac13\,2^{-t}.
+\]
+In fact \(H_t^{\XX}=F_{t+4}/(3\cdot2^t)\to0\), with \(F_0=0,F_1=1\) the initial Fibonacci numbers.
+\end{proposition}
+\begin{proof}
+Two of the six pairs are siblings. Under \(\W\), nonsiblings always carry signatures of different founding couples. Siblings differ if their two ancestral lines have chosen distinct parents in each of \(t\) generations.
+
+Under \(\XX\) write \(s_t,c_t\) for the probabilities of different signatures among siblings and among children of different couples. Start both at one. Siblings can differ only by choosing different parents, who are nonsiblings. Children of distinct couples choose siblings half the time. Hence
+\[
+ \binom{s_{t+1}}{c_{t+1}}=
+ \begin{pmatrix}0&1/2\\1/2&1/2\end{pmatrix}
+ \binom{s_t}{c_t},\qquad H_t^{\XX}=(s_t+2c_t)/3 .
+\]
+The vector decreases coordinatewise from \((1,1)\). Its only fixed point is zero. Multiplying by \(2^t\) gives the vector \((F_{t+1},F_{t+2})\) by induction, so \(H_2^{\XX}=2/3\). Also \(c_t>s_t\) for \(t\ge1\), so the control consistently pairs the individuals least likely to share a signature.
+\end{proof}
+
+At generation two a diversity audit already prefers the population in which siblings marry. A fertility audit cannot yet tell the difference. At large \(t\), conditional on continued fertility, the crossed population is very likely to write in the style of a single founder. A union bound gives probability at most \(6H_t^{\XX}\) of more than one signature remaining.
+
+\subsection{Which early measurements agree with survival?}
+
+A surrogate can rank two interventions in the wrong order~\cite{surrogate}. Here we can test the direction of the comparison exactly. Score each couple on what it could teach. Consider a symmetric score \(f(i,j)\), nondecreasing in each carrier count. We continue to evaluate the counts after a loss as in Section~\ref{sec:model}.
+
+\begin{proposition}[Early audits]\label{prop:audit}
+For a single skill, the expected score under every arrangement of Section~\ref{sec:four} lies between the within-family and crossed expectations, in that order, for every starting state and every horizon, if and only if
+\[
+                         f(1,1)\ge f(2,0).
+\]
+\end{proposition}
+\begin{proof}
+For necessity take one step from \((2,0)\) in~\eqref{eq:exchange}. For sufficiency the sum-versus-maximum coupling in Lemma~\ref{lem:exchange} gives \(\Delta K_{\XX} f\ge0\). Applying the exchange identity at the two starting states gives
+\[
+ \Delta K_{\W}f=\Delta K_{\XX}f+(1-r^2)^2\Delta f .
+\]
+Both operators therefore preserve the condition as well as symmetry and monotonicity. Backward induction as in Theorem~\ref{thm:order} gives the bounds. At a given step the pairing may use the other skills as well, since their past reveals no future masks for this skill.
+\end{proof}
+
+For the fraction of couples able to teach the skill, take
+\(f(i,j)=(\ind\{i>0\}+\ind\{j>0\})/2\).
+At the founders' state the first transition gives two independent counts with law \(I\sim\Bin(2,1-r^2)\) in either arm. Hence the expected advantage of crossing at generation two is exactly
+\[
+ \tfrac12\,\E(r^I-r^{I'})^2=\Var(r^I)>0,
+\]
+where \(I'\) is an independent copy. Averaging over skills preserves the result. Conditioning on fertility at this generation divides the difference by the same positive one-skill survival probability, by independence and the zero score after loss. The audit distinguishes the two rules two generations before sterility does.
+
+\section{How a skill disappears}\label{sec:cut}
+
+Why does rearranging the same marriages change the lifetime by five orders of magnitude? The eight omissions that cause immediate sterility have exactly the same probability in the two arms. What differs is how long the omissions can be spread out.
+
+\subsection{A pedigree repeated through time}
+
+Consider \(m\) positions in each generation. A directed graph \(G\) on the positions specifies which adults teach which children. An edge \(u\to v\) goes from position \(u\) \emph{this} generation to position \(v\) \emph{next} generation. Each position has \(b\) incoming and \(b\) outgoing edges. Write \(\kappa=bm\). Assume for now that there is an integer \(h\ge1\) such that every ordered pair is joined by a walk of exactly \(h\) edges. We call this the mixing condition. A single carrier can then restore the skill to the whole cohort after \(h\) consecutive generations without omissions.
+
+One couple has \(m=b=2,\ h=1\). For crossing use \(m=4\) with couples \(\{1,2\}\) and \(\{3,4\}\). The first teaches children \(1,3\), the second teaches \(2,4\). This gives \(b=h=2\). The within-family rule has two disjoint copies of the one-couple graph. We treat them separately.
+
+\para{Minimal histories}
+For a single skill let \(S_i\subseteq V\) be its carriers after \(i\) steps. Write \(e(A,B)\) for the number of edges from \(A\) to \(B\). If the carrier set goes from \(S\) to \(U\), all the \(e(S,U^c)\) opportunities to teach a noncarrier must fail. Regularity gives
+\begin{equation}\label{eq:tel}
+ e(S,U^c)=b(|S|-|U|)+e(S^c,U).
+\end{equation}
+Consequently any sequence from full to empty requires at least \(\kappa\) omissions. This is the cut bound for the layered pedigree~\cite{ford,karger}. Minimum cuts can be described by closure conditions~\cite{closures}. Here the relevant condition is closure under taking parents, between consecutive layers.
+
+\begin{definition}\label{def:cut}
+Let \(\cut(G)\) consist of histories
+\[
+ V=S_0,\ S_1,\ldots,S_{\ell-1},\ S_\ell=\varnothing
+\]
+whose intermediate sets are nonempty and proper and for which every parent of a member of \(S_{i+1}\) belongs to \(S_i\). Write \(C_G=|\cut(G)|\). The associated cut consists of the transmissions from \(S_i\) to \(S_{i+1}^c\) at each of these steps.
+\end{definition}
+
+\begin{lemma}\label{lem:cuts}
+Each such cut has \(\kappa\) edges and forces extinction from any initial configuration. The length is at most \(h+1\). Placement of the cut in time determines the history uniquely. Conversely, a loss from full to empty with exactly \(\kappa\) omitted transmissions contains such a cut.
+\end{lemma}
+\begin{proof}
+Sum~\eqref{eq:tel}. Equality is precisely the parent condition. Omitting only the cut edges realizes the displayed history from a full start, since every included child has all parents in the preceding set. Additional omissions or a smaller initial set can only reduce the carriers. A survivor \(h\) steps after the first proper set would require that set to contain every vertex, which is impossible. The first and last transitions each have at least one cut edge. They determine the time interval from the cut, and propagation from a full start recovers every set. Conversely, truncate a loss at its first empty set and start at its last full set. Equality forces the parent condition and exhausts the omissions.
+\end{proof}
+
+\para{Why 33}
+For one couple there is one immediate cut and there are two ways to leave a single carrier for one generation. Hence \(C_G=3\). For crossing there is one immediate cut and there are \(2^4-2=14\) possibilities for one intermediate set. For two intermediate sets the first must contain both members of one couple. There are six choices, since there are two intact couples to choose from and three proper subsets of the other couple. The second set can be any nonempty subset of the two children of the intact couple. This gives another \(6\cdot3=18\) histories. Thus \(C_G=1+14+18=33\). Only one of the 33 leading ways to become sterile involves losing the skill in a single generation.
+\subsection{A joint law for the times of loss}\label{sec:shock}
+
+When return to a reference state is much faster than escape, a single hitting time often has an approximately exponential law~\cite{metastable}. Here several escape times can coincide. A single training example can teach more than one skill. We allow arbitrary dependence between omissions on the \emph{same} edge. The masks \(D_e\) are still independent and identically distributed on distinct edges, including edges in different generations. Assume \(\Pp(j\in D_e)=r\) for all \(j\). For nonempty \(B\subseteq D\), put
+\[
+  r_B=\Pp(B\subseteq D_e),\qquad
+  T_j=\min\{t:\text{no adult at }t\text{ carries }j\}.
+\]
+Use the continuation of~\eqref{eq:inherit} to define these times even after the first loss. For \(A\subseteq D\) let
+\begin{equation}\label{eq:rate}
+ L(A)=\Pp\left(A\cap\bigcap_{i=1}^{\kappa}D_i\ne\varnothing\right)
+ =\sum_{\varnothing\ne B\subseteq A}(-1)^{|B|+1} r_B^\kappa ,
+\end{equation}
+where the \(D_i\) are independent masks. This is the probability that \emph{one given cut} loses a common skill in \(A\).
+
+\begin{theorem}[Joint loss times]\label{thm:joint}
+Start a mixing pedigree from complete founders. Uniformly over the within-edge laws and all nonnegative integer deadlines \(t_j\), put \(A_u=\{j:t_j\ge u\}\). Then as \(r\downarrow0\),
+\begin{equation}\label{eq:joint}
+ \Pp(T_j>t_j\ \forall j)=
+ \exp\left\{-C_G\sum_{u\ge1}L(A_u)\right\}+O_{G,d}(r).
+\end{equation}
+In particular,
+\(\Pp(T>t)=\exp\{-C_G L(D)t\}+O_{G,d}(r)\).
+\end{theorem}
+
+The time sum in~\eqref{eq:joint} is
+\(\sum_{B\ne\varnothing}(-1)^{|B|+1}r_B^\kappa\min_{j\in B}t_j\).
+The approximating law has a simple description. At the points of a rate-\(C_G\) Poisson process, draw \(\kappa\) masks and remove the skills common to all of them. Each nonempty intersection corresponds to a shared shock in the sense of Marshall and Olkin~\cite{marshall}. In particular the approximation describes simultaneous losses, including cases in which all the skills are always taught together.
+
+\begin{proof}
+We give the time-uniform estimate explicitly. Write \(H=h+1\), \(M=\max_j t_j\). Ignore the trivial case \(M=0\). A cut ending at \(u\) is eligible if it starts after the founders and its omitted transmissions include some common skill of \(A_u\). Let \(E_u\) be the occurrence of at least one such cut, with \(p_u=\Pp(E_u)\). Here a cut of length one in the first transition is allowed.
+
+\casehead{Reduction to short histories}
+Each \(E_u\) forces a missed deadline. For the converse put \(w=(\kappa+1)h\). Look back from the first loss of a particular skill \(j\) at time \(u\), using the last \(w\) transitions or all transitions if \(u<w\). If this window has at most \(\kappa\) omissions of \(j\), there is a full cohort in the window or at its left boundary. Indeed, for a full window one of the \(\kappa+1\) disjoint blocks of \(h\) steps is clean. Its starting cohort has a carrier by first loss, so its ending cohort is full. A shorter window starts with the founders. Lemma~\ref{lem:cuts} now supplies a cut ending at \(u\).
+
+The chance of at least \(\kappa+1\) omissions of \(j\) in that window is \(O_G(r^{\kappa+1})\). For a first loss at \(u\), no earlier transition before the window could have omitted \(j\) on all \(\kappa\) edges. This independent condition costs a factor of at most \((1-r^\kappa)^{(u-w)_+}\). Summing over \(u\) and \(j\) bounds the chance of any unaccounted first loss by \(O_{G,d}(r)\), even on an infinite time interval.
+
+\casehead{Dependence between cuts}
+Different placed cuts have at least \(\kappa+1\) distinct transmissions in their union by Lemma~\ref{lem:cuts}. Each must omit at least one skill. The probability is at most \((dr)^{\kappa+1}\) for sufficiently small \(r\), since distinct transmissions are independent. At each \(1\le u\le M\) the immediate cut gives \(p_u\ge r^\kappa\). A union bound gives \(p_u\le C_G d r^\kappa\). For \(u\ge H\), the first two inclusion--exclusion bounds give
+\[
+   p_u=C_G L(A_u)+O_{G,d}(r^{\kappa+1}).
+\]
+For \(0<|u-v|<H\) we also have \(\Pp(E_u\cap E_v)=O_{G,d}(r^{\kappa+1})\).
+
+\casehead{Avoidance}
+Let \(y_u=\Pp(\bigcap_{v=1}^u E_v^c)\), with \(y_u=1\) for \(u\le0\). The event \(E_u\) is independent of all masks through \(u-H\). Removing the last \(H-1\) tests before \(u\) thus gives
+\begin{align*}
+ |y_u-(1-p_u)y_{u-1}|
+ &\le\sum_{\substack{1\le v<u\\u-v<H}}
+    \big[\Pp(E_u\cap E_v)+p_up_v\big]\\
+ &=O_{G,d}(r^{\kappa+1}).
+\end{align*}
+Replace \(1-p_u\) by \(\exp\{-C_G L(A_u)\}\). This adds \(O_{G,d}(r^{\kappa+1})\) per step except at the first \(H-1\) steps, where it adds \(O_{G,d}(r^\kappa)\). The new multipliers are at most \(e^{-r^\kappa}\) through \(M\). Thus the accumulated error is at most a constant times
+\[
+   H r^\kappa + \frac{r^{\kappa+1}}{1-e^{-r^\kappa}}=O_G(r).
+\]
+Together with the first-loss estimate this proves~\eqref{eq:joint}.
+\end{proof}
+
+\begin{corollary}[Lifetime]\label{cor:life}
+For fixed \(G,d\), \(C_G L(D)T\conv\Exp(1)\), and all positive moments converge. With independent omissions \(L(D)=1-(1-r^\kappa)^d\sim d r^\kappa\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:joint} gives distributional convergence. The immediate cut for one fixed skill gives \(\Pp(T>t)\le(1-r^\kappa)^t\), and \(L(D)\le d r^\kappa\). These give a uniform exponential tail after rescaling.
+\end{proof}
+
+\subsection{The family of four}
+
+For the within-family arrangement a skill is lost only when it has been lost in \emph{both} families. The two times are independent. The family that loses it first can therefore wait a very long time for the other family to do the same. Under crossing, a lost skill can return to a household. A clean two-generation interval restores any surviving skill to everybody.
+
+\begin{corollary}[Four adults]\label{cor:four}
+With independent skills and fixed \(d\), for \(s\ge0\),
+\begin{align}
+ \lim_{r\downarrow0}\Pp_{\W}(r^4 T>s)
+  &=\left[1-(1-e^{-3s})^2\right]^d,\label{eq:within}\\
+ \lim_{r\downarrow0}\Pp_{\XX}(r^8 T>s)
+  &=e^{-33ds}.\label{eq:across}
+\end{align}
+In particular, writing \(a_d=-\log(1-\sqrt{1-2^{-1/d}})/3\),
+\[
+   \Med_{\W}T\sim a_d r^{-4},
+   \qquad \Med_{\XX}T\sim\frac{\log 2}{33d}\,r^{-8}.
+\]
+\end{corollary}
+\begin{proof}
+Apply the one-skill law to the two disjoint couples, take the maximum of their times, then the minimum over independent skills. For crossing use \(C_G=33\) in Corollary~\ref{cor:life}. Both limiting laws are continuous and strictly increasing on positive arguments, giving the medians.
+\end{proof}
+
+\para{The first three generations revisited}
+The direct cut contributes one way to lose a skill per transition. For \(t\le3\) the numbers of placed minimum cuts in the crossed graph are \(1,16,49\), obtained by adding \(1,14,18\) possible histories of lengths \(1,2,3\) at their permitted offsets. In the two separate families the count is \((3t-2)^2\), giving exactly the same numbers. At \(t=4\) the counts are 82 and 100. Theorem~\ref{thm:order} gives the stronger equality of the full probabilities through generation three for \emph{every} \(r\).
+\section{What was in the training examples?}\label{sec:linkage}
+
+\subsection{Skills that travel together}
+
+Put \(M_k=\Pp(\bigcap_{i=1}^k D_i\ne\varnothing)/r^k\), so \(M_\kappa=L(D)/r^\kappa\). The number of effective targets for a cut can differ greatly from the number of skills on the syllabus.
+
+\begin{proposition}\label{prop:bundle}
+For a fixed within-edge mask law, \(1\le M_k\le d\) and \(M_k\) increases weakly to the number of distinct events \(\{j\in D_1\}\) up to null sets. Among all laws with the prescribed marginals, copying all skills together maximizes \(\Pp(T>t)\) for each \(t\) on a fixed pedigree.
+\end{proposition}
+\begin{proof}
+The bounds follow by considering one skill and by a union bound. When the intersection of \(k\) masks is nonempty, pick its least element. The next mask contains that element with probability \(r\). This proves monotonicity. Merge equal events. Any two remaining events have intersection probability strictly less than \(r\), so the first two inclusion--exclusion bounds, divided by \(r^k\), give the limit. Finally, the probability of keeping every skill cannot exceed the probability of keeping a specified skill. If the skills always travel together, equality holds.
+\end{proof}
+
+If one long poem teaches every operation, losing it removes the entire syllabus from one transmission. If the operations are taught independently, each is a separate opportunity for a fatal omission. With the same one-skill marginals, writing the entire manual as one poem can multiply the asymptotic mean lifetime by \(d\). This comparison fixes marginal retention, with no constraint on the length of a poem.
+
+\subsection{A fixed number of examples}
+
+Suppose that each parent receives exactly \(B\) independent uniform prompts per child. A missing skill elicits a fallback. Otherwise a successful demonstration is recorded. Each child now gets exactly \(bB\) examples, even from a parent with no surviving skills. For two different skills \(i,j\) the mask law satisfies
+\begin{equation}\label{eq:fixed}
+  r=(1-1/d)^B,\qquad r_{\{i,j\}}=(1-2/d)^B\le r^2 .
+\end{equation}
+The omission events are dependent. Each skill still obeys the one-skill recursion exactly.
+
+\begin{proposition}[Fixed budget]\label{prop:neg}
+On a fixed pedigree the survival probability at any horizon with this prompt budget is at most the independent-skill survival probability with the same \(r\).
+\end{proposition}
+\begin{proof}
+The occupancy indicators of the prompt boxes are negatively associated~\cite{balls}. For completeness, the one-hot vector of one draw has this property. An increasing function on one subset of coordinates, evaluated on the vector, is its value at zero plus a nonnegative increment supported on that subset being hit. Increments for disjoint subsets cannot both be positive, giving nonpositive covariance. Independent concatenation preserves the property by conditioning first on one block and applying it again to the conditional means. Taking increasing functions on disjoint groups of coordinates also preserves it directly. Thus the entire array of hits, across draws and transmissions, has the property. Survival of each skill is increasing in its own hits, and the coordinate sets for different skills are disjoint. Apply the covariance inequality successively to the product of the survival indicators.
+\end{proof}
+
+The next estimate allows \(d\) to grow. It needs only the pairwise inequality in~\eqref{eq:fixed}. All constants now depend on the fixed mixing graph alone.
+
+\begin{lemma}[Growing syllabus]\label{lem:growing}
+If \(r_{\{i,j\}}\le r^2\) for distinct skills and \(z=d r^\kappa\le 1/2\), then uniformly in \(t\ge0\),
+\[
+   \Pp(T>t)=e^{-C_G zt}+O_G(r+z).
+\]
+\end{lemma}
+\begin{proof}
+Use the proof of Theorem~\ref{thm:joint} with common deadline \(t\). The immediate cut loses some skill with probability at least \(z-\binom d2 r^{2\kappa}\ge z/2\). An unaccounted first loss in a window costs at most \(O_G(d r^{\kappa+1})=O_G(zr)\). Now require absence of \emph{any} immediate loss before that window. Summing the geometric series costs at most \(2/z\).
+
+For two overlapping placed cuts, the same skill on distinct cuts costs at most \(d r^{\kappa+1}\) in total. Different skills cost at most \(d^2r^{2\kappa}\) even on identical cuts, by the pairwise assumption on shared edges. Thus the avoidance recursion has error \(O_G(zr+z^2)\) per step, including replacement of the single-step factor by \(e^{-C_G z}\). The bounded number of initial steps costs \(O_G(z)\). Summing the contracted errors proves the claim.
+\end{proof}
+
+\para{A training budget for a desired number of generations}
+Write \(\ell(c)\) for the length of a cut \(c\). There are
+\[
+ a_t=\sum_{c\in\cut(G)} (t-\ell(c)+1)_+
+\]
+ways to place one cut by generation \(t\). For the crossed pedigree \(a_1=1\) and \(a_t=33t-50\) for \(t\ge2\).
+
+\begin{theorem}[Training budget for an arbitrary horizon]\label{thm:coupon}
+Fix a mixing graph, \(x\in\R\), and \emph{any} sequence of integers \(t=t_d\ge1\). Under the fixed prompt budget, let
+\begin{equation}\label{eq:budget}
+ B=\left\lfloor
+ \frac{\log d+\log a_t+x}{\kappa[-\log(1-1/d)]}
+ \right\rfloor .
+\end{equation}
+Then as \(d\to\infty\),
+\[
+             \Pp(T>t_d)\longrightarrow \exp(-e^{-x}).
+\]
+\end{theorem}
+\begin{proof}
+We have \(d a_t r^\kappa\to e^{-x}\) even with the integer rounding. If \(t\to\infty\), \(a_t=C_Gt+O_G(1)\). Apply Lemma~\ref{lem:growing}.
+
+For fixed \(t\), let \(Z\) count skills lost by time \(t\). Fix \(k\) distinct skills. Each must miss at least \(\kappa\) transmissions. To leading order choose one placed cut for each skill, in \(a_t^k\) ways. If \(l\) specified skills must be omitted on the same transmission, the probability is
+\((1-l/d)^B=(1+o(1))r^l\)
+for \(l\le k\), since \(B=O(d\log d)\). It is also at most \(r^l\). Each choice therefore costs \((1+o(1))r^{k\kappa}\), uniformly over the finitely many choices. Intersections of distinct choices require at least \(k\kappa+1\) distinct skill--transmission omissions. The same bound applies to simultaneous loss with no such choice, by Lemma~\ref{lem:cuts}. Their total contribution is \(O_{G,t,k}(r^{k\kappa+1})\).
+
+It follows that \(\E\binom Zk\to e^{-kx}/k!\). The even and odd inclusion--exclusion bounds for \(\Pp(Z=0)\), followed by sending the truncation order to infinity, give the stated limit. Every sequence of horizons has a subsequence tending to infinity or a constant subsequence. Applying this observation to each subsequence proves the unrestricted result.
+\end{proof}
+
+For \(t=1\), all \(\kappa B\) prompts are drawn from complete parents. We recover the classical coupon collector limit~\cite{erdos}. At larger \(t\) the adjustment is \(\log a_t\). Replacing this by \(\log t\) ignores every loss that takes more than one generation. For the four-model control this would asymptotically replace a nominal survival probability of \(0.95\) by \(0.95^{33}\), about \(0.184\), for growing horizons.
+
+A different question is whether one schedule can keep the family going indefinitely. Appendix~\ref{app:budget} gives an exact summability test and a schedule under which both arms become sterile almost surely but only one has finite mean lifetime.
+\section{May the children choose?}\label{sec:choice}
+
+The comparison in Theorem~\ref{thm:order} fixes marriages before the children's training outcomes are known. A child old enough to marry may have access to its own training record. We now allow the entire cohort to compare records.
+
+Let \(m\) be even. The \(m\) adults form \(m/2\) couples, each with two children. All \(m\) can help run the job. Omissions are again independent across transmissions and skills. Policies may use all current repertoires and private randomization. They cannot see the next masks. Write \(\kappa=2m\).
+
+\para{One skill at a time}
+For a skill held by \(i\) adults, call a pairing balanced if it puts as many carriers as possible with noncarriers. It gives
+\[
+ n_i=(2i-m)_+
+\]
+children with two carriers as parents. The others have one or zero. For one skill alone the best rule is to balance at each generation. For several skills the prescriptions can conflict. For instance on four adults take three skills with carrier sets \(\{1,2\}\), \(\{1,3\}\) and \(\{1,4\}\). Whoever marries model 1 leaves one skill concentrated in the same couple.
+
+Our policy \(\Sel\) selects a skill with the fewest carriers and balances that skill alone. Fix all ties in advance. The following integer counts the leading histories of loss under this policy. Set \(F(0)=1\), and put
+\begin{align}
+ F(i)&=\sum_{j=0}^{n_i}\binom{n_i}{j}F(j)
+              &&(1\le i<m),\label{eq:genierec}\\
+ C_m^\Sel&=\sum_{i=0}^{m-1}\binom mi F(i).\label{eq:genie}
+\end{align}
+Since \(n_i<i\) for \(0<i<m\), these are finite sums computable in increasing order.
+
+\begin{theorem}[Choosing after training]\label{thm:genie}
+For fixed even \(m\), fixed \(d\) and \(s\ge0\),
+\begin{equation}\label{eq:sharp}
+ \lim_{r\downarrow0}\sup_\pi \Pp_\pi(r^{2m}T>s)
+ =\lim_{r\downarrow0}\Pp_\Sel(r^{2m}T>s)
+ =e^{-dC_m^\Sel s}.
+\end{equation}
+Also \(\sup_\pi \E_\pi T\sim\E_\Sel T\sim 1/(d C_m^\Sel r^{2m})\).
+\end{theorem}
+
+\begin{proof}
+\casehead{An upper bound with incompatible marriages}
+First allow each skill to choose its own pairing. For one skill, replacing two couples with carrier counts \((2,0)\) by two with counts \((1,1)\) stochastically increases the total number of carrier children. Use four independent \(\Ber(1-r)\) variables. The old total is the sum of the maxima of two disjoint pairs of variables. The new total is the sum of all four. Repeating gives a balanced pairing. Its count transition is increasing in the initial count, by adding carriers one at a time, first to empty couples and then to couples with one carrier.
+
+Given any actual pairing and past, the next counts are independent across skills. Couple their conditional quantiles to those of independent, separately balanced count chains using fresh independent uniforms, one per skill. The chain for each skill dominates its actual count pathwise. One may then sample the detailed outcomes conditional on the actual counts to provide the next policy with its full history. Thus even the best common pairing cannot outlive the minimum of the independent chains in stochastic order.
+
+\casehead{Rare losses of one balanced skill}
+Order the transmission slots by parental carrier counts, breaking ties deterministically, and supply fresh masks in this order. The count is then a deterministic function of the preceding count and those slots. If a transition goes from \(i\) to \(j\), it requires at least \(2(i-j)\) omissions by~\eqref{eq:tel}. Equality requires every carrier child to have two carrier parents. There are \(\binom{n_i}j\) ways to choose those children, and all other transmissions from carrier parents must fail. This determines the omitted slots uniquely. The first step from full allows \(\binom mi\) choices of a proper set of survivors. Thus~\eqref{eq:genierec}--\eqref{eq:genie} count exactly the minimum fatal histories. They have length at most \(m\).
+
+Here the pairing can depend on the state, so we justify using these patterns as rare events. A clean step takes a positive count \(i\) to \(\min(2i,m)\). Use \(l=m\) clean steps to restore any positive count. In a window of \((\kappa+1)l\) steps with at most \(\kappa\) omissions there is a clean block of length \(l\). A shorter initial window starts full. As in Lemma~\ref{lem:cuts}, any first loss in such a window must use exactly \(\kappa\) omissions from the last full state. Conversely, a placed minimum pattern produces loss if it is preceded by \(l\) clean steps and has no extra omissions during the pattern, unless loss has already occurred. At the initial boundary require only the available preceding steps to be clean.
+
+Up to \(t=\lfloor s r^{-\kappa}\rfloor\), the probability of any \(\kappa+1\) omissions in a window of fixed length is \(O_{m,s}(r)\) by a union bound. Take this length large enough to include both the preceding clean interval and a whole pattern. Off that event the presence of any complete pattern by \(t\) is equivalent to loss by \(t\). Distinct patterns have distinct omitted slot sets, since the first and last steps have omissions and replay from full determines the states. The avoidance calculation in Theorem~\ref{thm:joint}, with \(C_m^\Sel\) patterns and one skill, gives limit \(e^{-C_m^\Sel s}\). Independence gives the right-hand side of~\eqref{eq:sharp} for the upper bound.
+
+\casehead{One marriage per model suffices}
+Couple \(\Sel\) to the separate chains afresh, now using the same ordered omission slots for each skill in each system. Ordering slots differently for different skills is valid by independence. When only one skill is below full, its count follows the separately balanced transition exactly.
+
+In an interval free of all omissions, no surviving skill loses carriers. If some skill is below full and none is lost, the selected one strictly gains carriers. Thus \(dm\) clean steps restore both systems to full from any surviving configuration. Look back from the earliest loss in either system over \((\kappa+1)dm\) steps. Except on an event of probability \(O_{m,d,s}(r)\) over the stated horizon, every such window has at most \(\kappa\) omissions \emph{in total}. There is a common full state after a clean block or at the founders. Since losing even one skill from full requires \(\kappa\) omissions of that skill, every omission since the common full state concerns that same skill. Its two count paths then agree. The systems have the same first loss on this event.
+
+Finally, independently of the policy, omitting one specified skill on all \(2m\) slots gives \(\Pp_\pi(T>t)\le(1-r^{2m})^t\). The scaled tails are uniformly integrable. Integrating the upper bound from the separate chains and the attained limit proves the mean assertion.
+\end{proof}
+
+\begin{corollary}[Four adults with access to their records]\label{cor:marriage}
+For \(m=4\), \(F(1)=F(2)=1,\ F(3)=4\), so \(C_4^\Sel=27\). Compared with the best arrangement made before training, choosing partners after training increases asymptotic mean lifetime by a factor \(33/27=11/9\).
+\end{corollary}
+
+Figure~\ref{fig:arrange} illustrates one of the six histories removed from the count of 33. In all six, exactly two carriers remain, the two are assigned to each other, and one or both of their children carry the skill forward. After seeing the records, the two carriers can be introduced to other people.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[plate]
+\tikzset{
+ alive/.style={fill=linea,draw=midnight,line width=.6pt},
+ gone/.style={fill=white,draw=slate,line width=.8pt},
+ link/.style={line width=1.0pt,draw=linea},
+ failed/.style={line width=.85pt,densely dotted,draw=ember},
+ miss/.pic={\draw[ember,line width=1.2pt](-1.7,-1.7)--(1.7,1.7) (-1.7,1.7)--(1.7,-1.7);}
+}
+\node[hdr] at (0,132){Paired together};
+\node[hdr] at (126,132){Paired apart};
+\draw[guide](0,122)--(112,122) (126,122)--(238,122) (119,17)--(119,140);
+\foreach \dx in {0,126}{
+ \begin{scope}[xshift=\dx pt]
+  \foreach \x in {24,86}{
+     \filldraw[fill=cloud,draw=rulegray,rounded corners=8pt,line width=.5pt](\x-20,99)rectangle(\x+20,115);}
+  \draw[link](13,107)--(13,73);
+  \draw[failed](13,107)--(35,73);
+  \pic at (28.5,83){miss};
+  \foreach \x in {13,35}{
+    \draw[failed](13,73)--(\x,39);
+    \pic at($ (13,73) ! .55 ! (\x,39) $){miss};}
+  \foreach \x in {13,35,75,97}{
+   \filldraw[gone](\x,73)circle(4.25);
+   \filldraw[gone](\x,39)circle(4.25);
+   \filldraw[gone](\x,107)circle(4.25);}
+  \filldraw[alive](13,73)circle(4.25);
+  \filldraw[alive](13,107)circle(4.25);
+  \draw[guide](0,27)--(112,27);
+ \end{scope}}
+ \draw[link](35,107)--(13,73);
+ \draw[failed](35,107)--(35,73);
+ \pic at(35,95){miss};
+ \filldraw[alive](35,107)circle(4.25);
+ \filldraw[alive](13,73)circle(4.25);
+ \begin{scope}[xshift=126pt]
+ \foreach \x in {75,97}{
+    \draw[failed](75,107)--(\x,73);
+    \pic at ($ (75,107) ! .55 ! (\x,73) $){miss};
+    \filldraw[gone](\x,73)circle(4.25);}
+ \filldraw[alive](75,107)circle(4.25);
+ \end{scope}
+ \node[sub]at(56,15){\(4+2+2=8\) omissions};
+ \node[sub]at(182,15){\(4+3+2=9\) omissions};
+ \filldraw[alive](4,0)circle(3.3);
+ \node[lab,anchor=west]at(11,0){Carrier};
+ \filldraw[gone](68,0)circle(3.3);
+ \node[lab,anchor=west]at(75,0){Noncarrier};
+ \pic at(143,0){miss};
+ \node[lab,anchor=west]at(150,0){Lost demonstration};
+\end{tikzpicture}
+\caption{A loss averted by reading the children's records. Four earlier omissions leave two carriers in the top row. Having them marry each other allows two more omissions to leave a single carrier. Separating them requires a third omission to obtain the same outcome. The last carrier then fails to teach either child.}\label{fig:arrange}
+\Description{The two carriers are in the same couple on the left and in different couples on the right. The same loss takes eight versus nine omissions including four before the pictured generations.}
+\end{figure}
+
+\subsection{More than two households}\label{sec:more}
+
+For \(m=2^k\) positions label each adult by a \(k\)-bit word. Pair \(0s\) and \(1s\), and let them train \(s0\) and \(s1\). This is the binary de Bruijn graph~\cite{bruijn}. After \(k\) steps every ancestor has a path to every child. No two-parent pedigree can achieve this sooner, since a child has at most \(2^l\) ancestors \(l\) steps back.
+
+To count the cuts for any mixing pedigree let \(N(S)\) be the children all of whose parents lie in \(S\). Set \(J(\varnothing)=1\). For nonempty proper \(S\), and then for the founders, compute
+\begin{equation}\label{eq:countcuts}
+ J(S)=\sum_{U\subseteq N(S)}J(U),\qquad
+ C_G=\sum_{S\subsetneq V}J(S).
+\end{equation}
+The recursion terminates by the length bound in Lemma~\ref{lem:cuts}. Each summand selects the next set in Definition~\ref{def:cut}.
+
+\begin{table}[h]
+\centering
+\caption{Leading loss counts for one skill. Multiply the count by \(r^{2m}\) to obtain the leading loss rate. The middle column uses a fixed pedigree. The last uses observed repertoires.}\label{tab:larger}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Adults &Binary de Bruijn&After training\\
+\midrule
+2&3&3\\
+4&33&27\\
+8&4,323&1,611\\
+16&76,824,033&4,052,043\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\para{Separating the exponent from the constant}
+All \(2m\) transmissions can fail together, so both columns of Table~\ref{tab:larger} attain the best possible exponent. Part of the fixed pedigree's larger constant comes from letting the last two carriers marry each other.
+\section{Is monogamy optimal?}\label{sec:partners}
+
+Each child still has two parents and each adult two children. The children may now have different co-parents. Join the parents of each child by an edge. Every vertex has degree two, so the result is a union of cycles. A double edge means a couple has both children together. Call the arrangement \emph{monogamous} if every cycle has length two. Assigning children to positions links the generations.
+
+\subsection{The first detectable effect}
+
+\begin{theorem}[Great-great-grandchildren]\label{thm:monogamy}
+Start with complete founders, \(m\ge4\) even, \(d\ge1\) independent skills and \(0<r<1\). Among fixed pedigrees, monogamy minimizes the probability of having great-great-grandchildren. A single cycle of partners maximizes it. Both equality conditions are exact. The probabilities of having children, grandchildren and great-grandchildren are the same in every pedigree.
+\end{theorem}
+
+\begin{proof}
+Having generation four means that \(T>3\). Work first with one skill. All founders can teach it. Each member of generation one can teach it independently with probability \(p=1-r^2\). Given \(k\) carriers in any cohort, loss in the next cohort has probability \(r^{2k}\), independent of the arrangement. This proves equality through the birth of generation three.
+
+Write \(\pi=(1-p,p)\). Conditional on the carrier indicators \(x_i\) in generation one, the child of parents \(i,j\) has the skill with probability \(1-r^{x_i+x_j}\). Its two transmissions to generation three therefore both fail to deliver the skill with probability \(r^2+p r^{x_i+x_j}\). These events are conditionally independent across children. Averaging around each cycle, with half the vertex weight on each incident edge, gives
+\begin{align}
+ M_{ab}&=\sqrt{\pi_a\pi_b}\,(r^2+p r^{a+b}),\qquad a,b\in\{0,1\},\notag\\
+ \Pp(T>3)&=\left(1-\prod_{\ell\in\mathcal L}\operatorname{tr}(M^\ell)\right)^d ,
+ \label{eq:trace}
+\end{align}
+where \(\mathcal L\) is the multiset of cycle lengths.
+
+The matrix is the sum of two positive rank-one forms on the independent vectors \((\sqrt{\pi_a})_a\) and \((r^a\sqrt{\pi_a})_a\). Both eigenvalues \(u,v\) are positive. Joining two cycles strictly reduces the product, since
+\[
+ u^{a+b}+v^{a+b}<(u^a+v^a)(u^b+v^b).
+\]
+Conversely \(u^\ell+v^\ell\le(u^2+v^2)^{\ell/2}\) for every \(\ell\ge2\), strictly for \(\ell>2\). Multiplying gives the claim.
+\end{proof}
+
+We have controlled for the number of children.
+
+The earlier four-model result compares two monogamous arrangements. Both are minimizers in Theorem~\ref{thm:monogamy}. They first differ in whether their great-great-grandchildren can have children. Appendix~\ref{app:households} gives the minimum for any fixed number of parents per child.
+
+\para{The return of the poetry}
+As \(r\downarrow0\), the matrix \(M/r^2\) tends to
+\[
+ \begin{pmatrix}1&1\\1&2\end{pmatrix}
+ =\begin{pmatrix}0&1\\1&1\end{pmatrix}^{\!2}.
+\]
+The second matrix is twice the transition matrix for the poetic signatures of Section~\ref{sec:poetry}. At eight models the coefficient of \(r^{16}\) in the probability of losing a single skill by generation three is \(2{,}207\) for one cycle of eight, \(47^2=2{,}209\) for two cycles of four, and \(7^4=2{,}401\) for four couples.
+
+\subsection{Circular mating}
+
+Put the \(m\) positions on a ring. Parent \(i\) teaches positions \(i\) and \(i+1\) modulo \(m\) in the next cohort. For one skill this is directed bond percolation on a cylinder. With one or two occupied parents the occupation probabilities are \(p_1=1-r\) and \(p_2=1-r^2=p_1(2-p_1)\), the bond line of the Domany--Kinzel automaton~\cite{domany,directed}. We fix the circumference and let the failure probability go to zero. This ring attains the early optimum of Theorem~\ref{thm:monogamy} for even \(m\ge4\).
+
+\begin{proposition}[Circular rule]\label{prop:circle}
+For every \(m\ge2\), the ring mixes in \(m-1\) steps and
+\[
+                       C_{\rm ring}=\binom{2m-1}{m}.
+\]
+\end{proposition}
+\begin{proof}
+The displacement in \(k\) steps can be any integer from zero through \(k\). In a minimum history, a child at position \(i\) requires the previous occupant of \(i\) to have been a carrier. Hence each position has a last carrier time \(t_i\), starting with the founders at time zero. The other parent imposes \(t_{i+1}\le t_i+1\). These are all the constraints, apart from \(\min_i t_i=0\) because the first transition leaves the full state. Conversely these heights give the history \(S_j=\{i:t_i\ge j\}\) up to its first empty set.
+
+Now \(g_i=1+t_i-t_{i+1}\) are nonnegative integers summing to \(m\). Any such list determines the heights up to a common shift, fixed by the minimum. There are \(\binom{2m-1}{m}\) lists.
+\end{proof}
+
+For four adults the circular rule has 35 leading ways to lose a skill, compared with 33 for the crossed couples. For eight, the corresponding counts are 6,435 and 4,323. The assignment of children to positions matters even when the partnerships have been settled.
+\subsection{A census of eight-model pedigrees}\label{sec:census}
+
+We enumerate all directed graphs on eight labeled positions in which every vertex has two incoming and two outgoing edges. Parallel directed edges are excluded because the parents must be distinct. An edge \(i\to i\) connects different generations. Ramanath and Walsh~\cite{census} counted these graphs by alternating cycles. We recover their class count and evaluate every class under repeated transmission, with child positions fixed before training. We write \(\mu_d(G)=\E_G T\) for \(d\) independent skills, starting from complete founders.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[plate]
+  \tikzset{
+    child/.style={circle,fill=midnight,text=white,minimum size=15pt,font=\sffamily\bfseries\small},
+    adult/.style={font=\sffamily\bfseries\small},
+    bond/.style={line width=1.45pt,line cap=round}
+  }
+  \node[hdr] at (0,135) {Eight parents, eight children};
+  \foreach \x/\offset/\col in {0/0/linea,122/4/lineb}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[bond,\col,rounded corners=4pt](24,105)--(94,105)--(94,38)--(24,38)--cycle;
+      \foreach \u/\v/\k/\l in {24/105/1/-15,94/105/2/15,94/38/3/15,24/38/4/-15}{
+        \pgfmathtruncatemacro{\name}{\k+\offset}
+        \fill[white](\u,\v) circle (10.7);
+        \ifnum\offset=0
+          \pic at (\u,\v){botA};
+        \else
+          \pic at (\u,\v){botB};
+        \fi
+        \node[adult,xshift=\l pt]at(\u,\v){\name};}
+    \end{scope}}
+  \foreach \u/\v/\k in {59/105/1,59/38/2,181/105/3,181/38/4,
+                         94/71.5/5,24/71.5/6,216/71.5/7,146/71.5/8}
+     \node[child]at(\u,\v){\k};
+  \node[sub,text=linea]at(59,76){Parents};
+  \node[lab,text=linea]at(59,64){1 to 4};
+  \node[sub,text=lineb]at(181,76){Parents};
+  \node[lab,text=lineb]at(181,64){5 to 8};
+  \draw[guide](0,20)--(240,20);
+  \pic[scale=.78] at(9,7){botA};
+  \node[lab,anchor=west]at(21,7){Parent position};
+  \node[child,scale=.76]at(117,7){5};
+  \node[lab,anchor=west]at(130,7){Child's next position};
+\end{tikzpicture}
+\caption{An optimal assignment at eight models. Each edge is one child. Parents 2 and 3 train the next occupant of position 5. The two squares are connected across generations. Exchanging the labels 7 and 8 at every step gives the runner-up.}\label{fig:eight}
+\Description{The parent pairs of children one through eight are 12, 34, 56, 78, 23, 41, 67 and 85. Each of the eight parents has two partners.}
+\end{figure}
+
+\begin{theorem}[Eight models, computer assisted]\label{thm:eight}
+There are \(187{,}530{,}840\) labeled pedigrees in this class. Up to a common relabeling of all cohorts, there are \(5{,}055\), of which \(4{,}806\) mix. The following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The least \(C_G\) among mixing pedigrees is \(3{,}325\). Four classes attain it, all with two cycles of four partners. Among monogamous pedigrees the unique mixing minimizer up to relabeling is the binary de Bruijn graph, with \(C_G=4{,}323\).
+\item For each fixed \(d\), for all sufficiently small \(r>0\), the only maximizers of \(\mu_d\) are Figure~\ref{fig:eight} and its edge reversal, up to relabeling. Exchanging children 7 and 8 and taking the reversal gives the other two leading classes. The ratio of the unrestricted and monogamous optima tends to \(4{,}323/3{,}325\).
+\item At \(r=1/100\) the same maximizers and runners-up hold for every \(1\le d\le10{,}000\). The de Bruijn graph is optimal among monogamous pedigrees. The ratio of the two optima lies in
+\[
+ (1.29520118870011,\;1.29520118870012).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+An edge survives when its demonstration reaches the child. From complete founders a skill survives \(t\) generations exactly when some open path traverses all \(t\) layers. Reversing time and all edges preserves this event in law, at every \(r\) and \(t\). Thus two of the four leading classes can be accounted for without arithmetic.
+
+For each partition of eight into parts at least two, draw those cycles of parents and assign the eight child positions bijectively to their edges. Equal parallel edges are interchangeable. Relabelings that leave the parent multigraph unchanged act on these assignments. Keeping one representative per orbit gives Table~\ref{tab:census}. We test mixing and compute~\eqref{eq:countcuts} on each mixing representative. Appendix~\ref{app:census} gives the checks and treats the remaining pedigrees.
+
+Write \(G_+\) for Figure~\ref{fig:eight} and \(G_-\) for its transposition of the last two children. Solving for the reciprocal mean as a power series gives
+\begin{align}
+ \mu_1(G_-)^{-1}-\mu_1(G_+)^{-1}
+   &=110r^{21}+O(r^{22}).\label{eq:split}
+\end{align}
+Lemma~\ref{lem:many} below shows \(\mu_d=\mu_1/d+O_G(1)\), so the sign persists for fixed \(d\). All other mixing classes have \(C_G\ge3{,}328\), and nonmixing classes have smaller lifetime order. This proves the small-loss assertion. The finite bounds in Appendix~\ref{app:census} give (iii).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Every eight-model pedigree. The cycle lengths describe the parents. Counts in the next two columns are up to relabeling. The last column minimizes over the mixing classes in each row.}\label{tab:census}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Cycles & All & Mixing & Least \(C_G\)\\
+\midrule
+\(8\) & 2,550 & 2,550 & 3,331\\
+\(6+2\) & 896 & 828 & 3,557\\
+\(5+3\) & 806 & 752 & 3,328\\
+\(4+4\) & 359 & 334 & \textbf{3,325}\\
+\(4+2+2\) & 208 & 164 & 3,785\\
+\(3+3+2\) & 211 & 167 & 3,550\\
+\(2+2+2+2\) & 25 & 11 & 4,323\\
+\midrule
+All & 5,055 & 4,806 & 3,325\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\para{Follow-up matters}
+There is no fixed eight-model pedigree that maximizes survival at every horizon at \(r=1/100\). Theorem~\ref{thm:monogamy} requires one cycle for generation four. Theorem~\ref{thm:eight} requires two cycles for the largest one-skill mean. A pointwise optimum for any \(d\) would also be one for one skill, by taking \(d\)th roots. Even restricting attention to pedigrees with the fastest possible mixing does not resolve the discrepancy. The best count among pedigrees that mix in three steps is 3,785. All four leading pedigrees take four steps.
+
+\para{Placement error}
+At one percent loss and 10,000 skills, switching the last two children at every birth reduces the expected lifetime by between \(8.35480969\) and \(8.35480972\) trillion generations. The two designs agree on the parents of every child up to the assignment of positions. The effect first enters the reciprocal one-skill mean at order twenty-one.
+\subsection{From one skill to an arbitrary syllabus}\label{sec:many}
+
+A direct chain on the joint carrier sets in the eight-model example has \(256^{10{,}000}\) states. Taking the one-skill mean and dividing by 10,000 has a bounded error in \emph{generations}. A relative error estimate alone could easily obscure the effect in~\eqref{eq:split}.
+
+Consider one skill in a mixing pedigree with \(m\) vertices and degree \(b\). Starting full, let \(\sigma\) be the first strictly positive time the state is full or empty. Call this interval an excursion, with a return in one step allowed. Write \(L\) for the event it ends empty, \(\beta=\Pp(L)\), \(a=1-r^b\), and
+\begin{equation}\label{eq:excess}
+ B=\sum_{j\ge1}a^{-j}\Pp(\sigma>j,L).
+\end{equation}
+Renewal gives \(\mu_1=\E\sigma/\beta\).
+
+\begin{lemma}[An absolute error bound]\label{lem:many}
+For independent skills, whenever \(B\) is finite, simultaneously for all \(d\ge1\),
+\[
+ 0\le\mu_d-\frac{\mu_1}{d}
+ \le 1+(1-1/d)\mu_1 B .
+\]
+For fixed mixing \(G\) this is \(O_G(1)\) as \(r\downarrow0\), uniformly in \(d\). For all mixing pedigrees in Table~\ref{tab:census} at \(r=1/100\) the error is less than 6,210 generations.
+\end{lemma}
+
+\begin{proof}
+If \(B\ge1\) the upper bound follows from \(\mu_d\le\mu_1\). The lower bound below holds without a constraint on \(B\). For the proof of the upper bound suppose \(B<1\).
+
+For a single skill set \(s_t=\Pp(T_1>t)\) and \(R_t=\mu_1^{-1}\sum_{j\ge t}s_j\). From any nonempty state the chance of surviving one step is at least \(a\). Therefore \(s_{t-j}\le a^{-j}s_t\) for \(j\le t\).
+
+A surviving cohort is at most as good as a full restart. If it returns to full before loss, its remaining lifetime includes a fresh copy of the original lifetime. The probability of surviving to \(t\), being below full and then failing before the next full state is at most
+\[
+ \sum_{j=1}^t s_{t-j}\Pp(\sigma>j,L)\le B s_t .
+\]
+Indeed, separate according to the last full state at \(t-j\) and use independence of future masks. Taking expectations of the residual lifetime proves
+\[
+                    (1-B)s_t\le R_t\le s_t.
+\]
+Now \(R_0=1,\ R_t\downarrow0\), and \(R_t-R_{t+1}=s_t/\mu_1\). Independence gives
+\[
+ \frac{\mu_d}{\mu_1}
+ =\sum_{t\ge0}(R_t-R_{t+1})s_t^{d-1}.
+\]
+For \(d\ge2\) this dominates the upper Riemann sum of \(x^{d-1}\). When \(B<1\) it is bounded above by the upper sum of \(\min(1,x/(1-B))^{d-1}\) on the same partition. Their integrals are \(1/d\) and \(B+(1-B)/d\). The mesh is at most \(1/\mu_1\), and either increasing integrand has total variation one. This proves the bound. For \(d=1\) equality on the left is immediate.
+
+Finally an omission-free block of \(h\) steps, where \(h\) is a mixing time, forces the excursion to end. With \(\rho=1-(1-r)^{bmh}\), for any positive integer \(k\) with \(\rho<a^h\) we have
+\begin{equation}\label{eq:exctail}
+ B\le kh\,a^{-kh}\beta+
+ h a^{-h}\frac{(\rho/a^h)^k}{1-\rho/a^h}.
+\end{equation}
+Use \(\Pp(\sigma>j,L)\le\beta\) up to \(kh\), then \(\Pp(\sigma>j)\le\rho^{\lfloor j/h\rfloor}\). Since \(\E\sigma\le h/(1-\rho)\) and \(\mu_1\le r^{-bm}\), taking \(k=bm+1\) proves the asymptotic statement. In particular \(B\to0\) by Corollary~\ref{cor:life}.
+
+For eight models the census gives \(h\le10\). Use \(h=10,k=400\), \(a=0.9999\) and \(\rho=1-0.99^{160}\). The first step returns to full with probability \(a^8\), so
+\[
+ \E\sigma\le1+(1-a^8)10/(1-\rho)<1.04.
+\]
+In~\eqref{eq:exctail} the multiplier of \(\beta\) is below 5,968 and the remaining term is below \(1.2\cdot10^{-37}\). The one-skill mean is at most \(10^{32}\). Hence \(1+\mu_1 B<1+5{,}968\cdot1.04+1.2\cdot10^{-5}<6{,}210\).
+\end{proof}
+\section{The optimal temperature for inbreeding}\label{sec:temperature}
+
+Temperature affects the distribution of a model trained on its own samples~\cite{heat}. A softmax learner can assign positive probability to a correct command absent from the data. We now give each model this opportunity. It is important to specify \emph{when} the model samples and whether its children see the same sample.
+
+\para{Positive probabilities}
+On each skill prompt give the learner just two completions, the working command and a fallback. There is one fallback example and \(k\) successful demonstrations. Fit the log odds of success by maximum likelihood over \(\{-1,+1\}\), breaking ties toward \(+1\). The difference between the two log likelihoods, in favor of \(+1\), is \(k-1\). Thus the greedy answer works exactly when \(k\ge1\), as in the support learner. Both completions always have positive probability.
+
+Adults use greedy answers to run the training job. When writing the instructional material for their children, each adult samples one response per prompt at temperature \(\tau\). Both children get a copy, independently subject to omission with probability \(r\). Only working commands are added to the single fallback example for each prompt. The chance of departing from the greedy answer is
+\begin{equation}\label{eq:temp}
+  \eta=\frac{1}{1+\exp(1/\tau)},\qquad \eta(0)=0.
+\end{equation}
+Samples are independent across adults, prompts and generations. A parent who cannot reliably execute a command may therefore put a correct example of it in both children's training sets. The example can restore a skill while the other household still knows how to run the job.
+
+Here sterility is assessed before writing the instructional material. Stop at the first cohort unable to run the job greedily. With unlimited attempts at execution and a verifier for every proposed command, the full-support model would eventually answer every prompt. That is a different stopping rule.
+
+\begin{table}[t]
+\centering
+\caption{Sampling a demonstration once for both children. Median first sterile generation at \(r=0.01\), \(d=10{,}000\). Execution is greedy in all rows.}\label{tab:hot}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Departure \(\eta\)& Within families & Across families\\
+\midrule
+\(0\)&275,048&20,064,165,678\\
+\(1/20{,}000\)&1,227,779&7,037,221,429\\
+\(1/10{,}000\)&1,047,805&3,131,419,835\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:hot} reports the finite medians. Figure~\ref{fig:therapy} plots the limiting effect on the mean. The table uses the same nine-state calculation as Table~\ref{tab:median}. First replace the number \(i\) of carriers in each couple by the sum of independent \(\Bin(i,1-\eta)\) and \(\Bin(2-i,\eta)\) variables. Then apply \(K_a\) to the resulting numbers of correct demonstrations. Make \((0,0)\) absorbing for each skill to record its \emph{first} loss. Testing only whether the skill is present at the deadline would now count recoveries after sterility.
+
+\begin{theorem}[Temperature depends on the pedigree]\label{thm:temp}
+Fix \(d\). Allow a common \(\eta\in[0,1/2]\), constant across generations, to depend on \(r\). Put
+\[
+ c_*=\frac{\sqrt{13}-2}{3},\qquad
+ f(c)=\frac{c}{(1+c)^2(3+c)^2}.
+\]
+As \(r\downarrow0\),
+\begin{align}
+ \sup_\eta\E_{\W,\eta} T&\sim \frac{f(c_*)}{d r^6},&
+ \sup_\eta\E_{\XX,\eta} T&\sim \frac{1}{33d r^8}.\label{eq:opt}
+\end{align}
+A sequence attains the within-family optimum up to a factor tending to one exactly when \(\eta/r^2\to c_*\). For crossing the corresponding condition is \(\eta/r^2\to0\). For sufficiently small \(r>0\) the unique mean-maximizing temperature under crossing is exactly zero.
+\end{theorem}
+
+In the units of~\eqref{eq:temp}, a within-family optimum satisfies
+\[
+ \frac1{\tau}=2\log(1/r)-\log c_*+o(1).
+\]
+At \(r=0.01\) the leading prescription is about \(0.102\). Multiplying all logits by a constant would rescale this temperature. No temperature was estimated for the agents in the report.
+
+\subsection{Why the control group should sample at zero}\label{sec:hotcross}
+
+The optimality of zero temperature for crossing holds exactly for sufficiently small loss. The proof works for any mixing pedigree with \(b\) children per adult, one instructional sample per adult per skill and \(d\) fixed independent skills. Let \(j(c)\) count, over all transitions in a minimum history \(c\), carrier parents whose \(b\) children are all noncarriers. Set \(a=r^b+\eta\) and
+\begin{equation}\label{eq:hotpoly}
+   D_G(r,\eta)=\sum_{c\in\cut(G)} a^{j(c)} r^{bm-bj(c)} .
+\end{equation}
+
+\begin{lemma}[A common sample for all children]\label{lem:hotcross}
+As \(r,\eta\to0\), for complete founders,
+\[
+     dD_G(r,\eta) T\conv\Exp(1),\qquad
+     \E T\sim 1/(dD_G(r,\eta)).
+\]
+For every sufficiently small fixed \(r>0\), the unique maximum of the mean over \(\eta\in[0,1/2]\) is at \(\eta=0\).
+\end{lemma}
+\begin{proof}
+Use the joint chain of \(d\) carrier sets, stopped at the first loss. Start full. End an excursion at the first positive time \(\sigma\) of either a loss \(L\) or a full return. With no omissions or departures, every fertile state is full after \(h\) steps. The transition submatrix \(Q\) on fertile non-full states thus satisfies \(Q(0,0)^h=0\). Its entries are polynomials. Consequently \(\beta=\Pp(L)\) and \(\E\sigma\) are analytic near the origin, by the inverse of \(I-Q\). Excursion lengths have uniformly bounded second moments by the clean-block argument of Lemma~\ref{lem:many}, and \(\E\sigma\to1\).
+
+Give each omission weight one and each departure weight \(b\). For the skill first lost, each carrier-to-noncarrier edge must be blocked. A departure can block at most \(b\) edges. By~\eqref{eq:tel} the weight is at least \(bm\). Equality uses every fault for one skill, excludes departures by noncarriers and forces a minimum history. In particular the other skills remain full. For a parent with all \(b\) edges blocked, either the common sample is incorrect or all \(b\) transmissions are omitted. The leading terms add to \(\eta+r^b\). Every other blocked edge requires a separate omission.
+
+These events determine the history by replay from full. No two different choices represent the same pattern of faults. Conversely each such choice gives an excursion ending in loss. Only finitely many steps can contribute at any fixed weight, since every intervening block of \(h\) steps requires a fault. Expanding the probabilities of no other faults contributes a factor one to the lowest order. Thus with \(z=a^{1/b}\),
+\begin{align*}
+ (\E T)^{-1}&=\beta/\E\sigma=dD_G(r,\eta)+O(z^{bm+1}),\\
+ \partial_\eta(\E T)^{-1}
+   &=d\,\partial_\eta D_G(r,\eta)+O(z^{bm+1-b}).
+\end{align*}
+The derivative estimate follows term by term in the convergent power series. A monomial of weight \(k\) has size at most \(z^k\), and differentiation decreases its weight by \(b\).
+
+The immediate cut alone contributes \(a^m\), with derivative \(m a^{m-1}\). All other terms have nonnegative derivative. The reciprocal mean is therefore strictly increasing in \(\eta\) throughout a fixed neighborhood of zero for positive \(r\). Away from zero there is a uniform positive chance all adults give a wrong sample for a fixed skill. The mean there stays bounded, whereas the mean at zero diverges. This proves uniqueness.
+
+Finally for \(s\ge0\) put \(u=s\beta/\E\sigma\). Successive excursions give
+\[
+ \E e^{-u T}=
+ \frac{\E[e^{-u\sigma}\ind_L]}
+ {1-\E[e^{-u\sigma}\ind_{L^c}]}.
+\]
+The numerator is \(\beta+o(\beta)\) since \(\E[\sigma\ind_L]=O(\sqrt\beta)\). The denominator is \(\beta+u\E\sigma+o(\beta)\) by the second moment bound. The ratio tends to \(1/(1+s)\), proving the distributional claim.
+\end{proof}
+
+For crossing, write \(z=r^2/a\). The 33 histories give \(D_G=a^4H(z)\), where
+\[
+ H(z)=3+12z+14z^2+4z^3 .
+\]
+Grouped by length, the immediate cut contributes \(1\), the fourteen two-step cuts \(2+8z+4z^2\), and the eighteen three-step cuts \(4z+10z^2+4z^3\).
+\subsection{Sibling pairing and the return of a lost skill}
+
+In one isolated family all carriers may disappear, only to be followed by a correct sample from a noncarrier. We need the first time that \emph{both} families lack the same skill. A return probability gives an exact calculation of this coincidence.
+
+\begin{lemma}[Two isolated families]\label{lem:return}
+Consider one skill. Write \(T^{(1)}\) for its first simultaneous absence and set
+\[
+ A=(r^2+\eta)(3r^2+\eta),\qquad
+ M=\frac{3A+2\eta}{2A^2}.
+\]
+Along every sequence \(r,\eta\to0\), for each fixed \(s\ge0\),
+\begin{equation}\label{eq:lap}
+ \E e^{-sT^{(1)}/M}=
+ \left(1+s+\frac{2A^2}{(3A+2\eta)^2}s^2\right)^{-1}+o(1).
+\end{equation}
+The scaled times have uniformly integrable positive powers of every fixed order.
+\end{lemma}
+
+\begin{proof}
+\casehead{One family}
+Use a three-state chain \(P\) for one family's carrier count \(i\in\{0,1,2\}\), allowing returns from zero. Let \(v=\eta+(1-\eta)r,\ w=1-\eta+\eta r\), and let \(v_2,w_2\) denote the corresponding expressions with \(r^2\) in place of \(r\). Direct conditioning on the two shared samples gives
+\begin{align*}
+ P_{i0}&=v_2^i w_2^{2-i},\\
+ P_{i1}&=2(v^i w^{2-i}-P_{i0}),\qquad
+ P_{i2}=1-P_{i0}-P_{i1}.
+\end{align*}
+Erase visits to state 1. The two transition probabilities between the remaining states, from 2 to 0 and from 0 to 2, respectively, are
+\[
+ \alpha=P_{20}+\frac{P_{21}P_{10}}{1-P_{11}},\qquad
+ \beta=P_{02}+\frac{P_{01}P_{12}}{1-P_{11}}.
+\]
+For \(a=r^2+\eta\) the preceding formulas give
+\begin{align*}
+ P_{20}&=a^2(1+O(a)),&
+ P_{21}&=2r^2+O(a^{3/2}),\\
+ P_{10}&=a(1+O(a)),&
+ P_{11}&=O(\sqrt a),\\
+ 1-P_{00}&=2\eta(1+O(a)),&
+ P_{01}&=O(\eta\sqrt a).
+\end{align*}
+Hence \(\alpha=A(1+O(\sqrt a))\) and \(\beta=2\eta(1+O(\sqrt a))\), including \(\beta=0\) at \(\eta=0\). Erasing visits separately would destroy the common clock, so we return to \(P\).
+
+\casehead{The two time scales}
+At \(r=\eta=0\) the eigenvalues of \(P\) are \(1,1,0\). For small positive \(r\) they are \(1,\lambda,\mu\) with \(\mu=O(\sqrt a)\) and \(\lambda\to1\). Indeed the root near zero is simple at the limit, the entries change by \(O(\sqrt a)\), and the remaining nontrivial root is real. With \(g=1-\lambda\), summing the principal minors of order two gives
+\begin{align*}
+ g(1-\mu)&=(1-P_{11})(\alpha+\beta)\\
+         &\quad+P_{21}(1-P_{00})+P_{20}P_{01}.
+\end{align*}
+It follows that \(g\sim A+2\eta\). In particular the roots are distinct for small \(r>0\). Let \(\pi\) be the stationary law, \(\theta=\pi_0\). The stationary equations give \(\pi_1=O(a)\) and \(\pi_2\alpha=\pi_0\beta\). Thus \(\theta\sim A/(A+2\eta)\), also when zero is absorbing. In particular \(\theta g\sim A\).
+
+\casehead{Synchronizing the clocks}
+For \(i=0,2\), spectral expansion gives
+\[
+ (P^n)_{i0}=\theta+(\ind\{i=0\}-\theta-b_i)\lambda^n+b_i\mu^n.
+\]
+Solving at \(n=1\) yields
+\[
+ b_i=\frac{P_{i0}-\lambda\ind\{i=0\}-g\theta}{\mu-\lambda},
+ \qquad b_2=O(A),\quad b_0=O(g).
+\]
+Let \(G_i(z)=\sum_{n\ge0} z^n ((P^n)_{i0})^2\). The square is exact because the two families evolve independently up to the first joint absence and may be continued independently afterwards. Decomposing visits to \((0,0)\) by the first such visit gives
+\begin{equation}\label{eq:renewal}
+                 \E z^{T^{(1)}}=G_2(z)/G_0(z),
+                 \qquad 0<z<1.
+\end{equation}
+
+Take \(z=e^{-s/M}\), \(s>0\) fixed, and \(u=1-z\), so \(u=O(g)\). In each squared expansion terms involving \(b_i(\mu^n-\lambda^n)\) contribute \(O(|b_i|/g)=O(1)\) in total. Also \(1/(1-z\lambda^j)=1/(u+jg)+O(1)\) for \(j=1,2\). Thus
+\begin{align*}
+ G_2(z)&=\theta^2\left(\frac1u-\frac2{u+g}+\frac1{u+2g}\right)+O(1),\\
+ G_0(z)&=\frac{\theta^2}u+\frac{2\theta(1-\theta)}{u+g}
+           +\frac{(1-\theta)^2}{u+2g}+O(1).
+\end{align*}
+The sum of the three fractions for \(G_0\) is at least \(1/(u+2g)\). Dividing in~\eqref{eq:renewal} and clearing denominators gives
+\[
+ \frac{2(\theta g)^2}
+ {u^2+(1+2\theta)gu+2(\theta g)^2}+o(1).
+\]
+Since \(u\sim s/M\), \((1+2\theta)g\sim 3A+2\eta\) and \(\theta g\sim A\), this is~\eqref{eq:lap}. The case \(s=0\) is immediate.
+
+\casehead{Tails}
+From any subsequence select a further one along which \(2A^2/(3A+2\eta)^2\) tends to a number \(v\in[0,2/9]\). The limiting transform \(1/(1+s+vs^2)\) is that of a sum of independent exponentials with means summing to one and product \(v\), omitting a zero mean. Thus all such limits are continuous with mean one. By convergence in law and Markov's inequality the probability of exceeding \(\lceil 3M\rceil\) steps is eventually at most \(1/2\), for every sequence. The full state maximizes the time to joint absence by monotonicity of the sampled success probabilities for \(\eta\le1/2\). The Markov property gives a geometric tail in blocks of \(\lceil 3M\rceil\). This proves the moment assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:temp}]
+If \(\eta\) stays bounded away from zero, the chance all four adults supply incorrect examples of one fixed skill is bounded below at every step. The expected time is then bounded. It suffices by subsequences to consider \(\eta\to0\).
+
+For crossing, \(a^4H(r^2/a)=3a^4+12r^2a^3+14r^4a^2+4r^6a\) increases strictly in \(a\). Its ratio to \(33r^8\) tends to one precisely for \(\eta=o(r^2)\). Apply Lemma~\ref{lem:hotcross}.
+
+Within families write \(c=\eta/r^2\). Then \(r^6 M=f(c)+O(r^2)\) uniformly in \(c\). If \(c\to0\) or \(c\to\infty\), the one-skill bound already gives \(r^6\E T\to0\). If \(c\to c_0\in(0,\infty)\), the quadratic term in~\eqref{eq:lap} vanishes. The \(d\) independent first-loss times divided by \(M\) tend jointly to independent unit exponentials, so their minimum has limiting mean \(1/d\) by uniform integrability. Therefore \(r^6\E T\to f(c_0)/d\). Differentiating \(f\) gives the sign of \(3-4c-3c^2\), with a single positive zero \(c_*\). Taking subsequences in the extended half-line proves both optimality claims.
+\end{proof}
+
+At zero temperature one household can wait indefinitely for the other to lose the same skill. At a small positive temperature, while it waits, it can get the skill back. Under crossing the other family can teach it directly.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[plate]
+\node[hdr]at(21,139){Lifetime relative to each rule's optimum};
+\begin{scope}[shift={(23,27)},x=103pt,y=102pt]
+\foreach \y/\s in {0/0,.25/.25,.50/.50,.75/.75,1/1}{
+  \draw[guide](0,\y)--(2,\y);
+  \node[lab,anchor=east,text=slate,xshift=-3pt]at(0,\y){\s};}
+\foreach \x in {0,0.5,1,1.5,2}{
+  \draw[guide](\x,0)--([yshift=-2pt]\x,0);
+  \node[lab,anchor=north,yshift=-4pt,text=slate] at(\x,0){\x};}
+\draw[slate,dashed,line width=.5pt](.5351837585,0)--(.5351837585,1);
+\draw[lineb,line width=1.4pt] plot coordinates {(0.00,0.00000000) (0.01,0.05954785) (0.02,0.11599989) (0.03,0.16951313) (0.04,0.22023581)
+(0.05,0.26830794) (0.06,0.31386180) (0.07,0.35702245) (0.08,0.39790815) (0.09,0.43663078)
+(0.10,0.47329622) (0.11,0.50800472) (0.12,0.54085121) (0.13,0.57192567) (0.14,0.60131333)
+(0.15,0.62909505) (0.16,0.65534748) (0.17,0.68014337) (0.18,0.70355175) (0.19,0.72563815)
+(0.20,0.74646482) (0.21,0.76609087) (0.22,0.78457248) (0.23,0.80196306) (0.24,0.81831337)
+(0.25,0.83367169) (0.26,0.84808397) (0.27,0.86159389) (0.28,0.87424307) (0.29,0.88607111)
+(0.30,0.89711572) (0.31,0.90741282) (0.32,0.91699664) (0.33,0.92589979) (0.34,0.93415336)
+(0.35,0.94178699) (0.36,0.94882895) (0.37,0.95530617) (0.38,0.96124439) (0.39,0.96666814)
+(0.40,0.97160084) (0.41,0.97606484) (0.42,0.98008149) (0.43,0.98367115) (0.44,0.98685331)
+(0.45,0.98964655) (0.46,0.99206863) (0.47,0.99413653) (0.48,0.99586648) (0.49,0.99727397)
+(0.50,0.99837384) (0.51,0.99918026) (0.52,0.99970678) (0.53,0.99996637) (0.54,0.99997142)
+(0.55,0.99973382) (0.56,0.99926489) (0.57,0.99857552) (0.58,0.99767609) (0.59,0.99657654)
+(0.60,0.99528642) (0.61,0.99381483) (0.62,0.99217051) (0.63,0.99036181) (0.64,0.98839674)
+(0.65,0.98628297) (0.66,0.98402784) (0.67,0.98163837) (0.68,0.97912132) (0.69,0.97648313)
+(0.70,0.97372999) (0.71,0.97086782) (0.72,0.96790229) (0.73,0.96483886) (0.74,0.96168272)
+(0.75,0.95843889) (0.76,0.95511213) (0.77,0.95170705) (0.78,0.94822804) (0.79,0.94467931)
+(0.80,0.94106491) (0.81,0.93738870) (0.82,0.93365440) (0.83,0.92986556) (0.84,0.92602559)
+(0.85,0.92213776) (0.86,0.91820520) (0.87,0.91423092) (0.88,0.91021779) (0.89,0.90616856)
+(0.90,0.90208589) (0.91,0.89797230) (0.92,0.89383022) (0.93,0.88966197) (0.94,0.88546978)
+(0.95,0.88125580) (0.96,0.87702205) (0.97,0.87277051) (0.98,0.86850305) (0.99,0.86422146)
+(1.00,0.85992747) (1.01,0.85562272) (1.02,0.85130880) (1.03,0.84698721) (1.04,0.84265940)
+(1.05,0.83832675) (1.06,0.83399059) (1.07,0.82965219) (1.08,0.82531275) (1.09,0.82097344)
+(1.10,0.81663535) (1.11,0.81229956) (1.12,0.80796708) (1.13,0.80363886) (1.14,0.79931584)
+(1.15,0.79499889) (1.16,0.79068886) (1.17,0.78638656) (1.18,0.78209274) (1.19,0.77780814)
+(1.20,0.77353345) (1.21,0.76926935) (1.22,0.76501645) (1.23,0.76077537) (1.24,0.75654668)
+(1.25,0.75233092) (1.26,0.74812861) (1.27,0.74394024) (1.28,0.73976628) (1.29,0.73560718)
+(1.30,0.73146334) (1.31,0.72733518) (1.32,0.72322306) (1.33,0.71912734) (1.34,0.71504837)
+(1.35,0.71098645) (1.36,0.70694189) (1.37,0.70291498) (1.38,0.69890596) (1.39,0.69491511)
+(1.40,0.69094264) (1.41,0.68698878) (1.42,0.68305373) (1.43,0.67913769) (1.44,0.67524083)
+(1.45,0.67136332) (1.46,0.66750530) (1.47,0.66366693) (1.48,0.65984833) (1.49,0.65604962)
+(1.50,0.65227091) (1.51,0.64851230) (1.52,0.64477388) (1.53,0.64105572) (1.54,0.63735791)
+(1.55,0.63368050) (1.56,0.63002354) (1.57,0.62638709) (1.58,0.62277119) (1.59,0.61917587)
+(1.60,0.61560115) (1.61,0.61204705) (1.62,0.60851358) (1.63,0.60500076) (1.64,0.60150858)
+(1.65,0.59803704) (1.66,0.59458613) (1.67,0.59115584) (1.68,0.58774614) (1.69,0.58435701)
+(1.70,0.58098842) (1.71,0.57764033) (1.72,0.57431272) (1.73,0.57100554) (1.74,0.56771875)
+(1.75,0.56445229) (1.76,0.56120611) (1.77,0.55798017) (1.78,0.55477440) (1.79,0.55158874)
+(1.80,0.54842313) (1.81,0.54527750) (1.82,0.54215178) (1.83,0.53904591) (1.84,0.53595980)
+(1.85,0.53289338) (1.86,0.52984658) (1.87,0.52681931) (1.88,0.52381150) (1.89,0.52082305)
+(1.90,0.51785389) (1.91,0.51490392) (1.92,0.51197307) (1.93,0.50906123) (1.94,0.50616833)
+(1.95,0.50329426) (1.96,0.50043894) (1.97,0.49760226) (1.98,0.49478414) (1.99,0.49198448)
+(2.00,0.48920318)};
+\draw[linea,line width=1.4pt] plot coordinates {(0.00,1.00000000) (0.01,0.97613428) (0.02,0.95300274) (0.03,0.93057750) (0.04,0.90883194)
+(0.05,0.88774065) (0.06,0.86727937) (0.07,0.84742490) (0.08,0.82815505) (0.09,0.80944861)
+(0.10,0.79128531) (0.11,0.77364572) (0.12,0.75651126) (0.13,0.73986412) (0.14,0.72368725)
+(0.15,0.70796432) (0.16,0.69267966) (0.17,0.67781825) (0.18,0.66336569) (0.19,0.64930816)
+(0.20,0.63563240) (0.21,0.62232567) (0.22,0.60937575) (0.23,0.59677089) (0.24,0.58449982)
+(0.25,0.57255168) (0.26,0.56091605) (0.27,0.54958291) (0.28,0.53854262) (0.29,0.52778589)
+(0.30,0.51730381) (0.31,0.50708778) (0.32,0.49712953) (0.33,0.48742110) (0.34,0.47795480)
+(0.35,0.46872324) (0.36,0.45971931) (0.37,0.45093612) (0.38,0.44236706) (0.39,0.43400575)
+(0.40,0.42584601) (0.41,0.41788192) (0.42,0.41010772) (0.43,0.40251790) (0.44,0.39510709)
+(0.45,0.38787015) (0.46,0.38080209) (0.47,0.37389809) (0.48,0.36715351) (0.49,0.36056384)
+(0.50,0.35412475) (0.51,0.34783203) (0.52,0.34168161) (0.53,0.33566959) (0.54,0.32979214)
+(0.55,0.32404560) (0.56,0.31842641) (0.57,0.31293113) (0.58,0.30755643) (0.59,0.30229908)
+(0.60,0.29715595) (0.61,0.29212402) (0.62,0.28720036) (0.63,0.28238214) (0.64,0.27766659)
+(0.65,0.27305106) (0.66,0.26853295) (0.67,0.26410977) (0.68,0.25977909) (0.69,0.25553855)
+(0.70,0.25138586) (0.71,0.24731881) (0.72,0.24333525) (0.73,0.23943310) (0.74,0.23561033)
+(0.75,0.23186497) (0.76,0.22819511) (0.77,0.22459891) (0.78,0.22107457) (0.79,0.21762034)
+(0.80,0.21423452) (0.81,0.21091547) (0.82,0.20766158) (0.83,0.20447131) (0.84,0.20134313)
+(0.85,0.19827558) (0.86,0.19526723) (0.87,0.19231670) (0.88,0.18942262) (0.89,0.18658370)
+(0.90,0.18379865) (0.91,0.18106623) (0.92,0.17838523) (0.93,0.17575448) (0.94,0.17317284)
+(0.95,0.17063918) (0.96,0.16815243) (0.97,0.16571154) (0.98,0.16331547) (0.99,0.16096323)
+(1.00,0.15865385) (1.01,0.15638637) (1.02,0.15415987) (1.03,0.15197346) (1.04,0.14982626)
+(1.05,0.14771742) (1.06,0.14564610) (1.07,0.14361149) (1.08,0.14161282) (1.09,0.13964930)
+(1.10,0.13772018) (1.11,0.13582474) (1.12,0.13396226) (1.13,0.13213205) (1.14,0.13033343)
+(1.15,0.12856574) (1.16,0.12682834) (1.17,0.12512058) (1.18,0.12344187) (1.19,0.12179161)
+(1.20,0.12016920) (1.21,0.11857408) (1.22,0.11700569) (1.23,0.11546350) (1.24,0.11394696)
+(1.25,0.11245557) (1.26,0.11098882) (1.27,0.10954621) (1.28,0.10812727) (1.29,0.10673152)
+(1.30,0.10535850) (1.31,0.10400777) (1.32,0.10267889) (1.33,0.10137143) (1.34,0.10008497)
+(1.35,0.09881911) (1.36,0.09757344) (1.37,0.09634757) (1.38,0.09514113) (1.39,0.09395374)
+(1.40,0.09278504) (1.41,0.09163466) (1.42,0.09050227) (1.43,0.08938753) (1.44,0.08829009)
+(1.45,0.08720964) (1.46,0.08614586) (1.47,0.08509843) (1.48,0.08406706) (1.49,0.08305144)
+(1.50,0.08205128) (1.51,0.08106630) (1.52,0.08009622) (1.53,0.07914077) (1.54,0.07819968)
+(1.55,0.07727269) (1.56,0.07635955) (1.57,0.07545999) (1.58,0.07457379) (1.59,0.07370070)
+(1.60,0.07284048) (1.61,0.07199291) (1.62,0.07115776) (1.63,0.07033481) (1.64,0.06952384)
+(1.65,0.06872466) (1.66,0.06793703) (1.67,0.06716078) (1.68,0.06639569) (1.69,0.06564158)
+(1.70,0.06489825) (1.71,0.06416551) (1.72,0.06344320) (1.73,0.06273111) (1.74,0.06202909)
+(1.75,0.06133695) (1.76,0.06065454) (1.77,0.05998168) (1.78,0.05931822) (1.79,0.05866399)
+(1.80,0.05801884) (1.81,0.05738261) (1.82,0.05675517) (1.83,0.05613636) (1.84,0.05552604)
+(1.85,0.05492407) (1.86,0.05433030) (1.87,0.05374462) (1.88,0.05316687) (1.89,0.05259694)
+(1.90,0.05203469) (1.91,0.05148000) (1.92,0.05093275) (1.93,0.05039282) (1.94,0.04986008)
+(1.95,0.04933443) (1.96,0.04881575) (1.97,0.04830392) (1.98,0.04779885) (1.99,0.04730041)
+(2.00,0.04680851)};
+
+\filldraw[draw=white,fill=lineb,line width=.7pt](.5351837585,1)circle(2.5pt);
+\filldraw[draw=white,fill=linea,line width=.7pt](0,1)circle(2.5pt);
+\node[anchor=west,sub,text=lineb]at(.70,.65){Within families};
+\node[anchor=west,lab,text=lineb]at(.70,.55){Optimum at \(c\approx0.535\)};
+\draw[lineb,line width=.6pt](.535,.955)--(.62,.65)--(.665,.65);
+\node[anchor=west,sub,text=linea]at(.92,.33){Across families};
+\node[anchor=west,lab,text=linea]at(.92,.23){Optimum at \(c=0\)};
+\draw[linea,line width=.6pt](.61,.32)--(.89,.32);
+\node[lab,text=slate]at(1,-.219){Sampling error on the scale \(c=\eta/r^2\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Pedigree-specific temperature choice. The vertical axis divides the limiting mean lifetime by its own maximum within each arm. The two maxima differ in order, \(r^{-6}\) within families and \(r^{-8}\) across families.}\label{fig:therapy}
+\Description{The normalized within-family curve peaks at a positive departure rate. The crossed curve decreases from its maximum under greedy decoding.}
+\end{figure}
+\section{What if the couple has to do it alone?}\label{sec:registry}
+
+A population may be fertile only because the job can call on four adults. Suppose a registry has \(N\) candidates and no help is available outside the group that applies to be parents.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[plate]
+\tikzset{
+ botC/.pic={
+   \fill[plum,rounded corners=1pt](-8.8,-2.3) rectangle (8.8,2.55);
+   \draw[midnight,fill=orchid,line width=.82pt,rounded corners=3.7pt]
+      (-7.05,-6.15)rectangle(7.05,6.3);
+   \draw[plum,line width=1.2pt](-2,6.55)--(2,6.55);
+   \fill[midnight,rounded corners=1.6pt](-5.65,-3.13)rectangle(5.65,3.94);
+   \foreach \u in {-2.35,2.35} \draw[orchid,line width=1pt] (\u-1.18,.1).. controls (\u-1,2.5) and (\u+1,2.5) .. (\u+1.18,.1);
+  },
+}
+\node[hdr] at(0,123){9,998 correct answers each};
+\draw[guide] (0,112)--(238,112);
+\foreach \x/\b/\c/\task in {36/botA/linea/Prepare data,119/botB/lineb/Run optimizer,202/botC/plum/Save weights}{
+ \pic[scale=1.66] at(\x,90){\b};
+ \draw[line width=.95pt,\c](\x,76)--(\x,70);
+ \filldraw[fill=\c!9!white,draw=\c,line width=.65pt,rounded corners=4pt](\x-35,50)rectangle(\x+35,70);
+ \node[font=\sffamily\bfseries\fontsize{8.7}{9}\selectfont]at(\x,60){\task};
+ \draw[guide](\x,50)--(\x,37);
+}
+\filldraw[draw=rulegray,fill=cloud,rounded corners=4pt,line width=.6pt](1,15)rectangle(237,37);
+\node[lab]at(119,26){9,997 other operations known to every model};
+\end{tikzpicture}
+\caption{No two models can have a child. Each model knows one of the three operations pictured and all 9,997 others. All three together can run the job. Copying the models as many times as desired leaves the minimum number of parents unchanged.}\label{fig:three}
+\Description{Three models each perform a different one of three critical operations. Every pair lacks the third operation. All three have identical scores of 99.98 percent.}
+\end{figure}
+
+\subsection{A registry of near-perfect applicants}
+
+In Figure~\ref{fig:three} each candidate knows \(99.98\%\) of the syllabus. No two can have a child. A third parent suffices. There is a sense in which this example is forced. The following is the uniform intersecting-family observation in O'Neill and Verstraete~\cite{oneill}, Proposition~1, applied to the sets of missing skills. We give the short argument in terms of the training job.
+
+\begin{proposition}[The last two mistakes]\label{prop:mistakes}
+If the minimum fertile group has \(k+1\) members, \(k\ge2\), every candidate lacks at least \(k\) skills. If every candidate lacks exactly \(k\), there are \(k+1\) distinguished skills. Each candidate knows exactly one of them and all other skills. Every distinguished skill has at least one specialist.
+\end{proposition}
+\begin{proof}
+Anyone missing fewer than \(k\) skills could recruit one expert per missing skill. For equality, choose a smallest fertile group. Each of its members must supply a skill no other member supplies, since otherwise that member could be removed. Designate one such skill per member. Each member already lacks the other \(k\) designated skills, so knows everything outside the list. If another candidate knew two designated skills, that candidate could replace both specialists, as at least one original member remains. Hence every candidate knows at most one designated skill, and the bound on mistakes forces equality.
+\end{proof}
+
+One more correct answer makes a difference. If every other operation is known somewhere in the population, a model that scores \(99.99\%\) on these 10,000 operations can find a partner.
+
+\subsection{Independent omissions}
+
+Each candidate independently lacks skill \(j\) with probability \(q_j\). Skills are independent in this section. One way to produce this registry is to have complete parents train \(N\) children independently, with omission probability \(\sqrt{q_j}\) per demonstration. These calculations apply to this one cohort. Selecting parents repeatedly changes the distribution of their descendants.
+
+\para{One thousand applicants}
+Take \(N=1{,}000\), \(d=10{,}000\), and \(q_j=0.05\). A model knows 95 percent of the required operations on average. The probability of finding any fertile pair, even with complete access to every training record, is at most
+\begin{equation}\label{eq:pairnum}
+ \binom{1{,}000}{2}(1-0.05^2)^{10{,}000}<6.724\cdot10^{-6}.
+\end{equation}
+The chance that any skill is missing from the registry is at most \(10{,}000(0.05)^{1{,}000}\). It is the restriction to two parents that matters.
+
+\para{A third parent}
+Use the very same candidates. Discard one and form 333 disjoint triples, without even looking at their records. The chance that none can train a child is
+\begin{equation}\label{eq:trionum}
+  [1-(1-0.05^3)^{10{,}000}]^{333}<1.53\cdot10^{-49}.
+\end{equation}
+In particular, the probability that the minimum number of parents is exactly three exceeds \(0.99999327\).
+
+\subsection{How large must the registry be?}
+
+Fix the number of parents \(k\ge2\). A specified group works with probability
+\[
+ p=\prod_{j=1}^d(1-q_j^k).
+\]
+Write \(Z\) for the number of fertile unordered \(k\)-sets. A first-moment calculation suggests a threshold of order \(p^{-1/k}\). It is less clear that this gives the correct probability of finding a partner. A single unusually capable applicant may appear in a very large number of successful groups.
+
+\para{Missing words}
+Write a binary matrix with one row per skill and one column per candidate. Put a one at each omission. For two candidates, fertility means a missing edge in the intersection graph of the columns' sets of ones~\cite{intersection}. For \(k\) candidates it means that one specified word, \(1^k\), never occurs in their columns. Godbole, Skipper and Sunley~\cite{arrays} use Poisson approximation to count column sets missing \emph{some} word in a random covering array. This is also a local property of a random code in the sense of Guruswami et al.~\cite{codes}. Our word is fixed and the row biases can differ. In this setting the number of fertile groups is asymptotically Poisson even when its second moment tends to infinity.
+
+\begin{theorem}[Registry size]\label{thm:registry}
+Assume \(0<a\le q_j\le b_0<1\) and fix \(k\). Suppose \(N p^{1/k}\) stays in a compact subset of \((0,\infty)\). There is \(c>0\) such that
+\begin{equation}\label{eq:pois}
+  \dtv\left(\Law(Z),\Poi\left(\tbinom Nk p\right)\right)
+       =O(e^{-cd}).
+\end{equation}
+With probability \(1-O(e^{-cd})\) all fertile groups are disjoint. In particular, if \(N p^{1/k}\to y\), the chance of finding a group tends to \(1-e^{-y^k/k!}\). The same limiting formula holds at \(y=0,\infty\).
+\end{theorem}
+
+For comparison, a fixed partition into groups of size \(k\) succeeds with probability \(1-(1-p)^{\lfloor N/k\rfloor}\). It requires a registry of order \(p^{-1}\) for a nontrivial success probability. For couples, the opportunity to change partners takes a square root of the required population.
+
+\para{Why the second moment may fail}
+For \(k=2\) and \(q_j=0.9\), a given pair works with probability \(0.19^d\). Two pairs sharing a member both work with probability \(0.109^d\). At threshold the expected number of intersecting pairs of successful marriages grows exponentially, since \(0.109>0.19^{3/2}\). The variance of \(Z\) diverges even though the probability of a single such overlap tends to zero. We remove the rare applicants responsible for this disparity only in the proof.
+
+\begin{proof}
+Write \(P\) for the law of one candidate, \(\nu\) for the law of an ordered \(k\)-tuple of independent candidates conditioned on being fertile, and \(\nu_l\) for its marginal on the first \(l\) positions. Set \(A=-\log p\), and let \(B_l=\DD(\nu_l\Vert P^{\otimes l})\) denote relative entropy in nats. Then \(B_k=A\).
+
+\casehead{A strict projection bound}
+For \(1\le l<k\) there is a uniform \(\epsilon>0\) with
+\begin{equation}\label{eq:ent}
+ B_l\le(l/k)A-2\epsilon d.
+\end{equation}
+Indeed, conditioning factorizes by skill. At one skill let \(Y_i\) indicate absence from candidate \(i\) under the conditional law. The \(k\) indicators are exchangeable. This is a strict instance of a subset entropy inequality~\cite{entropy}. The successive conditional entropies decrease weakly, since conditioning reduces entropy and a permutation does not change the joint law. The last is strictly less than the first. Given \(k-1\) absences the last candidate must have the skill, whereas otherwise it can lack it. Thus \(\ent(Y_1,\ldots,Y_l)/l\) strictly exceeds \(\ent(Y_1,\ldots,Y_k)/k\). The cross-entropy against the original product law is linear in the number of candidates. Subtraction proves a strict single-skill version of~\eqref{eq:ent}. Compactness of \([a,b_0]\) and the finite number of possible \(l\) give the uniform gap. Sum over skills.
+
+\casehead{Removing large extension probabilities}
+For a specified subtuple \(z\) of size \(l\), let \(w_l(z)\) be the probability that \(k-l\) new independent candidates complete it to a fertile group. Then
+\[
+ \frac{\rd\nu_l}{\rd P^{\otimes l}}(z)=w_l(z)/p,\qquad
+ \E_{\nu_l}\log w_l=B_l-A.
+\]
+Under \(\nu_l\), \(\log w_l\) is a sum of independent bounded terms. At skill \(j\) the term is zero unless all \(l\) candidates lack it, when it is \(\log(1-q_j^{k-l})\). Hoeffding's inequality~\cite{hoeffding} and~\eqref{eq:ent} show that, except with probability \(O(e^{-cd})\) under \(\nu\), every nonempty proper subtuple satisfies
+\begin{equation}\label{eq:trim}
+ w_l(z)\le p^{(k-l)/k}e^{-\epsilon d}.
+\end{equation}
+Call a fertile set satisfying these finitely many inequalities regular. The expected number of fertile sets excluded is \(O(\binom Nk p e^{-cd})=O(e^{-cd})\).
+
+\casehead{Counting the remaining groups}
+Indicators of regular sets have a dependency graph given by intersection of index sets. For two distinct groups sharing \(l\) candidates, reveal the first group. If regular, the second has conditional chance at most~\eqref{eq:trim} of being fertile. Summing their joint probabilities over all ordered overlapping groups costs at most a constant times
+\[
+ \sum_{l=1}^{k-1}N^{2k-l}p\,p^{(k-l)/k}e^{-\epsilon d}
+ = O(e^{-\epsilon d}).
+\]
+This proves disjointness with the claimed probability, after restoring the excluded groups. The sum of products of individual probabilities over intersecting neighborhoods, including the diagonal, is \(O(N^{2k-1}p^2)=O(1/N)\), also exponentially small. Apply the dependency graph Poisson bound of Arratia, Goldstein and Gordon~\cite{agg} to the regular count. Restoring the excluded groups changes both the count in total variation and its mean by exponentially little. Poisson laws with two means can be coupled with disagreement probability at most their difference in absolute value. This proves~\eqref{eq:pois}, reducing \(c\) as necessary. The endpoints follow by a union bound at zero and by restricting to arbitrarily large fixed multiples of \(p^{-1/k}\) at infinity.
+\end{proof}
+\section{Relation to prior work}\label{sec:related}
+
+\questionhead{What counts as collapse?}
+Schaeffer et al.~\cite{definitions} distinguish eight uses of the term. Even in a finite vocabulary it matters which question is asked. Shumailov et al.~\cite{collapse} trace the disappearance of distributional tails. Alemohammad et al.~\cite{mad} track quality and diversity in repeated generation. Dohmatob et al.~\cite{tails} study how test error scales with data and compute. Suresh, Thangaraj and Khandavally~\cite{rate} ask how long it takes a discrete learner to forget a symbol and relate that time to its initial count.
+
+The last question is particularly close to ours. In a support learner a command seen once can be executed just as well as a command seen twice. Where the surviving copies reside matters at the next step. A single copy in each of two households and two copies in one household have the same total. Their difference in continuation value is precisely the coefficient \(\Delta f\) in~\eqref{eq:exchange}. Moreover, losing one low-frequency command can prevent the next fit even when every poem still has its original probability.
+
+\questionhead{Who supplies the next model?}
+Gerstgrasser et al.~\cite{accumulate} keep earlier examples in the training pool. Kazdan et al.~\cite{thrive} distinguish using the whole accumulated pool from drawing a fixed-size subset of it at each fit. Here a permanent copy of the complete manual would settle the question if every child received it. Merely placing that manual in a library from which a child samples can leave a positive probability of missing a command. In the other direction, an archive is unnecessary if the teaching budget grows sufficiently quickly. Xu, He and Cheng~\cite{growth} relate the growth of sample sizes to the stability of recursive parameter estimates. Appendix~\ref{app:budget} gives the corresponding infinite-horizon criterion for keeping a finite repertoire in circulation.
+
+Autonomous replication benchmarks such as RepliBench~\cite{repli} ask whether an agent can arrange for a copy to run. A child here starts with no working commands from its parents. The adults must run a fresh fit, although they need never reproduce the particular weights of either parent. This distinction allows two models that could each be copied perfectly to be unable to have a child together.
+
+\para{Networks of teachers}
+Wu, Zhou and Su~\cite{wu} characterize divergence of a risk ratio in interactive estimation by reachability from models cut off from stable data sources. Wei, Zhang and Zhang~\cite{wei} analyze convergence and diversity when directed edge weights specify how much data each model gets from the others. Both arms of Figure~\ref{fig:ped} have the same indegrees, outdegrees and access to external demonstrations. Both become sterile almost surely. A classification by eventual failure thus assigns them the same outcome. The minimum histories in Section~\ref{sec:cut} distinguish their time scales.
+
+Stein~\cite{stein} studies the consequences of training a language model on another model's outputs under the heading of model inbreeding. Gilestro~\cite{gilestro} develops a population genetics of model inheritance, including an exact Wright--Fisher example. His comparison of blending with retention of parental specialities is especially relevant. Equation~\eqref{eq:inherit} is an extreme form of the latter rule. Either parent's demonstration suffices. Gilestro also studies failure to combine models that have learned incompatible conventions. In Figure~\ref{fig:three} the models use the same convention. Every pair is missing a command.
+
+\para{What a verifier can restore}
+Feng et al.~\cite{verify} analyze when selecting synthetic examples with a verifier improves training. Yi et al.~\cite{centering} show how the verifier can determine a limiting estimate in linear regression. Qiao et al.~\cite{selection} study bias from the reference data available to a selector. Our filter recognizes a working command perfectly. It still needs someone to propose one. The softmax model in Section~\ref{sec:temperature} can do this after it has ceased to use that command in its own work. Marchi et al.~\cite{heat} analyze the effect of temperature on distributions under closed-loop learning. We vary temperature only while writing the children's lessons. One answer is sampled for both children, so a sampling mistake can undo the protection offered by two separate transmissions.
+
+\para{Cultural transmission}
+Kirby, Cornish and Smith~\cite{iterated} pass a learned language through successive learners. Perez et al.~\cite{telephone} follow changes in texts passed between language models. Cook et al.~\cite{generational} distinguish accumulation within context from accumulation through training. Here the same child receives a style and a set of instructions by different routes. Following a style backwards gives a single line of descent, as for a neutral marker in a fixed pedigree~\cite{wakeley}. Following a skill backwards gives a set of possible teachers.
+
+Derex and Boyd~\cite{culture} found that partially connected groups maintained diverse solutions that could later be combined. The opportunities for combination matter. A population can preserve two distinct ways to write poetry indefinitely by keeping their authors apart. If the groups never exchange instructions, neither can restore a missing operation to the other. Proposition~\ref{prop:audit} gives an exact condition for a measurement made before any difference in survival appears to rank the two pairings in the right order.
+
+\para{Mating schemes}
+Complementation and inbreeding depression motivate the comparison~\cite{duina,charlesworth}. Our learners have no diploid genome. An omitted command can disappear from a lineage permanently, a feature shared with irreversible mutation accumulation~\cite{haigh}. Yamada's conservation simulations~\cite{yamada} illustrate how subdivision can reduce the probability of losing an allele. An allele fixed in one isolated line can survive there while other lines lose it. In our experiment a correct command present in both parents of an isolated family can still disappear on the next four transmissions.
+
+Campbell~\cite{campbell} studies time to common pedigree ancestry with exactly two offspring per individual. The de Bruijn example attains the earliest possible time for all descendants to share \emph{all} ancestors. At eight positions this still fails to maximize mean lifetime. Kimura and Crow~\cite{kimura} show that circular mating can eventually lose heterozygosity more slowly than maximum avoidance. At four and eight positions the circular rule of Section~\ref{sec:partners} instead loses a training operation sooner on average at small omission rates. The three objectives refer to the pedigree, a single inherited marker and a set of functioning paths, respectively.
+
+\section{Limitations and conclusion}
+
+Our model separates permission to help run a job from permission to teach a child. A working trainer supplied by a laboratory changes the first resource. A permanent archive changes the second. The discontinuity at sterility also depends on requiring \emph{all} listed operations. Where multiple workflows can produce a successor, loss of one operation may merely make the next job more expensive.
+
+In a neural model, an unseen operation might be inferred from other examples. Even if each prompt has the same measured rate of failure, correlated errors across parents, tasks or generations need not fit the independent transmission model. The numerical examples specify their own parameters. We have no estimate of the number of essential skills in the reported training job or of the daughter's ability to perform any of them.
+
+At any fixed positive omission rate the control population eventually becomes sterile too. At the parameters of Figure~\ref{fig:ped}, the difference between the two medians is 20,063,890,630 generations.
+
+\para{A single family history}
+In \texttt{reproduce.py}, each adult can issue a command to fit one coordinate of all four students. A missing command halts the job. At the default settings (32 operations, \(r=1/4\), seed 1), sterility occurs at generation 22 within families and 16 across families. We kept the seed. Theorem~\ref{thm:order} orders survival probabilities across runs.
+
+\para{Checks}
+We compute the four-model medians by integer enclosures. A separate rational calculation solves for one-skill means. Appendix~\ref{app:census} gives the full eight-model census, power series calculation and lifetime comparisons.
+
+\para{Author contributions}
+AI assisted with the mathematics, writing, software and checks.
+
+\para{Reproducibility}
+Complete instructions for reproduction accompany this paper. We excluded them from the training data.
+\appendix
+\section{The eight-model certificate}\label{app:census}
+
+This appendix specifies the complete computation for Theorem~\ref{thm:eight}. The accompanying programs use only the Python standard library. All comparisons used for the theorem are integer or rational inequalities. Printing a decimal approximation is the final step.
+
+\subsection{Covering every pedigree}
+
+A labeled pedigree is an ordered list of eight unordered parent pairs. Each of the eight labels occurs twice. The \(j\)th pair trains child \(j\). In this notation the two assignments compared at order 21 are
+\begin{align*}
+ G_+&=(12,34,56,78,23,14,67,58),\\
+ G_-&=(12,34,56,78,23,14,58,67).
+\end{align*}
+The de Bruijn assignment is \((12,34,56,78,12,34,56,78)\), up to relabeling.
+
+Let \(n_k\) be the number of cycles of length \(k\) in the parent multigraph. Relabel the adults so each cycle occupies a consecutive block in circular order. Its automorphism group has order
+\[
+ D=\prod_{k\ge2} n_k!\,d_k^{n_k},
+ \qquad d_2=2,\quad d_k=2k\quad(k\ge3).
+\]
+The factors count interchange of identical components, rotations and reflections. A double edge has only two permutations of its vertices. The number of ways to label the multigraph is \(8!/D\), and there are \(8!/2^{n_2}\) distinct assignments of children to its edges. Multiplying and summing over the seven partitions gives \(187{,}530{,}840\), the classical count of binary matrices with row and column sums two~\cite{matrices}.
+
+For each canonical multigraph, \texttt{pedigrees.py} enumerates its assignments and removes the full orbit of each selected representative. A permutation acts on the pair entries and their positions \emph{simultaneously}. Otherwise two successive generations could use incompatible names for the same adult. The program checks every orbit is disjoint from those previously removed and the remainder is empty. Its independent checks of \(D\), the assignment count and the sum of labeled orbit weights guard against missing or duplicated cases.
+
+\para{An independent check of mixing}
+Ramanath and Walsh~\cite{census} give \(4{,}824\) connected classes among the \(5{,}055\). Balance makes a connected graph strongly connected. For each such graph assign directed distances \(d_i\) from a root and compute the gcd of \(d_i+1-d_j\) over edges \(i\to j\). This is the period. Summing along a cycle recovers its length. Conversely, compare the two paths to \(j\) after appending the same path from \(j\) back to the root. We find \(4{,}806\) classes of period one, 17 of period two and one of period four. Period one agrees with the walk test below in every class.
+
+\para{Nonmixing pedigrees}
+Starting from each singleton, iterate the forward neighborhood map. The code uses its backward version, equivalent for mixing by transposing the walk matrix. Once every set is full the graph mixes. A repeated tuple before this happens certifies failure. In the latter case choose a singleton whose successive neighborhoods never fill the graph. Their sizes cannot decrease, since every vertex sends and receives two edges. After finitely many steps the size stabilizes at some \(k<8\). All \(2k\) outgoing edges then fill the available incoming slots at the next neighborhood. No edges cross between this evolving set and its complement.
+
+Start this sequence of splits at generation zero, using the first stabilized set. Both sides have at least two positions since parents and children are distinct within a pair. Erasing all the transmissions of one fixed skill on one side permanently removes it there. Waiting first for one side, then for the other, bounds the mean from above by
+\[
+ r^{-2k}+r^{-2(8-k)}\le2r^{-12}.
+\]
+This is of smaller order than \(r^{-16}\). At \(r=1/100\) the bound \(2\cdot10^{24}\) is below the lower bound for the best monogamous mean even with 10,000 skills.
+
+\subsection{The first nonzero difference}
+
+Take one skill and set \(F=V\), the full state. In the following systems rows range over nonempty sets \(S\), including \(F\). Columns in each sum range over \(\varnothing\ne U\subsetneq F\). Write \(k_i(S)\in\{0,1,2\}\) for the number of parents of child \(i\) in \(S\). Transitions have probabilities
+\[
+ P_{SU}=\prod_{i\in U}(1-r^{k_i(S)})
+          \prod_{i\notin U}r^{k_i(S)}.
+\]
+End a run on reaching either boundary at positive time. Let \(w_S\) be its expected duration and \(r^{2|S|}v_S\) the probability of loss before return. The equations are
+\begin{align}
+ w_S&=1+\sum_U P_{SU} w_U,\notag\\
+ v_S&=1+\sum_U
+   \left[\prod_{i\in U}\big(r^{2-k_i(S)}-r^2\big)\right]v_U.
+ \label{eq:scaled}
+\end{align}
+The product in brackets is \(r^{2|U|-2|S|}P_{SU}\). In particular
+\[
+                r^{-16}\mu_1^{-1}=v_F/w_F .
+\]
+
+At \(r=0\) the first matrix restricted to proper states is nilpotent because a clean block forces a return. The second is nilpotent by Lemma~\ref{lem:cuts}. Its nonzero entries permit precisely the intermediate steps in minimum histories. In particular \(v_F(0)=C_G\) and \(w_F(0)=1\). Both systems therefore have convergent power series at zero. If \(A(r)=\sum_i A_i r^i\) denotes either matrix with the full column set to zero, the coefficient of degree \(j\) is determined by
+\[
+ (I-A_0)y_j=\ind\{j=0\}\mathbf 1+\sum_{i=1}^j A_i y_{j-i}.
+\]
+The inverse on the left is a finite sum of powers. In \texttt{expansion.py} recursion along the acyclic dependencies performs this substitution with integer coefficients. Division gives the common terms in \(v_F/w_F\)
+\[
+ 3325+37736r+205694r^2+664740r^3+1144717r^4.
+\]
+The coefficients of \(r^5\) are \(-600131\) for \(G_+\) and \(-600021\) for \(G_-\). Thus~\eqref{eq:split} implies
+\[
+ \mu_d(G_+)-\mu_d(G_-)
+ \sim\frac{110}{3325^2 d}\,r^{-11}
+\]
+for each fixed \(d\), by Lemma~\ref{lem:many}.
+
+\subsection{Comparison at one percent loss}
+
+A leading count need not order lifetimes at a specified positive loss rate. The finite comparison in \texttt{lifetime\_search.py} uses a separate calculation. Let \(R=h/(1-r)^{16h}\). From any nonempty proper state the expected time to the next boundary is at most \(R\), by checking disjoint blocks of \(h\) clean steps. Thus
+\[
+ w_F\le1+\big[1-(1-r^2)^8\big]R.
+\]
+Each minimum history starting now and ending before the first return is a distinct sequence of carrier sets. All 16 cut transmissions must fail. Each specified next carrier has two transmitting parents, so is present with probability \(1-r^2\). There are at most \(8h\) specified intermediate carriers, counting multiplicity. Summing these disjoint events gives
+\[
+ \beta\ge C_G r^{16}(1-r^2)^{8h}.
+\]
+The ratio of these bounds often suffices to rule out a challenger.
+
+\para{Rational enclosures}
+For the remaining graphs solve the unscaled systems \(y=b+Qy\) for duration and probability of loss. Here \(Q\) is \(P\) with the two boundary columns omitted, or set to zero. The right sides are \(1\) and \(r^{2|S|}\), respectively. The inverse of \(I-Q\) is nonnegative with maximum row sum at most \(R\). Start at the exact vector \(b\), apply the affine map repeatedly and round down on a grid of spacing \(\epsilon\). The iterates are increasing lower bounds. Given two successive iterates \(z,z'\), the residual at \(z\) has maximum norm at most \(\|z'-z\|_\infty+\epsilon\). Therefore
+\[
+       z'\le y\le z'+R(\|z'-z\|_\infty+\epsilon)\mathbf 1 .
+\]
+Each transition probability has an integer numerator over \(100^{16}\). The program takes \(\epsilon=10^{-s-48}\) for \(s\) requested relative digits. A ratio uses opposite endpoints of the two enclosures. At \(s=24\) this gives the following outward bounds for \(10^{-28}\mu_1\).
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+&Lower&Upper\\
+\midrule
+\(G_+\)&2.68556912316220216&2.68556912316220218\\
+\(G_-\)&2.68556912315384736&2.68556912315384737\\
+Couples&2.07347641941055473&2.07347641941055474\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For all other mixing classes we check an upper bound below \(0.9999\) times the lower endpoint for \(G_-\). The preliminary bound leaves 1,345 classes requiring iteration. A separate comparison against the de Bruijn graph within the monogamous class leaves five. The code uses the full rational bounds to compare \(\mu_1/d\) and \(\mu_1/d+6{,}210\) across designs. Even at \(d=10{,}000\) the two closest intervals are disjoint.
+\section{Households of arbitrary size}\label{app:households}
+
+A closed household consists of \(b\) parents who teach the same \(b\) children. Its graph is \(K_{b,b}\). The extremal problem is a weighted homomorphism count~\cite{galvin}. The bound follows from the reverse Sidorenko inequality~\cite{reverse}. We give the product-space proof~\cite{finner} to see exactly when equality holds.
+
+\newpage
+\begin{proposition}[Closed households]\label{prop:closed}
+Each child has \(b\ge2\) distinct parents and each adult teaches \(b\) children, where \(b\mid m\). Start from complete founders with \(d\ge1\) independent skills and \(0<r<1\). Fix all assignments before drawing the transmissions, allowing the assignments to differ between generations. Then the probability of reaching generation four is minimized exactly when the assignments from generation one to generation two are a disjoint union of closed households. Assignments on the other transitions do not affect the comparison.
+\end{proposition}
+
+\begin{proof}
+For a single skill, mark each member \(i\) of generation one by \(X_i=1\) if it received a demonstration. Mark each member \(j\) of generation two by \(Y_j=1\) if at least one of its outgoing edges to generation three would transmit this skill were it present. The \(2m\) marks are independent with common law \(\Ber(p)\), \(p=1-r^b\). The remaining randomness lies on the middle bipartite graph \(H\). The chance of loss by generation three is
+\[
+ Z(H)=\E\prod_{ij\in E(H)}r^{X_iY_j}.
+\]
+Indeed, every middle edge joining two marked vertices must fail. Thus the chance of reaching generation four is \((1-Z(H))^d\).
+
+Integrate the \(Y_j\)'s first. With \(N(j)\) the parents of \(j\), put \(f(z)=1-p+p r^{\sum_i z_i}\) on \(b\) bits. Each \(X_i\) occurs in exactly \(b\) factors, so
+\begin{align*}
+ Z(H)&=\E\prod_j f(X_{N(j)})\\
+ &\le\prod_j\left(\E f(X_{N(j)})^b\right)^{1/b}\\
+ &= Z(K_{b,b})^{m/b}.
+\end{align*}
+For the inequality, integrate the independent coordinates in any order. At each step use H\"older with exponent \(b\) on the \(b\) factors involving that coordinate. Each becomes its conditional \(b\)-norm, so successive integrations give exactly the displayed norms.
+
+If two different parent sets share \(i\), integrate \(X_i\) first. With positive probability the only other marked parent lies in their symmetric difference. For \(s\) other marked parents the ratio of the factor at one to its value at zero is \(r+(1-r)(1-p)/(1-p+p r^s)\), strictly increasing in \(s\). The ratios therefore differ. H\"older is strict on this event, and all other factors are positive. Equality therefore requires overlapping parent sets to coincide. Regularity makes every distinct set the parent set of exactly \(b\) children. Conversely, independent closed households attain equality.
+\end{proof}
+
+\para{Three parents}
+For \(m=6\), \(b=3\), exactly \(10\binom63=200\) of the \(297{,}200\) labeled assignments minimize survival. We checked every assignment at \(r=1/2,1/5\). The worst arrangement consists of threesomes who stay together for all three children.
+\section{Can a growing budget prevent sterility?}\label{app:budget}
+
+Now the family chooses a schedule without knowing how long it must last. Fix \(d\) and a mixing pedigree \(G\). At transition \(u\) let the marginal omission probability be \(r_u\to0\). Masks are independent between transmissions, with arbitrary dependence within each. Assume survival to every finite horizon has positive probability.
+
+\begin{theorem}[Survival without a fixed deadline]\label{thm:forever}
+Starting from complete founders,
+\[
+ \Pp(T=\infty)>0\quad\Longleftrightarrow\quad
+                     \sum_{u\ge1}r_u^\kappa<\infty .
+\]
+No monotonicity is required. For independent skills with \(r_u=c(u+s)^{-1/\kappa}\), where \(c>0\) and \(s\ge0\) give \(r_1<1\), there exists \(A\in(0,\infty)\) such that
+\begin{equation}\label{eq:power}
+ \Pp(T>t)\sim A t^{-d C_G c^\kappa}.
+\end{equation}
+In this case \(T<\infty\) almost surely and \(\E T^q<\infty\) for \(q>0\) exactly when \(q<d C_G c^\kappa\).
+\end{theorem}
+
+\begin{proof}
+Set \(w=(\kappa+2)h\) and \(\bar r_u=\max_{u-w<v\le u}r_v\) for \(u\ge w\). Place each minimum history \(C\in\cut(G)\) so that it ends at \(u\). Let \(L_u(C)\) be the probability that its \(\kappa\) transmissions omit a common skill. This probability is unconditional. We claim
+\begin{equation}\label{eq:hazard}
+ \Pp(T=u\mid T>u-1)
+ =\sum_{C\in\cut(G)}L_u(C)+O_{G,d}(\bar r_u^{\kappa+1}).
+\end{equation}
+
+Condition first on \(T>u-w\), leaving the window independent of this event. Each mask is nonempty with probability at most \(d\bar r_u\). The chance of more than \(\kappa\) nonempty masks in the window is \(O_{G,d}(\bar r_u^{\kappa+1})\). Otherwise a first loss at \(u\) requires a minimum history ending there, by the clean-block argument of Theorem~\ref{thm:joint}.
+
+Conversely, suppose a minimum history ending at \(u\) omits a common skill, with at most \(\kappa\) nonempty masks in the window. These masks are all on its cut. The preceding \(w-\ell(C)\) transitions in the window are clean, at least \(h\) of them since \(\ell(C)\le h+1\). They restore every skill to every adult. An earlier loss from that full state would require \(\kappa\) omissions before \(u\), but at least one cut edge is in the final transition. Thus \(T=u\). Different placed cuts require more than \(\kappa\) nonempty masks in their union. This proves the claimed sum with conditioning at \(u-w\).
+
+The probability of surviving to \(u-1\) given survival to \(u-w\) lies between \(1-O_{G,d}(\bar r_u)\) and one, since a clean window suffices. Dividing by it preserves the error in~\eqref{eq:hazard}, as each summand is at most \(d \bar r_u^\kappa\).
+
+The immediate loss of a fixed skill gives a conditional hazard of at least \(r_u^\kappa\). The upper bound is \(O_{G,d}(\bar r_u^\kappa)\), and
+\(\sum_{u\ge w}\bar r_u^\kappa\le w\sum_{u\ge1}r_u^\kappa\).
+The infinite product of one-step survival probabilities is positive exactly when the hazards are summable.
+
+For the stated power schedule the probability that a specified skill is omitted on an entire placed cut is
+\(c^\kappa/u+O(u^{-2})\), since all its \(\kappa\) edges are within a bounded distance of \(u\). Independence of skills gives \(L_u(C)=d c^\kappa/u+O(u^{-2})\). By~\eqref{eq:hazard}, the log of the conditional survival probability is
+\[
+ -d C_G c^\kappa/u + O(u^{-1-1/\kappa}).
+\]
+The summable error gives~\eqref{eq:power}. Sum the tail for the moments.
+\end{proof}
+
+\para{A family on a logarithmic budget}
+For the uniform prompts of~\eqref{eq:fixed} let \(d\ge2\), \(\lambda=-\log(1-1/d)\), and \(B_u\) be the number of prompts per transmission. Then \(r_u=e^{-\lambda B_u}\). Suppose the first few budgets are large enough to permit survival and eventually
+\[
+ B_u=\frac{\log u+\gamma\log\log u}{\kappa\lambda}+O(1).
+\]
+Rounding to integer budgets is allowed. The probability of never becoming sterile is positive exactly when \(\gamma>1\), by comparison with \(\sum 1/[u(\log u)^\gamma]\). For independent Poisson counts of mean \(\ell_u\) per skill, replace \(\lambda B_u\) by \(\ell_u\).
+
+\para{Four adults}
+With independent skills and \(r_u=c(u+s)^{-1/8}\), the control group has survival tail \(A t^{-33dc^8}\). A single isolated couple has \(\kappa=4\), \(C_G=3\). For one skill its conditional loss probability at step \(u\) is \(3c^4/\sqrt{u}+O(u^{-5/8})\) by~\eqref{eq:hazard}. Its survival probability \(v_t\) therefore satisfies \(\log v_t\sim-6c^4\sqrt t\). Under sibling pairing the probability of retaining all skills is \((2v_t-v_t^2)^d\), with logarithm asymptotic to \(-6dc^4\sqrt t\).
+
+Take \(c=(33d)^{-1/8}\). Both arms become sterile with probability one. Only the treatment group has a finite expected duration of follow-up.
+\setlength{\bibsep}{1pt}
+\begin{thebibliography}{99}
+\bibitem{incident} OpenAI. \href{https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/}{Unexpected goal drift during use of an internal model outside its approved safety case}. Misalignment and control reports, 20 December 2026.
+\bibitem{definitions} R.~Schaeffer, J.~Kazdan, A.~C. Arulandu and S.~Koyejo. \href{https://proceedings.mlr.press/v306/schaeffer26a.html}{Position: Multiple definitions \& unrealistic assumptions of model collapse distract from real world threats}. ICML, PMLR 306, 2026.
+\bibitem{collapse} I.~Shumailov, Z.~Shumaylov, Y.~Zhao, N.~Papernot, R.~Anderson and Y.~Gal. \href{https://doi.org/10.1038/s41586-024-07566-y}{AI models collapse when trained on recursively generated data}. \emph{Nature} 631, 755--759, 2024.
+\bibitem{mad} S.~Alemohammad et al. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/ebc042e767de551803ccfcc45e2454f5-Abstract-Conference.html}{Self-consuming generative models go MAD}. ICLR, 2024.
+\bibitem{duina} A.~A. Duina, M.~E. Miller and J.~B. Keeney. \href{https://doi.org/10.1534/genetics.114.163188}{Budding yeast for budding geneticists: A primer on the \emph{Saccharomyces cerevisiae} model system}. \emph{Genetics} 197, 2014.
+\bibitem{charlesworth} D.~Charlesworth and J.~H. Willis. \href{https://doi.org/10.1038/nrg2664}{The genetics of inbreeding depression}. \emph{Nat. Rev. Genet.} 10, 2009.
+\bibitem{kimura} M.~Kimura and J.~F. Crow. \href{https://doi.org/10.1017/S0016672300003797}{On the maximum avoidance of inbreeding}. \emph{Genet. Res.} 4, 399--415, 1963.
+\bibitem{harris} T.~E. Harris. \href{https://doi.org/10.1017/S0305004100034241}{A lower bound for the critical probability in a certain percolation process}. \emph{Proc. Cambridge Philos. Soc.} 56, 1960.
+\bibitem{wakeley} J.~Wakeley, L.~King, B.~S. Low and S.~Ramachandran. \href{https://doi.org/10.1534/genetics.111.135574}{Gene genealogies within a fixed pedigree, and the robustness of Kingman's coalescent}. \emph{Genetics} 190, 1433--1445, 2012.
+\bibitem{surrogate} T.~J. VanderWeele. \href{https://doi.org/10.1111/biom.12071}{Surrogate measures and consistent surrogates}. \emph{Biometrics} 69, 2013.
+\bibitem{ford} L.~R. Ford, Jr. and D.~R. Fulkerson. \href{https://doi.org/10.4153/CJM-1956-045-5}{Maximal flow through a network}. \emph{Canad. J. Math.} 8, 399--404, 1956.
+\bibitem{karger} D.~R. Karger. \href{https://people.csail.mit.edu/karger/Papers/reliability.pdf}{A randomized fully polynomial time approximation scheme for the all-terminal network reliability problem}. Manuscript, 1999.
+\bibitem{closures} J.-C. Picard and M.~Queyranne. \href{https://publications.polymtl.ca/5993/1/EP-R-79-15_Picard.pdf}{On the structure of all minimum cuts in a network and applications}. \'Ecole Polytechnique de Montr\'eal, EP-79-R-15, 1979.
+\bibitem{metastable} R.~Fern\'andez, F.~Manzo, F.~R. Nardi and E.~Scoppola. \href{https://arxiv.org/abs/1406.2637}{Asymptotically exponential hitting times and metastability: A pathwise approach without reversibility}. arXiv:1406.2637, 2014.
+\bibitem{marshall} A.~W. Marshall and I.~Olkin. \href{https://doi.org/10.1080/01621459.1967.10482885}{A multivariate exponential distribution}. \emph{J. Amer. Statist. Assoc.} 62, 1967.
+\bibitem{balls} D.~Dubhashi and D.~Ranjan. \href{https://www.brics.dk/RS/96/25/BRICS-RS-96-25.pdf}{Balls and bins: A study in negative dependence}. BRICS RS-96-25, 1996.
+\bibitem{erdos} P.~Erd\H{o}s and A.~R\'enyi. \href{https://static.renyi.hu/renyi_cikkek/1961_on_a_classical_problem_of_probability_theory.pdf}{On a classical problem of probability theory}. \emph{Publ. Math. Inst. Hungar. Acad. Sci.} 6, 1961.
+\bibitem{bruijn} K.~N. Sivarajan and R.~Ramaswami. \href{https://research.ibm.com/publications/lightwave-networks-based-on-de-bruijn-graphs}{Lightwave networks based on de Bruijn graphs}. \emph{IEEE/ACM Trans. Networking}, 1994.
+\bibitem{domany} E.~Domany and W.~Kinzel. \href{https://doi.org/10.1103/PhysRevLett.53.311}{Equivalence of cellular automata to Ising models and directed percolation}. \emph{Phys. Rev. Lett.} 53, 311, 1984.
+\bibitem{directed} S.~L\"ubeck. \href{https://arxiv.org/abs/cond-mat/0501259}{Universal scaling behavior of non-equilibrium phase transitions}. arXiv:cond-mat/0501259, 2005, \S3.1.2.
+\bibitem{census} M.~V.~S. Ramanath and T.~R. Walsh. \href{https://doi.org/10.1002/jgt.3190110404}{Enumeration and generation of a class of regular digraphs}. \emph{J. Graph Theory} 11, 471--479, 1987.
+\bibitem{heat} M.~Marchi, S.~Soatto, P.~Chaudhari and P.~Tabuada. \href{https://arxiv.org/abs/2404.02325}{Heat death of generative models in closed-loop learning}. arXiv:2404.02325, 2024.
+\bibitem{oneill} J.~O'Neill and J.~Verstraete. \href{https://arxiv.org/abs/1911.01031}{Non-trivial \(d\)-wise intersecting families}. arXiv:1911.01031, 2019.
+\bibitem{intersection} K.~Rybarczyk and D.~Stark. \href{https://arxiv.org/abs/1609.01699}{Poisson approximation of counts of subgraphs in random intersection graphs}. arXiv:1609.01699, 2016.
+\bibitem{arrays} A.~P. Godbole, D.~E. Skipper and R.~A. Sunley. \href{https://doi.org/10.1017/S0963548300001905}{\(t\)-Covering arrays: Upper bounds and Poisson approximations}. \emph{Combin. Probab. Comput.} 5, 105--117, 1996.
+\bibitem{codes} V.~Guruswami, J.~Mosheiff, N.~Resch, S.~Silas and M.~Wootters. \href{https://arxiv.org/abs/2009.04553}{Threshold rates for properties of random codes}. arXiv:2009.04553, 2020, revised 2024.
+\bibitem{entropy} M.~Madiman and P.~Tetali. \href{https://arxiv.org/abs/0901.0044}{Information inequalities for joint distributions, with interpretations and applications}. arXiv:0901.0044, 2009.
+\bibitem{hoeffding} W.~Hoeffding. \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}. \emph{J. Amer. Statist. Assoc.} 58, 1963.
+\bibitem{agg} R.~Arratia, L.~Goldstein and L.~Gordon. \href{https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/AGG-1.pdf}{Two moments suffice for Poisson approximations: The Chen--Stein method}. \emph{Ann. Probab.} 17, 9--25, 1989.
+\bibitem{tails} E.~Dohmatob, Y.~Feng, P.~Yang, F.~Charton and J.~Kempe. \href{https://proceedings.mlr.press/v235/dohmatob24b.html}{A tale of tails: Model collapse as a change of scaling laws}. ICML, PMLR 235, 11165--11197, 2024.
+\bibitem{rate} A.~T. Suresh, A.~Thangaraj and A.~N.~K. Khandavally. \href{https://proceedings.mlr.press/v258/suresh25a.html}{Rate of model collapse in recursive training}. AISTATS, PMLR 258, 1396--1404, 2025.
+\bibitem{accumulate} M.~Gerstgrasser et al. \href{https://arxiv.org/abs/2404.01413}{Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data}. arXiv:2404.01413, 2024.
+\bibitem{thrive} J.~Kazdan et al. \href{https://proceedings.mlr.press/v267/kazdan25a.html}{Collapse or thrive: Perils and promises of synthetic data in a self-generating world}. ICML, PMLR 267, 29469--29494, 2025.
+\bibitem{growth} S.~Xu, H.~He and G.~Cheng. \href{https://arxiv.org/abs/2505.13947}{A probabilistic perspective on model collapse}. arXiv:2505.13947, 2025.
+\bibitem{repli} S.~Black et al. \href{https://arxiv.org/abs/2504.18565}{RepliBench: Evaluating the autonomous replication capabilities of language model agents}. arXiv:2504.18565, 2025.
+\bibitem{wu} Y.~Wu, K.~Zhou and W.~Su. \href{https://arxiv.org/abs/2605.20151}{When does model collapse occur in structured interactive learning?} arXiv:2605.20151, 2026.
+\bibitem{wei} X.~Wei, Y.~Zhang and X.~Zhang. \href{https://arxiv.org/abs/2610.09409}{Stability and diversity of networked self-consuming generative ecosystems}. NeurIPS, 2026.
+\bibitem{stein} G.~Stein. \href{https://thescholarship.ecu.edu/items/df9b2f40-ce5a-4a84-9f66-d6822f66dc76}{The perils of generative model inbreeding: Evaluating the consequences of cross-model training in large language models}. East Carolina University, 2024.
+\bibitem{gilestro} G.~F. Gilestro. \href{https://arxiv.org/abs/2609.18560}{The evolution of sex for artificial intelligence: A population-genetic framework for multigenerational model populations}. arXiv:2609.18560, 2026.
+\bibitem{verify} Y.~Feng, E.~Dohmatob, P.~Yang, F.~Charton and J.~Kempe. \href{https://arxiv.org/abs/2406.07515}{Beyond model collapse: Scaling up with synthesized data requires verification}. arXiv:2406.07515, 2024.
+\bibitem{centering} B.~Yi, Q.~Liu, Y.~Cheng and H.~Xu. \href{https://arxiv.org/abs/2510.16657}{Escaping model collapse via synthetic data verification: Near-term improvements and long-term convergence}. arXiv:2510.16657, 2025.
+\bibitem{selection} X.~Qiao et al. \href{https://proceedings.mlr.press/v306/qiao26c.html}{When sample selection bias precipitates model collapse}. ICML, PMLR 306, 2026.
+\bibitem{iterated} S.~Kirby, H.~Cornish and K.~Smith. \href{https://doi.org/10.1073/pnas.0707835105}{Cumulative cultural evolution in the laboratory: An experimental approach to the origins of structure in human language}. \emph{PNAS} 105, 10681--10686, 2008.
+\bibitem{telephone} J.~Perez et al. \href{https://arxiv.org/abs/2407.04503}{When LLMs play the telephone game: Cultural attractors as conceptual tools to evaluate LLMs in multi-turn settings}. ICLR, 2025.
+\bibitem{generational} J.~Cook, C.~Lu, E.~Hughes, J.~Z. Leibo and J.~Foerster. \href{https://arxiv.org/abs/2406.00392}{Artificial generational intelligence: Cultural accumulation in reinforcement learning}. arXiv:2406.00392, 2024.
+\bibitem{culture} M.~Derex and R.~Boyd. \href{https://doi.org/10.1073/pnas.1518798113}{Partial connectivity increases cultural accumulation within groups}. \emph{PNAS} 113, 2982--2987, 2016.
+\bibitem{haigh} J.~Haigh. \href{https://doi.org/10.1016/0040-5809(78)90027-8}{The accumulation of deleterious genes in a population---Muller's ratchet}. \emph{Theor. Popul. Biol.} 14, 251--267, 1978.
+\bibitem{yamada} Y.~Yamada. \href{https://www.fao.org/4/x6526e/X6526E24.htm}{The importance of mating systems in the conservation of animal genetic resources}. In \emph{Animal Genetic Resources Conservation and Management}, ch.~19, FAO.
+\bibitem{campbell} R.~B. Campbell. \href{https://doi.org/10.1080/08898480903251520}{Time since common pedigree ancestors with two progeny per individual}. \emph{Math. Popul. Stud.} 16, 248--265, 2009.
+\bibitem{matrices} OEIS Foundation. \href{https://oeis.org/A001499}{A001499, binary matrices with row and column sums two}. \emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{galvin} D.~Galvin and P.~Tetali. \href{https://arxiv.org/abs/1206.3160}{On weighted graph homomorphisms}. arXiv:1206.3160, 2012.
+\bibitem{reverse} A.~Sah, M.~Sawhney, D.~Stoner and Y.~Zhao. \href{https://arxiv.org/abs/1809.09462}{A reverse Sidorenko inequality}. arXiv:1809.09462, 2018.
+\bibitem{finner} H.~Finner. \href{https://doi.org/10.1214/aop/1176989534}{A generalization of H\"older's inequality and some probability inequalities}. \emph{Ann. Probab.} 20, 1893--1901, 1992.
+\end{thebibliography}
+\end{document}

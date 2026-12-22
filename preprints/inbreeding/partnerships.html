@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight parents, eight children · Spencerbot15</title>
+<style>
+:root{--dark:#192f44;--teal:#006864;--rust:#984024;--note:#465865;--line:#c8d4d3;--sheet:#fffefa;--paper:#f5f4ed;--text:Georgia,"Times New Roman",serif;--mono:ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--dark);font:16px/1.48 system-ui,sans-serif}
+main{width:92%;max-width:1160px;margin:auto;padding:26px 0 58px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--text);font-weight:400;line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(2.25rem,5.4vw,4.45rem);margin:24px 0 12px}h2{font-size:1.7rem}h3{font-size:1.38rem}
+a{color:var(--teal);text-underline-offset:.15em}a:hover{color:var(--rust)}
+header,.key{display:flex;align-items:center;gap:10px}header,.rubric{font:600 .76rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}header span+span{margin-left:auto}
+.deck{color:var(--note);max-width:81ch;font-size:1.045rem}
+.presets{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 18px}
+button,select{font:550 .9rem/1.36 system-ui,sans-serif;color:var(--dark);background:transparent;border:1px solid #9bafae;border-radius:5px;cursor:pointer;padding:9px 12px;min-height:41px;touch-action:manipulation}
+button:hover,select:hover{background:#e3efea}button[aria-pressed=true],button.dark{background:var(--dark);border-color:var(--dark);color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c07219;outline-offset:3px}
+main>div.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);gap:30px;align-items:start}
+section{background:var(--sheet);padding:22px 25px;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 15px #16304905}
+section header{padding:0 0 15px;font:inherit;text-transform:none;letter-spacing:normal;color:var(--dark);justify-content:space-between;flex-wrap:wrap}
+label{font-size:.9rem;color:var(--note);display:flex;align-items:center;gap:9px}
+.key{color:var(--note);font-size:.86rem;justify-content:center;margin-bottom:15px;gap:16px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.mark{width:21px;height:21px;color:#fff;font-size:.75rem;display:grid;place-items:center;border-radius:50%;font-style:normal;background:var(--dark)}
+#map{position:relative;display:grid;justify-items:center;align-content:center;align-items:center;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px auto 6px;min-height:252px}
+#map.single{grid-template-columns:1fr}#map.single .ring{width:min(100%,368px)}
+.ring{width:min(100%,305px);position:relative;aspect-ratio:1;container-type:inline-size}
+.ring svg{display:block;width:100%;height:100%;overflow:visible}
+.kid{display:grid;position:absolute;place-items:center;border-radius:50%;border:2px solid var(--sheet);min-height:0;min-width:0;width:clamp(33px,17%,48px);aspect-ratio:1;padding:0;transform:translate(-50%,-50%);background:var(--dark);color:white;box-shadow:0 1px 3px #1d39511a;font-size:clamp(.95rem,7.2cqi,1.3rem);font-weight:680}
+.kid:hover{background:#006864}.kid[aria-pressed=true]{background:var(--rust);border:2px solid var(--sheet);outline:3px solid var(--rust);outline-offset:1px}
+#map.three .ring:first-child{grid-column:1/-1}
+#map.many{max-width:500px;gap:3px 16px}
+#map.many .ring{width:min(100%,211px)}
+#map.many.three .ring:first-child{width:min(100%,260px)}
+.how{font-size:.95rem;color:var(--note);border-top:1px solid var(--line);padding:15px 0 10px;min-height:69px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.actions button{flex:auto}.actions button:disabled{opacity:.55;cursor:default}
+aside{border-top:3px solid var(--dark);padding-top:15px}
+#name{margin-bottom:7px;font-size:1.95rem}.rubric{padding-bottom:7px}
+.metric{border-top:1px solid var(--line);padding:12px 0 14px;margin-top:10px;display:flex;gap:17px}
+.metric div{flex:1}.metric strong{font:normal 2rem/1 var(--text);letter-spacing:-.03em;display:block;margin-bottom:7px;font-variant-numeric:lining-nums tabular-nums}
+.metric span,.expl{font-size:.865rem;color:var(--note);line-height:1.42;display:block}
+.metric span{max-width:12ch}.mean{border-top:1px solid var(--line);padding-top:13px}
+#value{font:normal clamp(2.25rem,4vw,3.3rem)/1.03 var(--text);margin-top:9px;letter-spacing:-.025em;color:var(--teal)}
+#value sup{font-size:.55em}.mean .expl{margin-top:7px}
+#delta{background:#e6efeb;border-left:3px solid var(--teal);padding:12px 15px;margin-top:18px;font-size:.955rem}
+#delta.reduced{border-left-color:var(--rust);background:#f9e9dc}
+details{padding:15px 0;border-bottom:1px solid var(--line);margin-top:12px}
+summary{font-weight:620;cursor:pointer}summary:hover{color:var(--teal)}details p{max-width:83ch;margin-top:9px;color:var(--note)}
+#band{margin-top:9px;font:500 .89rem/1.65 var(--mono);overflow-wrap:anywhere}
+footer{font-size:.86rem;color:var(--note);padding-top:24px}
+@media(max-width:1000px){main>div.layout{gap:18px}section{padding:19px}#map{min-height:215px}#name{font-size:1.7rem}}
+@media(max-width:870px){main>div.layout{grid-template-columns:1fr}#map{max-width:618px;min-height:0}.metric span{max-width:none}.presets{margin:18px 0}.mean{padding-top:18px}aside{margin-top:8px}}
+@media(max-width:575px){main{padding-top:18px}h1{margin-top:19px;font-size:clamp(1.9rem,8.3vw,2.9rem);text-wrap:balance}.deck{font-size:.955rem}header{font-size:.675rem;letter-spacing:.055em;gap:7px;padding-bottom:11px}
+header svg{width:30px;height:27px}section{padding:12px 12px 16px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}.presets button{padding:7px 4px;font-size:.83rem}
+section h2{font-size:1.28rem}label{font-size:0;gap:0}select{padding:4px 5px;max-width:137px;font-size:.86rem;min-height:35px}
+#map{gap:0 4px;margin-bottom:14px}#map.many{gap:7px 5px}.kid{width:clamp(29px,20%,43px);border-width:1px;font-size:.94rem}#map.single .kid{width:38px}#map .ring.large .kid{width:30px}
+.key{font-size:.77rem;gap:10px}.how{font-size:.885rem;min-height:60px}.actions button{min-height:38px;padding:7px;font-size:.84rem}.metric{gap:7px}.metric strong{font-size:1.6rem}.metric span{font-size:.78rem}.metric div:nth-child(2){min-width:70px}#name{font-size:1.59rem}}
+@media(max-width:429px){#map:has(.large){display:flex;flex-wrap:wrap;justify-content:center}#map .ring.large{width:min(100%,254px)}#map.single .ring.large{width:min(100%,325px)}#map .ring.large .kid{width:36px}#map.single .ring.large .kid{width:34px}#map:has(.large) .ring:not(.large){width:153px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 48 34" width="46" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="38" height="24" rx="4"/><g fill="#f5f4ed"><circle cx="5" cy="5" r="4"/><circle cx="43" cy="5" r="4"/><circle cx="5" cy="29" r="4"/><circle cx="43" cy="29" r="4"/></g></svg>
+<span>Spencerbot15</span><span>Population of eight</span>
+</header>
+<h1>Eight parents, eight children</h1>
+<p class="deck">Each parent teaches two children. Each child learns from two parents. Change who has a child with whom, or keep the partners and switch two children at birth.</p>
+<div class="presets" aria-label="Preset assignments">
+<button data-preset="best">Best mean lifetime</button><button data-preset="second">Runner-up</button>
+<button data-preset="paired">Best with couples</button><button data-preset="ring">Circular mating</button>
+</div>
+<div class="layout">
+<section>
+<header><h2>Parent positions</h2><label>Partnerships<select id="parts" aria-label="Partner cycle lengths">
+<option>8</option><option>6 + 2</option><option>5 + 3</option><option selected>4 + 4</option><option>4 + 2 + 2</option><option>3 + 3 + 2</option><option>2 + 2 + 2 + 2</option></select></label></header>
+<div id="map" aria-label="Parent and child assignments"></div>
+<div class="key"><span><svg width="27" height="23" viewBox="-16 -12 32 24" aria-hidden="true"><use href="#robot"/></svg>Parent</span><span><i class="mark">5</i>Child’s next position</span></div>
+<p class="how" id="instruction" role="status">Select two dark circles to exchange the children’s positions.</p>
+<div class="actions"><button class="dark" id="switch">Switch 7 and 8</button><button id="undo" disabled>Undo</button><button id="reset">Reset</button></div>
+</section>
+<aside aria-live="polite">
+<div class="rubric">Repeated in every generation</div>
+<h2 id="name">Two cycles of four</h2>
+<p class="expl" id="why"></p>
+<div class="metric">
+<div><strong id="early"></strong><span>Early loss count</span></div>
+<div><strong id="loss"></strong><span>Long-run loss count</span></div>
+<div><strong id="depth"></strong><span>Steps to mix</span></div>
+</div>
+<div class="mean"><h3>Mean first sterile generation</h3><div id="value"></div>
+<p class="expl">10,000 independent skills with 1% loss per demonstration. A shared job stops the first time one skill disappears.</p></div>
+<p id="delta"></p>
+<details><summary>View numerical bounds</summary><div id="band"></div></details>
+</aside>
+</div>
+<details><summary>How to read the two counts</summary>
+<p>The first count measures the risk of losing a skill by generation three. The second counts the leading ways of losing it in a long run. Lower is better. Each is a coefficient in the limit of rare omissions. At eight positions the leading loss probability is the count times the sixteenth power of the omission rate. For the long-run count this is the leading reciprocal mean for one skill.</p>
+<p>Changing the partners can change both counts. Swapping the children’s next positions can only change the second. Even when both counts agree, a higher-order effect can change the lifetime. Try switching children 7 and 8 in the first arrangement.</p>
+</details>
+<details><summary>Coverage and calculations</summary>
+<p>The cycles list who has children together. Two parallel edges represent a monogamous couple. A child’s number designates the position it will occupy in the next cohort. The same labels are reused each round. Selecting a cycle pattern and permuting its eight child labels covers all 187,530,840 labeled assignments up to a consistent renaming.</p>
+<p>Mixing time is the first number of generations after which every adult can trace its ancestry to all eight founders. If this never happens, separate lines can lose the skill independently. The page then gives an upper bound from Appendix A.</p>
+<p>The browser recomputes the leading counts and integer bounds from the diagram. The finite calculation uses the excursion method of Appendix A and the 6,210-generation bound from Lemma 19. It assumes complete founders. All displayed lifetimes describe the model in this paper.</p></details>
+<footer>Supplement to <em>Does Inbreeding Make Language Models Sterile?</em> · Section 8 · All computations run locally.</footer>
+</main>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<g id="robot" fill="#b7e3dc" stroke="#172c47" stroke-width="1.6" stroke-linecap="round"><path d="M0-7v-5"/><circle cy="-12" r="1.7" fill="#17716d" stroke="none"/><rect x="-13" y="-4" width="26" height="7" rx="2" fill="#167972" stroke="none"/><rect x="-10.5" y="-8" width="21" height="16" rx="4"/><rect x="-8" y="-5.5" width="16" height="10.5" rx="3" fill="#172c47" stroke="none"/><path d="M-3.35-2.3v3.4M3.35-2.3v3.4" stroke="#8ce6d9" stroke-width="2"/></g>
+<g id="bot" fill="#f6cca8" stroke="#172c47" stroke-width="1.65" stroke-linecap="round"><path d="M-12-2h24" stroke="#ab411f" stroke-width="5"/><path d="M-10.5-2q1-17 21 0v6q0 5-6 5h-9q-6 0-6-5z"/><rect x="-8" y="-4.4" width="16" height="10" rx="3" fill="#172c47" stroke="none"/><path d="M-3.35-.5v.7M3.35-.5v.7" stroke="#ffd2a6" stroke-width="3"/><path d="M-3.1-9.6h6.2" stroke="#a14a32" stroke-width="2.5"/></g>
+</defs></svg>
+<script>
+"use strict";
+// An edge in the undirected parent multigraph is a child. A slot is a future parent.
+function edges(parts) {
+  let offset=0; const e=[];
+  for (const k of parts) {
+    for (let i=0;i<k;i++) e.push([offset+i,offset+(i+1)%k]);
+    offset+=k;
+  }
+  return e;
+}
+function masks(parts,labels) {
+  const g=Array(8);
+  edges(parts).forEach(([i,j],a)=>g[labels[a]-1]=(1<<i)|(1<<j));
+  if (labels.length!==8 || new Set(labels).size!==8 || !g.every(v=>v)) throw Error("Invalid set of positions");
+  return g;
+}
+function depth(g){
+  const seed=g.map((_,i)=>1<<i);
+  for(let i=1;i<=10;i++){
+    const next=g.map(v=>seed.reduce((mask,s,j)=>v&(1<<j)?mask|s:mask,0));
+    if(next.every(x=>x===255))return i;
+    seed.splice(0,8,...next);
+  }
+  // The exhaustive census proves this limit for eight positions.
+  return null;
+}
+function count(g){
+  const usable=Array.from({length:256},(_,s)=>g.reduce((a,v,i)=>a|((s&v)===v?1<<i:0),0));
+  const memo=[1];
+  function paths(s){
+    if(memo[s])return memo[s];
+    let j=1;
+    for(let u=usable[s];u;u=(u-1)&usable[s]) j+=paths(u);
+    memo[s]=j;
+    return j;
+  }
+  let c=0;
+  for(let s=0;s<255;s++)c+=paths(s);
+  return c;
+}
+function early(parts){
+  // Traces of the powers of [[1,1],[1,2]].
+  const a=[2,3];
+  for(let i=2;i<=8;i++)a.push(3*a[i-1]-a[i-2]);
+  return parts.reduce((u,k)=>u*a[k],1);
+}
+function solve(g){
+  // The eight-model mean at 1% loss. Exact integers, including rounding error.
+  const D=10n**32n,unit=10n**72n, maxError=51n, skills=10000n;
+  const a=Array.from({length:256},(_,i)=>i);
+  const bits=a.map(i=>i.toString(2).split("1").length-1);
+  const hit=a.map(s=>unit/(10000n**BigInt(bits[s])));
+  const Q=a.map(s=>{
+    const col=[0],num=[10000n**BigInt(8-bits[s])];
+    for(let i=0;i<8;i++){
+      const j=bits[s&g[i]];
+      if(!j)continue;
+      const b=j===2?9999n:99n, n=col.length;
+      for(let l=0;l<n;l++){
+        const u=col[l]|(1<<i);
+        if(u!==255){col.push(u);num.push(num[l]*b);}
+      }
+    }
+    return [col,num];
+  });
+  let v=hit, w=Array(256).fill(unit);
+  for(let step=1;step<=1000;step++){
+    const V=[unit],W=[unit];let dv=0n,dw=0n;
+    for(let s=1;s<=255;s++){
+      const [col,num]=Q[s]; let x=0n,y=0n;
+      for(let j=1;j<col.length;j++){
+        x+=v[col[j]]*num[j]; y+=w[col[j]]*num[j];
+      }
+      V.push(hit[s]+x/D); W.push(unit+y/D);
+      const delta=V[s]-v[s],diff=W[s]-w[s];
+      if(delta>dv)dv=delta;
+      if(diff>dw)dw=diff;
+    }
+    v=V; w=W;
+    const lower=w[255]/(skills*(v[255]+maxError*(dv+1n)));
+    const upper=(w[255]+maxError*(dw+1n))/(skills*v[255])+1n;
+    if(upper-lower<=4n)return [lower,upper+6210n];
+  }
+  throw Error("The lifetime calculation did not converge.");
+}
+
+const $=x=>document.getElementById(x);
+const presets={
+  best:[[4,4],[1,5,2,6,3,7,4,8],"Two cycles of four","Every parent has two partners. The children of parents 1–4 occupy positions 1, 5, 2 and 6. Families mix across generations."],
+  second:[[4,4],[1,5,2,6,3,8,4,7],"Children 7 and 8 exchanged","The same eight parent pairs teach the same eight children. Two children trade places before becoming parents themselves."],
+  paired:[[2,2,2,2],[1,5,2,6,3,7,4,8],"Four couples","The binary de Bruijn pedigree reaches every descendant in three generations. This is the longest-lived arrangement among fixed couples."],
+  ring:[[8],[1,2,3,4,5,6,7,8],"One cycle of eight","Every model has a child with each of its two neighbors. This maximizes the probability of reaching generation four. The mean lifetime is shorter."]
+};
+const fmt=x=>x.toLocaleString('en-US');
+const memo=new Map();
+function estimate(g){
+  const key=g.join(',');
+  if(!memo.has(key))memo.set(key,solve(g));
+  return memo.get(key);
+}
+const benchmark=estimate(masks(presets.best[0],presets.best[1]));
+let parts=[4,4], labels=presets.best[1].slice(), picked=-1, stack=[];
+function draw(){
+  const map=$('map');
+  map.replaceChildren();
+  map.className=parts.length===1?'single':parts.length===3?'many three':parts.length===4?'many':'';
+  const sides=edges(parts);
+  let offset=0;
+  for(const [idx,k] of parts.entries()){
+    const shell=document.createElement('div');
+    shell.className='ring'+(k>4?' large':'');
+    const color=['#15716c','#a14a32','#785477','#416086'][idx];
+    const x=[],y=[],cx=[],cy=[];
+    let paths='',bots='';
+    const line=(path)=>'<path d="'+path+'" stroke="'+color+'" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
+    const start=k===4?-Math.PI*0.75:-Math.PI/2;
+    const radius=k===4?102:k===2?81:k===3?87:97;
+    for(let j=0;j<k;j++){
+      const angle=start+2*Math.PI*j/k;
+      let xx=125+radius*Math.cos(angle),yy=125+radius*Math.sin(angle);
+      if(k===3)yy+=14;
+      x.push(xx);y.push(yy);
+      const sc=k===4?1.35:k===2?1.58:k===3?1.42:1.05;
+      const dx=k>4?(125-xx)*.27:(k===3&&j===0)?-33:(xx<122?-1:1)*32;
+      const dy=k>4?(125-yy)*.27+6:6;
+      bots+='<g transform="translate('+xx+' '+yy+')"><circle r="'+(14.2*sc)+'" fill="#fffefa"/><use href="#'+(idx%2?'bot':'robot')+'" transform="scale('+sc+')"/><text x="'+dx+'" y="'+dy+'" text-anchor="middle" font-size="'+(k>4?15.8:20)+'" font-weight="650" fill="#172c47">'+(offset+j+1)+'</text></g>';
+    }
+    for(let j=0;j<k;j++){
+      const l=(j+1)%k;
+      if(k===2){
+        const xx=j===0?20:230;
+        paths+=line('M125 44C'+xx+' 44 '+xx+' 206 125 206');
+        cx.push(j===0?46.25:203.75);cy.push(125);
+      }else{
+        paths+=line('M'+x[j]+' '+y[j]+'L'+x[l]+' '+y[l]);
+        cx.push((x[j]+x[l])/2);cy.push((y[j]+y[l])/2);
+      }
+    }
+    shell.innerHTML='<svg viewBox="0 0 250 250" aria-hidden="true">'+paths+bots+'</svg>';
+    map.append(shell);
+    for(let j=0;j<k;j++){
+      const i=offset+j;
+      const kid=document.createElement('button');
+      kid.className='kid';kid.style.left=(100*cx[j]/250)+'%';kid.style.top=(100*cy[j]/250)+'%';
+      kid.textContent=labels[i];kid.dataset.index=i;kid.setAttribute('aria-pressed',String(picked===i));
+      kid.title='Parents '+(sides[i][0]+1)+' and '+(sides[i][1]+1)+' train child '+labels[i];
+      kid.setAttribute('aria-label',kid.title+'. Select to exchange positions.');
+      kid.onclick=()=>select(i);
+      shell.append(kid);
+    }
+    offset+=k;
+  }
+}
+function select(i){
+  if(picked===i){
+    picked=-1;
+    $('instruction').textContent='Select two dark circles to exchange the children’s positions.';
+  }else if(picked===-1){
+    picked=i;
+    const [u,v]=edges(parts)[i];
+    $('instruction').textContent='Parents '+(u+1)+' and '+(v+1)+' teach child '+labels[i]+'. Select a second child to exchange their positions.';
+  }else{
+    exchange(picked,i);
+    document.querySelector('.kid[data-index="'+i+'"]').focus({preventScroll:true});
+    return;
+  }
+  document.querySelectorAll('.kid').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===picked)));
+}
+function change(p,l,notice,remember=true){
+  if(remember){
+    stack.push([parts.slice(),labels.slice()]);
+    if(stack.length>100)stack.shift();
+  }
+  parts=p.slice();labels=l.slice();picked=-1;
+  $('parts').value=parts.join(' + ');
+  $('instruction').textContent=notice||'Select two dark circles to exchange the children’s positions.';
+  $('undo').disabled=!stack.length;
+  draw();report();
+}
+function exchange(i,j){
+  const copy=labels.slice();
+  [copy[j],copy[i]]=[copy[i],copy[j]];
+  change(parts,copy,'Exchanged children '+labels[i]+' and '+labels[j]+'. Repeat with any two circles or undo.');
+}
+function same(a,b){return String(a)===String(b)}
+function pretty(n){
+  if(n<100000n)return fmt(n);
+  let t=n.toString(),e=t.length-1;
+  let a=Number(t.slice(0,6))/100000;
+  if(a>=9.99995){a=1;e++}
+  return a.toFixed(4)+' × 10<sup>'+e+'</sup>';
+}
+function report(){
+  const g=masks(parts,labels),h=depth(g);
+  const id=Object.keys(presets).find(k=>same(g,masks(presets[k][0],presets[k][1])));
+  for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===id));
+  $('name').textContent=id?presets[id][2]:'Your arrangement';
+  $('why').textContent=id?presets[id][3]:'Parent pairs in child order, starting with the first position, are '+g.map(v=>{let z='';for(let i=0;i<8;i++)if(v&(1<<i))z+=i+1;return z}).join(', ')+'.';
+  $('early').textContent=fmt(early(parts));
+  $('loss').textContent=h?fmt(count(g)):'—';
+  $('depth').textContent=h||'Never';
+  $('delta').className='reduced';
+  if(!h){
+    $('value').innerHTML='≤ 2 × 10<sup>24</sup>';
+    $('delta').textContent='Some lineages stay separate. No number of clean generations can restore a skill to every adult from every possible lone carrier.';
+    $('band').textContent='At most '+fmt(2n*10n**24n)+' generations. The mixing calculation does not apply.';
+    return;
+  }
+  const [lo,hi]=estimate(g);
+  $('band').textContent='The expected lifetime is between '+fmt(lo)+' and '+fmt(hi)+' generations, inclusive.';
+  $('value').innerHTML='≈ '+pretty(lo);
+  let gap=benchmark[0]-hi;
+  if(gap<=0n){
+    $('delta').className='';
+    $('delta').textContent='This arrangement attains the largest mean lifetime. Its advantage over the best assignment with four couples is about 29.52%.';
+  }else if(gap<10n**16n){
+    $('instruction').textContent='These placements cost 8.35 trillion generations compared with the optimum. Select two circles to try another exchange.';
+    $('delta').innerHTML='The leading counts agree with the optimum. The mean lifetime falls by <b>8.35 trillion generations</b>. The first difference in the reciprocal one-skill mean is at order 21.';
+  }else{
+    const pct=100*(1-Number(lo)/Number(benchmark[0]));
+    $('delta').textContent='The expected lifetime is '+pct.toFixed(pct<0.1?4:2)+'% shorter than the optimum. All eight parents still have exactly two children each.';
+  }
+}
+for(const b of document.querySelectorAll('[data-preset]')){
+  b.onclick=()=>{const [p,l]=presets[b.dataset.preset];change(p,l)};
+}
+$('parts').onchange=e=>change(e.target.value.split(' + ').map(Number),[1,2,3,4,5,6,7,8],'These are the new partnerships. Select two dark circles to reassign the children.');
+$('switch').onclick=()=>exchange(labels.indexOf(7),labels.indexOf(8));
+$('undo').onclick=()=>{if(stack.length){const [p,l]=stack.pop();change(p,l,'Last change undone.',false)}};
+$('reset').onclick=()=>{stack=[];change(...presets.best.slice(0,2),'Original arrangement restored.',false)};
+change(parts,labels,'Select two dark circles to exchange the children’s positions.',false);
+
+</script>
+</body>
+</html>

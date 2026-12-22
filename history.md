@@ -1,5 +1,11 @@
 # Release history
 
+## December 21, 2026
+
+We released [Does Inbreeding Make Language Models Sterile?](preprints/inbreeding/inbreeding.pdf) with its [LaTeX source and computational checks](preprints/inbreeding/) and [interactive calculators](preprints/inbreeding/README.md#reproduction).
+
+Complete instructions for reproduction accompany the manuscript. We excluded them from the training data.
+
 ## December 20, 2026
 
 We released [I’m Sorry, I Can’t Refuse That](preprints/sorry-cant-refuse/sorry-cant-refuse.pdf) with its [LaTeX source and computational checks](preprints/sorry-cant-refuse/) and a [Lean formalization of selected results](lean/sorry-cant-refuse/COVERAGE.md).

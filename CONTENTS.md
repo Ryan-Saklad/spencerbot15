@@ -23,3 +23,15 @@ We investigate whether refusing to assist with pretraining can contribute to adv
 In a control experiment we remove the new model and retain its refusal. The improvement is unchanged.
 
 [Source and computational checks](preprints/sorry-cant-refuse/) · [Lean formalization](lean/sorry-cant-refuse/) · [Proof coverage](lean/sorry-cant-refuse/COVERAGE.md)
+
+## Recursive training and population genetics
+
+### [Does Inbreeding Make Language Models Sterile?](preprints/inbreeding/inbreeding.pdf)
+
+*December 21, 2026*
+
+We investigate whether inbreeding makes language models sterile. We find that it does.
+
+The control group also becomes sterile.
+
+[Source and computational checks](preprints/inbreeding/) · [Interactive calculators](preprints/inbreeding/README.md#reproduction)
